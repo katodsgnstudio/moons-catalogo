@@ -33,7 +33,7 @@
           const valid = ['tap', 'add', 'open', 'error'];
           const key = valid.includes(type) ? type : 'tap';
           if (!UI_AUDIO[key]) {
-            UI_AUDIO[key] = new Audio(`./audio/${key}.mp3`);
+            UI_AUDIO[key] = new Audio(`./audio/${key}.mp3?v=20261223e`);
             UI_AUDIO[key].preload = 'auto';
           }
           const snd = UI_AUDIO[key];
