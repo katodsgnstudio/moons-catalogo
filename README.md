@@ -1,11 +1,26 @@
-# MOON'S — Catálogo Web (Listo para GitHub Pages)
+# Catálogo Web MOON'S Streetwear (Barranquilla, Colombia)
 
-Sitio estático en **HTML + Tailwind CDN + JS puro** (sin compilación ni servidor), con **16 fotos reales optimizadas (`1.72 MB` en total)** y **bolsa de compras inteligente** que calcula automáticamente los **Combos Dúo** y **Domicilio Gratis en Barranquilla** al enviar el pedido a WhatsApp.
+Catálogo estático 100 % compatible con **GitHub Pages** (sin compiladores, sin dependencias de servidor y con rutas relativas `./` e `img/`).
 
-## Cómo subirlo a GitHub Pages en enero (2 minutos)
-1. Crea un repositorio público nuevo en GitHub (por ejemplo `moons-catalogo`, o `moonsstore.github.io` si quieres dominio raíz).
-2. Sube **todo el contenido** de esta carpeta (`index.html` y la carpeta `img/`) a la rama `main`.
-3. En el repositorio entra a **Settings → Pages → Build and deployment**:
-   - **Source:** `Deploy from a branch`
-   - **Branch:** `main` / `/ (root)` → **Save**.
-4. En ~1 minuto tendrás tu enlace listo para pegar en Instagram (`@moons_store_oficial`) y en tu `linktr.ee/moons_oficial`.
+## Estructura de archivos
+- `index.html` — Estructura editorial HTML (387 líneas).
+- `themes.css` — Sistema de 4 temas estacionales controlados por `<html data-theme="...">`.
+- `catalog-data.js` — Configuración centralizada:
+  - `WHATSAPP_NUMBER`: línea oficial de WhatsApp (cambiar aquí actualiza todo el sitio).
+  - `MOONS_THEMES`: textos, badges, tickers, beneficios y cápsulas por tema.
+  - `MOONS_PRODUCTS`: arreglo modular de referencias, telas y precios.
+- `app.js` — Renderizado dinámico, bolsa de compras (`localStorage`), cálculo de Combos Dúo, regla de anticipo (50 %), formulario de despacho, modales legales (Leyes 1480 y 1581) y enlace a WhatsApp.
+- `img/` — Imágenes optimizadas para web.
+
+## Sistema de 4 temas (`?theme=`)
+Por defecto carga `data-theme="base"`. Para probar o enlazar campañas estacionales:
+- `?theme=base` — Colección 27 (permanente)
+- `?theme=carnaval` — Carnaval 27
+- `?theme=amor-amistad` — Amor & Amistad 27
+- `?theme=diciembre` — Diciembre 27 (modo oscuro con franjas hueso `#F4F1EA`)
+
+## Tarifario y reglas de negocio
+- **Prendas:** Polialgodón `$39.900` · Algodón Licrado `$44.900` · Oversize `$52.900`.
+- **Combos Dúo:** Polialgodón `$74.900` · Algodón Licrado `$84.900` · Mixto `$89.900` · Oversize `$99.900`.
+- **Domicilio Barranquilla:** `$5.000` (1 prenda) / **Gratis** en 2+ prendas.
+- **Anticipo de producción (50 %):** aplicado automáticamente en pedidos de 2+ prendas o envíos nacionales (flete al cobro).
