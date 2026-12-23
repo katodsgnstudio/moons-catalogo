@@ -499,6 +499,7 @@
         const buyerPhone = (document.getElementById('cart-buyer-phone').value || '').trim();
         const buyerCity = (document.getElementById('cart-city').value || '').trim();
         const buyerAddr = (document.getElementById('cart-address').value || '').trim();
+        const buyerNotes = (document.getElementById('cart-notes').value || '').trim();
         const carrier = document.getElementById('cart-carrier').value;
         const zoneLabel = totals.deliveryMode === 'nacional'
           ? (buyerCity || 'Colombia')
@@ -539,6 +540,7 @@
         lines.push(`• Celular: ${buyerPhone || '(pendiente)'}`);
         lines.push(`• Zona / Ciudad: ${totals.deliveryMode === 'nacional' ? (buyerCity || 'Resto de Colombia') : (totals.deliveryMode === 'area_metro' ? 'Área Metropolitana' : 'Barranquilla')}`);
         lines.push(`• Dirección y barrio: ${buyerAddr || '(pendiente)'}`);
+        if (buyerNotes) lines.push(`• Indicaciones: ${buyerNotes}`);
         if (buyerAddr) lines.push(`• Google Maps: ${mapsUrl}`);
         if (totals.deliveryMode === 'nacional') lines.push(`• Transportadora: ${carrier}`);
 
@@ -695,7 +697,7 @@
       document.getElementById('cart-delivery').addEventListener('change', renderCart);
       document.getElementById('cart-payment').addEventListener('change', renderCart);
       document.getElementById('cart-carrier').addEventListener('change', renderCart);
-      ['cart-buyer-name', 'cart-buyer-phone', 'cart-city', 'cart-address'].forEach(id => {
+      ['cart-buyer-name', 'cart-buyer-phone', 'cart-city', 'cart-address', 'cart-notes'].forEach(id => {
         const el = document.getElementById(id);
         el.addEventListener('input', () => {
           el.classList.remove('ring-2', 'ring-[#C61A27]');
