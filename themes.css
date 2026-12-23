@@ -411,7 +411,16 @@ body {
 }
 
 .badge-pop {
-  animation: moons-pop 260ms ease-out;
+  animation: moons-pop 340ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+button:active, a.editorial-border:active {
+  transform: scale(0.96);
+}
+
+.card-flash {
+  box-shadow: 0 0 0 2px var(--accent-red);
+  transition: box-shadow 300ms ease-out;
 }
 
 @media (prefers-reduced-motion: reduce) {

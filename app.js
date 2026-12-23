@@ -26,6 +26,56 @@
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(cart)); } catch (e) {}
       }
 
+      function playUiSound(type) {
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          if (!window._moonsAudioCtx) window._moonsAudioCtx = new AudioCtx();
+          const ctx = window._moonsAudioCtx;
+          if (ctx.state === 'suspended') ctx.resume();
+
+          const now = ctx.currentTime;
+          if (type === 'add') {
+            [[587.33, 0, 0.08], [880, 0.06, 0.14]].forEach(([freq, delay, dur]) => {
+              const osc = ctx.createOscillator();
+              const gain = ctx.createGain();
+              osc.type = 'sine';
+              osc.frequency.setValueAtTime(freq, now + delay);
+              gain.gain.setValueAtTime(0.08, now + delay);
+              gain.gain.exponentialRampToValueAtTime(0.001, now + delay + dur);
+              osc.connect(gain);
+              gain.connect(ctx.destination);
+              osc.start(now + delay);
+              osc.stop(now + delay + dur);
+            });
+          } else if (type === 'error') {
+            [220, 180].forEach((freq, idx) => {
+              const osc = ctx.createOscillator();
+              const gain = ctx.createGain();
+              osc.type = 'triangle';
+              osc.frequency.setValueAtTime(freq, now + idx * 0.09);
+              gain.gain.setValueAtTime(0.09, now + idx * 0.09);
+              gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.09 + 0.08);
+              osc.connect(gain);
+              gain.connect(ctx.destination);
+              osc.start(now + idx * 0.09);
+              osc.stop(now + idx * 0.09 + 0.08);
+            });
+          } else {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(520, now);
+            gain.gain.setValueAtTime(0.035, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.035);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now);
+            osc.stop(now + 0.035);
+          }
+        } catch (e) {}
+      }
+
       function showToast(msg) {
         const t = document.getElementById('toast');
         t.textContent = msg;
@@ -554,17 +604,24 @@
         waBtn.setAttribute('href', `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`);
       }
 
-      function addToCart(item) {
+      function addToCart(item, sourceCard) {
         const existing = cart.find(c => c.ref === item.ref && c.fabric === item.fabric && c.size === item.size);
         if (existing) existing.qty += 1;
         else cart.push({ ...item, qty: 1 });
         saveCart();
         renderCart();
-        const badge = document.getElementById('cart-count-badge');
-        if (badge) {
-          badge.classList.remove('badge-pop');
-          void badge.offsetWidth;
-          badge.classList.add('badge-pop');
+        playUiSound('add');
+        ['cart-count-badge', 'mobile-fab-count', 'open-cart-btn'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) {
+            el.classList.remove('badge-pop');
+            void el.offsetWidth;
+            el.classList.add('badge-pop');
+          }
+        });
+        if (sourceCard) {
+          sourceCard.classList.add('card-flash');
+          setTimeout(() => sourceCard.classList.remove('card-flash'), 450);
         }
         showToast(`Agregado: ${item.ref} (${item.size})`);
       }
@@ -612,6 +669,7 @@
               btn.setAttribute('aria-pressed', 'true');
               btn.classList.remove('bg-white', 'text-[#1E1E21]');
               btn.classList.add('bg-[#1E1E21]', 'text-white');
+              playUiSound('tap');
             });
           });
 
@@ -629,6 +687,7 @@
               const pEl = card.querySelector('.price-display');
               if (pEl) pEl.textContent = fmtCOP(btn.getAttribute('data-price'));
               syncDirectWa();
+              playUiSound('tap');
             });
           });
 
@@ -643,17 +702,23 @@
               btn.classList.remove('bg-white', 'text-[#1E1E21]');
               btn.classList.add('bg-[#1E1E21]', 'text-white');
               syncDirectWa();
+              playUiSound('tap');
             });
           });
 
           const addBtn = card.querySelector('.add-cart-btn');
           if (addBtn) {
             const origText = addBtn.textContent.trim();
+            const origBg = addBtn.style.backgroundColor;
             addBtn.addEventListener('click', () => {
-              addToCart(getState());
+              addToCart(getState(), card);
               addBtn.textContent = '✓ AGREGADO';
+              addBtn.style.backgroundColor = '#143627';
               clearTimeout(addBtn._t);
-              addBtn._t = setTimeout(() => { addBtn.textContent = origText; }, 1100);
+              addBtn._t = setTimeout(() => {
+                addBtn.textContent = origText;
+                addBtn.style.backgroundColor = origBg;
+              }, 1400);
             });
           }
 
@@ -747,6 +812,7 @@
       }
 
       function failField(el, msg) {
+        playUiSound('error');
         el.focus();
         el.scrollIntoView({ behavior: 'smooth', block: 'center' });
         el.classList.add('ring-2', 'ring-[#C61A27]');
