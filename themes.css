@@ -423,6 +423,56 @@ button:active, a.editorial-border:active {
   transition: box-shadow 300ms ease-out;
 }
 
+/* Baliza sutil para invitar a Carnaval 27 */
+@keyframes moons-beacon {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.6); opacity: 0.45; }
+}
+
+.carnaval-beacon {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  background-color: #C61A27;
+  animation: moons-beacon 2.2s ease-in-out infinite;
+}
+
+/* Barrido editorial sutil en CTAs principales al hacer hover */
+.editorial-cta-sweep {
+  position: relative;
+  overflow: hidden;
+}
+
+.editorial-cta-sweep::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.22) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 480ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.editorial-cta-sweep:hover::after {
+  transform: translateX(120%);
+}
+
+/* Hover editorial en filas del Tarifario Combo Dúo */
+.tarifario-row {
+  border-left: 3px solid transparent;
+  transition: border-color 180ms ease, background-color 180ms ease;
+}
+
+.tarifario-row:hover {
+  border-left-color: var(--accent-red);
+  background-color: var(--bg-subtle);
+}
+
+/* Transición lookbook al cambiar vista de foto */
+.product-main-img {
+  transition: opacity 180ms ease;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .ticker-track {
     animation: none;

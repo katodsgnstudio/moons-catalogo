@@ -47,7 +47,7 @@
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
   <!-- Rutas 100% relativas para GitHub Pages (cargado al final del head) -->
-  <link rel="stylesheet" href="./themes.css?v=20261223f" />
+  <link rel="stylesheet" href="./themes.css?v=20261223g" />
 </head>
 <body class="font-body antialiased selection:bg-[#C61A27] selection:text-white">
 
@@ -64,7 +64,7 @@
   <!-- 2. HEADER STICKY -->
   <header class="sticky top-0 z-40 editorial-border-b" style="background-color: var(--bg-page);">
     <div class="moons-container py-3 flex items-center justify-between gap-3">
-      <a href="?theme=base" class="flex items-center gap-2.5 min-w-0">
+      <a id="brand-logo-link" href="?theme=base" class="flex items-center gap-2.5 min-w-0">
         <span class="font-headline text-2xl sm:text-3xl font-bold uppercase tracking-tight" style="color: var(--text-main);">MOON'S</span>
         <span id="header-theme-badge" class="font-mono text-[10px] font-bold uppercase tracking-[0.12em] px-2 py-0.5 shrink-0" style="background-color: var(--accent-secondary); color: var(--accent-secondary-text); border: 1px solid var(--header-badge-border, var(--border-subtle));">CATÁLOGO 27</span>
       </a>
@@ -73,7 +73,10 @@
         <a id="nav-featured" href="#seccion-destacada" class="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] hover:opacity-75 transition-opacity" style="color: var(--text-muted);">Catálogo</a>
         <a id="nav-oversize" href="#seccion-grid-2" class="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] hover:opacity-75 transition-opacity" style="color: var(--text-muted);">Oversize</a>
         <a id="nav-combos" href="#tarifario" class="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] hover:opacity-75 transition-opacity" style="color: var(--text-muted);">Combos Dúo</a>
-        <a id="nav-season-link" href="?theme=carnaval" class="font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-[#C61A27] hover:opacity-75 transition-opacity">CARNAVAL 27</a>
+        <a id="nav-season-link" href="?theme=carnaval" class="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-[#C61A27] hover:opacity-80 transition-opacity">
+          <span class="carnaval-beacon" aria-hidden="true"></span>
+          <span>CARNAVAL 27</span>
+        </a>
       </nav>
 
       <div class="flex items-center gap-2 shrink-0">
@@ -135,7 +138,7 @@
           </div>
 
           <div class="flex flex-wrap items-center gap-2.5">
-            <a id="hero-cta-1" href="#seccion-destacada" class="px-4 py-2.5 text-[11px] font-mono font-bold uppercase tracking-wider editorial-border transition-transform hover:-translate-y-0.5" style="background-color: var(--hero-btn-primary-bg); color: var(--hero-btn-primary-text);">
+            <a id="hero-cta-1" href="#seccion-destacada" class="editorial-cta-sweep px-4 py-2.5 text-[11px] font-mono font-bold uppercase tracking-wider editorial-border transition-transform hover:-translate-y-0.5" style="background-color: var(--hero-btn-primary-bg); color: var(--hero-btn-primary-text);">
               EXPLORAR CATÁLOGO
             </a>
             <a id="hero-cta-2" href="#tarifario" class="px-4 py-2.5 text-[11px] font-mono font-bold uppercase tracking-wider border border-current hover:opacity-80 transition-opacity">
@@ -238,28 +241,28 @@
           </div>
 
           <div class="divide-y" style="border-color: var(--border-soft);">
-            <div class="p-4 sm:p-5 flex items-center justify-between gap-4">
+            <div class="tarifario-row p-4 sm:p-5 flex items-center justify-between gap-4">
               <div>
                 <div class="font-bold text-sm" style="color: var(--text-main);">Combo Dúo Polialgodón</div>
                 <p class="text-xs mt-0.5" style="color: var(--text-muted);">2 camisetas regulares en polialgodón · Domicilio gratis B/quilla</p>
               </div>
               <span class="font-headline text-2xl font-bold tabular-nums shrink-0" style="color: var(--text-main);">$74.900</span>
             </div>
-            <div class="p-4 sm:p-5 flex items-center justify-between gap-4">
+            <div class="tarifario-row p-4 sm:p-5 flex items-center justify-between gap-4">
               <div>
                 <div class="font-bold text-sm" style="color: var(--text-main);">Combo Dúo Algodón Licrado</div>
                 <p class="text-xs mt-0.5" style="color: var(--text-muted);">2 camisetas regulares en algodón licrado · Domicilio gratis B/quilla</p>
               </div>
               <span class="font-headline text-2xl font-bold tabular-nums shrink-0" style="color: var(--text-main);">$84.900</span>
             </div>
-            <div class="p-4 sm:p-5 flex items-center justify-between gap-4">
+            <div class="tarifario-row p-4 sm:p-5 flex items-center justify-between gap-4">
               <div>
                 <div class="font-bold text-sm" style="color: var(--text-main);">Combo Dúo Mixto</div>
                 <p class="text-xs mt-0.5" style="color: var(--text-muted);">1 camiseta regular + 1 camiseta oversize · Domicilio gratis B/quilla</p>
               </div>
               <span class="font-headline text-2xl font-bold tabular-nums shrink-0" style="color: var(--text-main);">$89.900</span>
             </div>
-            <div class="p-4 sm:p-5 flex items-center justify-between gap-4">
+            <div class="tarifario-row p-4 sm:p-5 flex items-center justify-between gap-4">
               <div>
                 <div class="font-bold text-sm" style="color: var(--text-main);">Combo Dúo Oversize</div>
                 <p class="text-xs mt-0.5" style="color: var(--text-muted);">2 camisetas oversize en algodón licrado · Domicilio gratis B/quilla</p>
@@ -452,10 +455,10 @@
   </div>
 
   <!-- Datos modulares de temas y productos -->
-  <script src="./catalog-data.js?v=20261223f"></script>
+  <script src="./catalog-data.js?v=20261223g"></script>
 
   <!-- Motor de renderizado + Carrito + WhatsApp -->
-  <script src="./app.js?v=20261223f"></script>
+  <script src="./app.js?v=20261223g"></script>
 </body>
 </html>
 

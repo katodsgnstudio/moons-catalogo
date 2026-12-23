@@ -472,14 +472,82 @@
             cart[idx].qty += delta;
             if (cart[idx].qty <= 0) cart.splice(idx, 1);
             saveCart();
-            renderCart();
+            // Easter eggs editoriales MOON'S (sin ruido visual)
+      let logoTaps = 0;
+      let logoTimer = null;
+      const brandLogo = document.getElementById('brand-logo-link');
+      if (brandLogo) {
+        brandLogo.addEventListener('click', (e) => {
+          logoTaps += 1;
+          clearTimeout(logoTimer);
+          logoTimer = setTimeout(() => { logoTaps = 0; }, 1200);
+          if (logoTaps >= 4) {
+            e.preventDefault();
+            logoTaps = 0;
+            const order = ['base', 'carnaval', 'amor-amistad', 'diciembre'];
+            const next = order[(order.indexOf(activeThemeId) + 1) % order.length];
+            const labels = {
+              base: 'MODO BASE · ESTUDIO B/QUILLA',
+              carnaval: '¡AJÁ, Y QUÉ! · MODO CARNAVAL 27',
+              'amor-amistad': 'MODO AMOR & AMISTAD · MATCHING FIT',
+              diciembre: 'MODO DICIEMBRE · NOCHE DE VELITAS'
+            };
+            showToast(labels[next]);
+            setTimeout(() => { window.location.search = '?theme=' + next; }, 650);
+          }
+        });
+      }
+
+      const giantAccent = document.getElementById('giant-title-accent');
+      if (giantAccent) {
+        giantAccent.title = 'Doble clic para ver sello de taller';
+        giantAccent.addEventListener('dblclick', () => {
+          showToast('HECHO EN BARRANQUILLA · DTF RESPIRABLE · 0% PARCHES');
+        });
+      }
+
+      renderCart();
           });
         });
         container.querySelectorAll('[data-del-idx]').forEach(btn => {
           btn.addEventListener('click', () => {
             cart.splice(Number(btn.getAttribute('data-del-idx')), 1);
             saveCart();
-            renderCart();
+            // Easter eggs editoriales MOON'S (sin ruido visual)
+      let logoTaps = 0;
+      let logoTimer = null;
+      const brandLogo = document.getElementById('brand-logo-link');
+      if (brandLogo) {
+        brandLogo.addEventListener('click', (e) => {
+          logoTaps += 1;
+          clearTimeout(logoTimer);
+          logoTimer = setTimeout(() => { logoTaps = 0; }, 1200);
+          if (logoTaps >= 4) {
+            e.preventDefault();
+            logoTaps = 0;
+            const order = ['base', 'carnaval', 'amor-amistad', 'diciembre'];
+            const next = order[(order.indexOf(activeThemeId) + 1) % order.length];
+            const labels = {
+              base: 'MODO BASE · ESTUDIO B/QUILLA',
+              carnaval: '¡AJÁ, Y QUÉ! · MODO CARNAVAL 27',
+              'amor-amistad': 'MODO AMOR & AMISTAD · MATCHING FIT',
+              diciembre: 'MODO DICIEMBRE · NOCHE DE VELITAS'
+            };
+            showToast(labels[next]);
+            setTimeout(() => { window.location.search = '?theme=' + next; }, 650);
+          }
+        });
+      }
+
+      const giantAccent = document.getElementById('giant-title-accent');
+      if (giantAccent) {
+        giantAccent.title = 'Doble clic para ver sello de taller';
+        giantAccent.addEventListener('dblclick', () => {
+          showToast('HECHO EN BARRANQUILLA · DTF RESPIRABLE · 0% PARCHES');
+        });
+      }
+
+      renderCart();
           });
         });
 
@@ -488,9 +556,18 @@
         if (totals.deliveryMode === 'barranquilla') {
           if (totals.shipping === 0) {
             shipLabel = '<span class="text-[#C61A27] font-bold">ENVÍO GRATIS (Combo Dúo)</span>';
+            shipTip = `
+              <div class="space-y-1 pt-0.5">
+                <div class="flex justify-between font-mono text-[10px] font-bold text-[#143627]"><span>COMBO DÚO ACTIVADO ✓</span><span>ENVÍO GRATIS</span></div>
+                <div class="w-full h-1.5 bg-black/10 overflow-hidden"><div class="h-full bg-[#143627] transition-all duration-300" style="width:100%"></div></div>
+              </div>`;
           } else {
             shipLabel = fmtCOP(totals.shipping);
-            shipTip = '<div class="text-[11px] text-[#C61A27] font-semibold">Agrega 1 prenda más para envío GRATIS en Barranquilla</div>';
+            shipTip = `
+              <div class="space-y-1 pt-0.5">
+                <div class="text-[11px] text-[#C61A27] font-semibold">Agrega 1 prenda más para envío GRATIS en Barranquilla</div>
+                <div class="w-full h-1.5 bg-black/10 overflow-hidden"><div class="h-full bg-[#C61A27] transition-all duration-300" style="width:50%"></div></div>
+              </div>`;
           }
         } else if (totals.deliveryMode === 'area_metro') {
           shipLabel = 'Domicilio local a confirmar según barrio';
@@ -573,7 +650,41 @@
         if (existing) existing.qty += 1;
         else cart.push({ ...item, qty: 1 });
         saveCart();
-        renderCart();
+        // Easter eggs editoriales MOON'S (sin ruido visual)
+      let logoTaps = 0;
+      let logoTimer = null;
+      const brandLogo = document.getElementById('brand-logo-link');
+      if (brandLogo) {
+        brandLogo.addEventListener('click', (e) => {
+          logoTaps += 1;
+          clearTimeout(logoTimer);
+          logoTimer = setTimeout(() => { logoTaps = 0; }, 1200);
+          if (logoTaps >= 4) {
+            e.preventDefault();
+            logoTaps = 0;
+            const order = ['base', 'carnaval', 'amor-amistad', 'diciembre'];
+            const next = order[(order.indexOf(activeThemeId) + 1) % order.length];
+            const labels = {
+              base: 'MODO BASE · ESTUDIO B/QUILLA',
+              carnaval: '¡AJÁ, Y QUÉ! · MODO CARNAVAL 27',
+              'amor-amistad': 'MODO AMOR & AMISTAD · MATCHING FIT',
+              diciembre: 'MODO DICIEMBRE · NOCHE DE VELITAS'
+            };
+            showToast(labels[next]);
+            setTimeout(() => { window.location.search = '?theme=' + next; }, 650);
+          }
+        });
+      }
+
+      const giantAccent = document.getElementById('giant-title-accent');
+      if (giantAccent) {
+        giantAccent.title = 'Doble clic para ver sello de taller';
+        giantAccent.addEventListener('dblclick', () => {
+          showToast('HECHO EN BARRANQUILLA · DTF RESPIRABLE · 0% PARCHES');
+        });
+      }
+
+      renderCart();
         playUiSound('add');
         ['cart-count-badge', 'mobile-fab-count', 'open-cart-btn'].forEach(id => {
           const el = document.getElementById(id);
@@ -624,7 +735,12 @@
             btn.addEventListener('click', () => {
               const img = card.querySelector('.product-main-img');
               if (!img) return;
-              img.src = btn.getAttribute('data-view') === 'alt' ? img.getAttribute('data-img-alt') : img.getAttribute('data-img-primary');
+              const nextSrc = btn.getAttribute('data-view') === 'alt' ? img.getAttribute('data-img-alt') : img.getAttribute('data-img-primary');
+              if (img.getAttribute('src') !== nextSrc) {
+                img.style.opacity = '0.35';
+                img.src = nextSrc;
+                setTimeout(() => { img.style.opacity = '1'; }, 90);
+              }
               btn.parentElement.querySelectorAll('.view-toggle').forEach(b => {
                 b.setAttribute('aria-pressed', 'false');
                 b.classList.remove('bg-[#1E1E21]', 'text-white');
@@ -725,7 +841,7 @@
               </p>
             </div>
             <div class="flex flex-wrap items-center gap-2.5 shrink-0">
-              <a href="?theme=carnaval" class="px-4 py-2.5 bg-[#1E2254] text-white font-mono text-[11px] font-bold uppercase tracking-wider editorial-border hover:opacity-90 transition-opacity">
+              <a href="?theme=carnaval" class="editorial-cta-sweep px-4 py-2.5 bg-[#1E2254] text-white font-mono text-[11px] font-bold uppercase tracking-wider editorial-border hover:opacity-90 transition-opacity">
                 VER DROP CARNAVAL
               </a>
               <a href="https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(customWaMsg)}" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 bg-[#C61A27] text-white font-mono text-[11px] font-bold uppercase tracking-wider editorial-border hover:opacity-90 transition-opacity">
@@ -759,7 +875,41 @@
           el.classList.remove('ring-2', 'ring-[#C61A27]');
           const errBox = document.getElementById('cart-form-error');
           if (errBox) errBox.classList.add('hidden');
-          renderCart();
+          // Easter eggs editoriales MOON'S (sin ruido visual)
+      let logoTaps = 0;
+      let logoTimer = null;
+      const brandLogo = document.getElementById('brand-logo-link');
+      if (brandLogo) {
+        brandLogo.addEventListener('click', (e) => {
+          logoTaps += 1;
+          clearTimeout(logoTimer);
+          logoTimer = setTimeout(() => { logoTaps = 0; }, 1200);
+          if (logoTaps >= 4) {
+            e.preventDefault();
+            logoTaps = 0;
+            const order = ['base', 'carnaval', 'amor-amistad', 'diciembre'];
+            const next = order[(order.indexOf(activeThemeId) + 1) % order.length];
+            const labels = {
+              base: 'MODO BASE · ESTUDIO B/QUILLA',
+              carnaval: '¡AJÁ, Y QUÉ! · MODO CARNAVAL 27',
+              'amor-amistad': 'MODO AMOR & AMISTAD · MATCHING FIT',
+              diciembre: 'MODO DICIEMBRE · NOCHE DE VELITAS'
+            };
+            showToast(labels[next]);
+            setTimeout(() => { window.location.search = '?theme=' + next; }, 650);
+          }
+        });
+      }
+
+      const giantAccent = document.getElementById('giant-title-accent');
+      if (giantAccent) {
+        giantAccent.title = 'Doble clic para ver sello de taller';
+        giantAccent.addEventListener('dblclick', () => {
+          showToast('HECHO EN BARRANQUILLA · DTF RESPIRABLE · 0% PARCHES');
+        });
+      }
+
+      renderCart();
         });
       });
 
@@ -821,7 +971,41 @@
         if (!habeas.checked) {
           e.preventDefault(); failField(habeas, 'Acepta la Política de Privacidad'); return;
         }
-        renderCart();
+        // Easter eggs editoriales MOON'S (sin ruido visual)
+      let logoTaps = 0;
+      let logoTimer = null;
+      const brandLogo = document.getElementById('brand-logo-link');
+      if (brandLogo) {
+        brandLogo.addEventListener('click', (e) => {
+          logoTaps += 1;
+          clearTimeout(logoTimer);
+          logoTimer = setTimeout(() => { logoTaps = 0; }, 1200);
+          if (logoTaps >= 4) {
+            e.preventDefault();
+            logoTaps = 0;
+            const order = ['base', 'carnaval', 'amor-amistad', 'diciembre'];
+            const next = order[(order.indexOf(activeThemeId) + 1) % order.length];
+            const labels = {
+              base: 'MODO BASE · ESTUDIO B/QUILLA',
+              carnaval: '¡AJÁ, Y QUÉ! · MODO CARNAVAL 27',
+              'amor-amistad': 'MODO AMOR & AMISTAD · MATCHING FIT',
+              diciembre: 'MODO DICIEMBRE · NOCHE DE VELITAS'
+            };
+            showToast(labels[next]);
+            setTimeout(() => { window.location.search = '?theme=' + next; }, 650);
+          }
+        });
+      }
+
+      const giantAccent = document.getElementById('giant-title-accent');
+      if (giantAccent) {
+        giantAccent.title = 'Doble clic para ver sello de taller';
+        giantAccent.addEventListener('dblclick', () => {
+          showToast('HECHO EN BARRANQUILLA · DTF RESPIRABLE · 0% PARCHES');
+        });
+      }
+
+      renderCart();
       });
 
       // Modales legales
@@ -887,6 +1071,40 @@
           overlay.classList.add('hidden');
         }
       });
+
+      // Easter eggs editoriales MOON'S (sin ruido visual)
+      let logoTaps = 0;
+      let logoTimer = null;
+      const brandLogo = document.getElementById('brand-logo-link');
+      if (brandLogo) {
+        brandLogo.addEventListener('click', (e) => {
+          logoTaps += 1;
+          clearTimeout(logoTimer);
+          logoTimer = setTimeout(() => { logoTaps = 0; }, 1200);
+          if (logoTaps >= 4) {
+            e.preventDefault();
+            logoTaps = 0;
+            const order = ['base', 'carnaval', 'amor-amistad', 'diciembre'];
+            const next = order[(order.indexOf(activeThemeId) + 1) % order.length];
+            const labels = {
+              base: 'MODO BASE · ESTUDIO B/QUILLA',
+              carnaval: '¡AJÁ, Y QUÉ! · MODO CARNAVAL 27',
+              'amor-amistad': 'MODO AMOR & AMISTAD · MATCHING FIT',
+              diciembre: 'MODO DICIEMBRE · NOCHE DE VELITAS'
+            };
+            showToast(labels[next]);
+            setTimeout(() => { window.location.search = '?theme=' + next; }, 650);
+          }
+        });
+      }
+
+      const giantAccent = document.getElementById('giant-title-accent');
+      if (giantAccent) {
+        giantAccent.title = 'Doble clic para ver sello de taller';
+        giantAccent.addEventListener('dblclick', () => {
+          showToast('HECHO EN BARRANQUILLA · DTF RESPIRABLE · 0% PARCHES');
+        });
+      }
 
       renderCart();
     })();
