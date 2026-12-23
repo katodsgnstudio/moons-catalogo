@@ -26,19 +26,17 @@
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(cart)); } catch (e) {}
       }
 
-      const UI_AUDIO = {};
+      let tapAudio = null;
       function playUiSound(type) {
         try {
+          if (type !== 'tap') return;
           if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-          const valid = ['tap', 'add', 'open', 'error'];
-          const key = valid.includes(type) ? type : 'tap';
-          if (!UI_AUDIO[key]) {
-            UI_AUDIO[key] = new Audio(`./audio/${key}.mp3?v=20261223e`);
-            UI_AUDIO[key].preload = 'auto';
+          if (!tapAudio) {
+            tapAudio = new Audio('./audio/tap.mp3?v=20261223f');
+            tapAudio.preload = 'auto';
           }
-          const snd = UI_AUDIO[key];
-          snd.currentTime = 0;
-          snd.play().catch(() => {});
+          tapAudio.currentTime = 0;
+          tapAudio.play().catch(() => {});
         } catch (e) {}
       }
 
