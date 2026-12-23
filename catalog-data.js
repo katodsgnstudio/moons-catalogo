@@ -87,7 +87,7 @@ window.MOONS_THEMES = {
     grid1: {
       eyebrow: '01 / CURADURÍA PERMANENTE',
       title: 'REFERENCIAS PRINCIPALES',
-      refs: ['MNS-02', 'MNS-03', 'MNS-04', 'MNS-C01', 'MNS-C02']
+      refs: ['MNS-02', 'MNS-03', 'MNS-04', 'MNS-10', 'MNS-C01', 'MNS-C02']
     },
     grid2: {
       eyebrow: '02 / ESENCIALES LIFESTYLE & OVERSIZE',
@@ -278,7 +278,7 @@ window.MOONS_THEMES = {
     grid1: {
       eyebrow: '01 / PAREJAS & ESTUDIO',
       title: 'FAVORITAS PARA REGALAR',
-      refs: ['MNS-09', 'MNS-01', 'MNS-02']
+      refs: ['MNS-09', 'MNS-10', 'MNS-01', 'MNS-02']
     },
     grid2: {
       eyebrow: '02 / SILUETAS PARA REGALAR',
@@ -551,6 +551,20 @@ window.MOONS_PRODUCTS = [
     tag: 'MATCHING FIT',
     description: 'Pecho izquierdo minimalista en beige cálido para combinar en pareja o con tu mejor amigo/a.',
     img: 'img/mns09-mia-sobria.jpg',
+    fabrics: [
+      { label: 'POLIALGODÓN', name: 'Polialgodón', tier: 'regular', price: 39900 },
+      { label: 'ALGODÓN LICRADO', name: 'Algodón Licrado', tier: 'regular', price: 44900 }
+    ],
+    defaultFabricIdx: 0,
+    sizes: ['S', 'M', 'L', 'XL']
+  },
+  {
+    ref: 'MNS-10',
+    name: 'TRIKI MATCH',
+    tag: 'MATCHING FIT',
+    containImg: true,
+    description: 'Triki editorial en espalda sobre blanco limpio. Ideal para pareja, parche o regalo sin clichés.',
+    img: 'img/TRIKI.jpg',
     fabrics: [
       { label: 'POLIALGODÓN', name: 'Polialgodón', tier: 'regular', price: 39900 },
       { label: 'ALGODÓN LICRADO', name: 'Algodón Licrado', tier: 'regular', price: 44900 }

@@ -360,7 +360,12 @@
 
           <label class="block">
             <span class="font-mono text-[10px] uppercase font-semibold block mb-1" style="color: var(--text-muted);">Nombre completo *</span>
-            <input id="cart-buyer-name" type="text" placeholder="Tu nombre y apellido" class="w-full text-xs py-1.5 px-2.5 editorial-border bg-white text-[#1E1E21]" />
+            <input id="cart-buyer-name" type="text" required placeholder="Tu nombre y apellido" class="w-full text-xs py-1.5 px-2.5 editorial-border bg-white text-[#1E1E21]" />
+          </label>
+
+          <label class="block">
+            <span class="font-mono text-[10px] uppercase font-semibold block mb-1" style="color: var(--text-muted);">Celular / WhatsApp *</span>
+            <input id="cart-buyer-phone" type="tel" required placeholder="Ej. 300 123 4567" class="w-full text-xs py-1.5 px-2.5 editorial-border bg-white text-[#1E1E21]" />
           </label>
 
           <label class="block">
@@ -379,10 +384,13 @@
             </label>
           </div>
 
-          <label class="block">
-            <span class="font-mono text-[10px] uppercase font-semibold block mb-1" style="color: var(--text-muted);">Dirección y barrio *</span>
-            <input id="cart-address" type="text" placeholder="Ej. Cra 45 # 80-20, Barrio Alto Prado" class="w-full text-xs py-1.5 px-2.5 editorial-border bg-white text-[#1E1E21]" />
-          </label>
+          <div class="space-y-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-[10px] uppercase font-semibold" style="color: var(--text-muted);">Dirección y barrio *</span>
+              <a id="verify-maps-link" href="#" target="_blank" rel="noopener noreferrer" class="font-mono text-[10px] font-bold uppercase underline text-[#C61A27] hover:opacity-80">Verificar en Google Maps ↗</a>
+            </div>
+            <input id="cart-address" type="text" required placeholder="Ej. Cra 45 # 80-20, Barrio Alto Prado" class="w-full text-xs py-1.5 px-2.5 editorial-border bg-white text-[#1E1E21]" />
+          </div>
 
           <div id="cart-carrier-wrap" class="hidden">
             <label class="block">

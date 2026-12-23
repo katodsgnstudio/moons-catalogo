@@ -496,9 +496,18 @@
         `;
 
         const buyerName = (document.getElementById('cart-buyer-name').value || '').trim();
+        const buyerPhone = (document.getElementById('cart-buyer-phone').value || '').trim();
         const buyerCity = (document.getElementById('cart-city').value || '').trim();
         const buyerAddr = (document.getElementById('cart-address').value || '').trim();
         const carrier = document.getElementById('cart-carrier').value;
+        const zoneLabel = totals.deliveryMode === 'nacional'
+          ? (buyerCity || 'Colombia')
+          : (totals.deliveryMode === 'area_metro' ? 'Área Metropolitana de Barranquilla, Atlántico' : 'Barranquilla, Atlántico');
+        const mapsQuery = buyerAddr ? `${buyerAddr}, ${zoneLabel}, Colombia` : `${zoneLabel}, Colombia`;
+        const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapsQuery)}`;
+        const verifyLink = document.getElementById('verify-maps-link');
+        if (verifyLink) verifyLink.setAttribute('href', mapsUrl);
+
         const payment = totals.deliveryMode === 'nacional'
           ? 'Pago anticipado de prendas (Transferencia/Nequi) + flete al cobro al recibir'
           : document.getElementById('cart-payment').value;
@@ -527,8 +536,10 @@
         lines.push("");
         lines.push("DATOS DEL COMPRADOR:");
         lines.push(`• Nombre: ${buyerName || '(pendiente)'}`);
+        lines.push(`• Celular: ${buyerPhone || '(pendiente)'}`);
         lines.push(`• Zona / Ciudad: ${totals.deliveryMode === 'nacional' ? (buyerCity || 'Resto de Colombia') : (totals.deliveryMode === 'area_metro' ? 'Área Metropolitana' : 'Barranquilla')}`);
         lines.push(`• Dirección y barrio: ${buyerAddr || '(pendiente)'}`);
+        if (buyerAddr) lines.push(`• Google Maps: ${mapsUrl}`);
         if (totals.deliveryMode === 'nacional') lines.push(`• Transportadora: ${carrier}`);
 
         waBtn.setAttribute('href', `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`);
@@ -684,24 +695,56 @@
       document.getElementById('cart-delivery').addEventListener('change', renderCart);
       document.getElementById('cart-payment').addEventListener('change', renderCart);
       document.getElementById('cart-carrier').addEventListener('change', renderCart);
-      ['cart-buyer-name', 'cart-city', 'cart-address'].forEach(id => {
-        document.getElementById(id).addEventListener('input', renderCart);
+      ['cart-buyer-name', 'cart-buyer-phone', 'cart-city', 'cart-address'].forEach(id => {
+        const el = document.getElementById(id);
+        el.addEventListener('input', () => {
+          el.classList.remove('ring-2', 'ring-[#C61A27]');
+          renderCart();
+        });
       });
+
+      const verifyMapsLink = document.getElementById('verify-maps-link');
+      if (verifyMapsLink) {
+        verifyMapsLink.addEventListener('click', (e) => {
+          const addr = document.getElementById('cart-address');
+          if (!addr.value.trim()) {
+            e.preventDefault();
+            addr.focus();
+            addr.classList.add('ring-2', 'ring-[#C61A27]');
+            showToast('Escribe tu dirección para verificarla en Maps');
+          }
+        });
+      }
+
+      function failField(el, msg) {
+        el.focus();
+        el.classList.add('ring-2', 'ring-[#C61A27]');
+        showToast(msg);
+      }
 
       document.getElementById('cart-whatsapp-btn').addEventListener('click', (e) => {
         const name = document.getElementById('cart-buyer-name');
+        const phone = document.getElementById('cart-buyer-phone');
         const addr = document.getElementById('cart-address');
         const city = document.getElementById('cart-city');
         const mode = document.getElementById('cart-delivery').value;
         const habeas = document.getElementById('cart-habeas');
-        if (!name.value.trim()) {
-          e.preventDefault(); name.focus(); showToast('Ingresa tu nombre completo'); return;
+
+        const phoneDigits = phone.value.replace(/\D/g, '');
+        const addrVal = addr.value.trim();
+        const validAddr = addrVal.length >= 8 && /[a-zA-ZÀ-ÿ]/.test(addrVal) && /\d/.test(addrVal);
+
+        if (name.value.trim().length < 3) {
+          e.preventDefault(); failField(name, 'Ingresa tu nombre completo'); return;
         }
-        if (mode === 'nacional' && !city.value.trim()) {
-          e.preventDefault(); city.focus(); showToast('Ingresa tu ciudad o municipio'); return;
+        if (phoneDigits.length < 7) {
+          e.preventDefault(); failField(phone, 'Ingresa un celular/WhatsApp válido'); return;
         }
-        if (!addr.value.trim()) {
-          e.preventDefault(); addr.focus(); showToast('Ingresa tu dirección y barrio'); return;
+        if (mode === 'nacional' && city.value.trim().length < 3) {
+          e.preventDefault(); failField(city, 'Ingresa tu ciudad o municipio'); return;
+        }
+        if (!validAddr) {
+          e.preventDefault(); failField(addr, 'Ingresa dirección completa (ej. Cra 45 # 80-20, Barrio)'); return;
         }
         if (!habeas.checked) {
           e.preventDefault(); habeas.focus(); showToast('Acepta la Política de Privacidad'); return;
