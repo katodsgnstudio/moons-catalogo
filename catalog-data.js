@@ -562,7 +562,6 @@ window.MOONS_PRODUCTS = [
     ref: 'MNS-10',
     name: 'TRIKI MATCH',
     tag: 'MATCHING FIT',
-    containImg: true,
     description: 'Triki editorial en espalda sobre blanco limpio. Ideal para pareja, parche o regalo sin clichés.',
     img: 'img/TRIKI.jpg',
     fabrics: [
