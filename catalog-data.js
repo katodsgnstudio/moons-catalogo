@@ -34,7 +34,7 @@ window.MOONS_THEMES = {
       badge: 'CATÁLOGO OFICIAL // MOON\'S',
       brandTag: 'KATO.DSGN × MOON\'S',
       headline: 'STREETWEAR LIGERO PARA EL CLIMA DE BARRANQUILLA.',
-      body: 'Polialgodón fresco ($39.900) y Algodón Licrado ($44.900). Domicilio gratis en Combo Dúo.',
+      body: 'Cuello Redondo $39.900 · 100% Algodón $44.900 · Oversize Pesada $64.900 · Combos Dúo desde $74.900.',
       cta1: 'EXPLORAR CATÁLOGO',
       cta2: 'COMBOS DÚO'
     },
@@ -51,23 +51,23 @@ window.MOONS_THEMES = {
       fallbackImg: 'img/mns01-espalda.jpg',
       alt: 'Sorry But I Don\'t Care — MOON\'S',
       refLabel: '02 / REF. MNS-01',
-      priceLabel: '$52.900'
+      priceLabel: '$64.900'
     },
     ticker: [
       'MOON\'S BARRANQUILLA',
-      'POLIALGODÓN $39.900',
-      'ALGODÓN LICRADO $44.900',
-      'OVERSIZE $52.900',
-      'DOMICILIO GRATIS EN COMBO DÚO'
+      'CUELLO REDONDO $39.900',
+      '100% ALGODÓN $44.900',
+      'OVERSIZE PESADA $64.900',
+      'COMBOS DÚO DESDE $74.900'
     ],
     benefits: [
       {
-        tag: '01 / POLIALGODÓN',
+        tag: '01 / CUELLO REDONDO',
         title: 'FRESCO & LIVIANO',
-        desc: 'Ideal para el clima cálido de Barranquilla; no se encoge ni se arruga.'
+        desc: 'Algodón Cuello Redondo regular para el clima cálido de Barranquilla; no se encoge ni se arruga.'
       },
       {
-        tag: '02 / ALGODÓN LICRADO',
+        tag: '02 / 100% ALGODÓN',
         title: 'HORMA STREETWEAR',
         desc: 'Suave al tacto, mejor caída y cuello firme que no se deforma.'
       },
@@ -92,7 +92,7 @@ window.MOONS_THEMES = {
     grid2: {
       eyebrow: '02 / ESENCIALES LIFESTYLE & OVERSIZE',
       title: 'SILUETAS FAVORITAS TODO EL AÑO',
-      badge: 'POLIALGODÓN $39.900 · LICRADO $44.900 · OVERSIZE $52.900',
+      badge: 'CUELLO REDONDO $39.900 · 100% ALGODÓN $44.900 · OVERSIZE PESADA $64.900',
       refs: ['MNS-05', 'MNS-06', 'MNS-07']
     },
     tarifarioTitle: 'ARMA TU COMBO DÚO · COLECCIÓN 27',
@@ -128,8 +128,8 @@ window.MOONS_THEMES = {
     heroLeft: {
       badge: 'CARTEL DE TEMPORADA',
       brandTag: 'KATO.DSGN × MOON\'S',
-      headline: '¡AJÁ, Y QUÉ! ARMA TU PINTA EN POLIALGODÓN FRESCO Y ALGODÓN LICRADO.',
-      body: 'Referencias oficiales MOON\'S curadas desde Barranquilla. Domicilio gratis en Combo Dúo.',
+      headline: '¡AJÁ, Y QUÉ! ARMA TU PINTA EN CUELLO REDONDO FRESCO Y 100% ALGODÓN.',
+      body: 'Referencias oficiales MOON\'S curadas desde Barranquilla. Cuello Redondo $39.900 · 100% Algodón $44.900 · Combos Dúo desde $74.900.',
       cta1: 'EXPLORAR DROP 27',
       cta2: 'COMBOS DÚO →'
     },
@@ -153,18 +153,18 @@ window.MOONS_THEMES = {
       'BARRANQUILLA',
       'VÍA 40 · 27',
       'QUIEN LO VIVE ES QUIEN LO GOZA',
-      'POLIALGODÓN $39.900',
-      'LICRADO $44.900',
-      'DOMICILIO GRATIS COMBO DÚO'
+      'CUELLO REDONDO $39.900',
+      '100% ALGODÓN $44.900',
+      'COMBOS DÚO DESDE $74.900'
     ],
     benefits: [
       {
-        tag: '01 / POLIALGODÓN',
+        tag: '01 / CUELLO REDONDO',
         title: 'FRESCO & LIVIANO',
-        desc: 'Ideal para el clima cálido de Barranquilla; no se encoge ni se arruga.'
+        desc: 'Algodón Cuello Redondo regular para el clima cálido de Barranquilla; no se encoge ni se arruga.'
       },
       {
-        tag: '02 / ALGODÓN LICRADO',
+        tag: '02 / 100% ALGODÓN',
         title: 'HORMA STREETWEAR',
         desc: 'Suave al tacto, mejor caída y cuello firme que no se deforma.'
       },
@@ -189,7 +189,7 @@ window.MOONS_THEMES = {
     grid2: {
       eyebrow: '02 / ESENCIALES LIFESTYLE & OVERSIZE',
       title: 'SILUETAS FAVORITAS TODO EL AÑO',
-      badge: 'POLIALGODÓN $39.900 · LICRADO $44.900 · OVERSIZE $52.900',
+      badge: 'CUELLO REDONDO $39.900 · 100% ALGODÓN $44.900 · OVERSIZE PESADA $64.900',
       refs: ['MNS-05', 'MNS-06', 'MNS-07']
     },
     tarifarioTitle: 'ARMA TU COMBO DÚO · CARNAVAL 27',
@@ -248,17 +248,17 @@ window.MOONS_THEMES = {
     ticker: [
       'AMOR & AMISTAD',
       'COMBO DÚO CON DOMICILIO GRATIS EN B/QUILLA',
-      'POLIALGODÓN $39.900 · LICRADO $44.900',
+      'CUELLO REDONDO $39.900 · 100% ALGODÓN $44.900',
       'REGALA STREETWEAR'
     ],
     benefits: [
       {
-        tag: '01 / POLIALGODÓN',
+        tag: '01 / CUELLO REDONDO',
         title: 'FRESCO & LIVIANO',
-        desc: 'Ideal para el clima cálido de Barranquilla; no se encoge ni se arruga.'
+        desc: 'Algodón Cuello Redondo regular para el clima cálido de Barranquilla; no se encoge ni se arruga.'
       },
       {
-        tag: '02 / ALGODÓN LICRADO',
+        tag: '02 / 100% ALGODÓN',
         title: 'HORMA STREETWEAR',
         desc: 'Suave al tacto, mejor caída y cuello firme que no se deforma.'
       },
@@ -283,7 +283,7 @@ window.MOONS_THEMES = {
     grid2: {
       eyebrow: '02 / SILUETAS PARA REGALAR',
       title: 'REGALOS TOP DE TEMPORADA',
-      badge: 'POLIALGODÓN $39.900 · LICRADO $44.900 · OVERSIZE $52.900',
+      badge: 'CUELLO REDONDO $39.900 · 100% ALGODÓN $44.900 · OVERSIZE PESADA $64.900',
       refs: ['MNS-05', 'MNS-06', 'MNS-07']
     },
     tarifarioTitle: 'ARMA TU COMBO DÚO · AMOR & AMISTAD 27',
@@ -320,7 +320,7 @@ window.MOONS_THEMES = {
       badge: 'NOCHE DE ESTRENO',
       brandTag: 'KATO.DSGN × MOON\'S',
       headline: 'ASEGURA TU ESTRENO DEL 24 Y 31. PINTAS FRESCAS PARA LA BRISA DE DICIEMBRE.',
-      body: 'Polialgodón ligero y algodón licrado de cuello firme para celebrar en Barranquilla sin pasar calor.',
+      body: 'Algodón Cuello Redondo ligero y 100% Algodón de cuello firme para celebrar en Barranquilla sin pasar calor.',
       cta1: 'VER ESTRENOS',
       cta2: 'COMBOS REGALO'
     },
@@ -337,7 +337,7 @@ window.MOONS_THEMES = {
       fallbackImg: 'img/mns01-espalda.jpg',
       alt: 'Sorry But I Don\'t Care — Estreno Diciembre',
       refLabel: '02 / REF. MNS-01',
-      priceLabel: '$52.900'
+      priceLabel: '$64.900'
     },
     ticker: [
       'DICIEMBRE 27',
@@ -348,12 +348,12 @@ window.MOONS_THEMES = {
     ],
     benefits: [
       {
-        tag: '01 / POLIALGODÓN',
+        tag: '01 / CUELLO REDONDO',
         title: 'FRESCO EN BRISA',
         desc: 'Ideal para las noches de velitas, 24 y 31 en Barranquilla; liviano y sin arrugas.'
       },
       {
-        tag: '02 / ALGODÓN LICRADO',
+        tag: '02 / 100% ALGODÓN',
         title: 'HORMA DE ESTRENO',
         desc: 'Caída estructurada, tacto suave y cuello firme que mantiene su forma.'
       },
@@ -378,7 +378,7 @@ window.MOONS_THEMES = {
     grid2: {
       eyebrow: '02 / ESENCIALES PARA REGALAR',
       title: 'TOP REGALOS & OVERSIZE',
-      badge: 'POLIALGODÓN $39.900 · LICRADO $44.900 · OVERSIZE $52.900',
+      badge: 'CUELLO REDONDO $39.900 · 100% ALGODÓN $44.900 · OVERSIZE PESADA $64.900',
       refs: ['MNS-05', 'MNS-06', 'MNS-07']
     },
     tarifarioTitle: 'COMBOS PARA REGALAR · DICIEMBRE 27',
@@ -405,9 +405,9 @@ window.MOONS_PRODUCTS = [
     altImg: 'img/mns01-pecho.jpg',
     viewLabels: ['VISTA ESPALDA', 'VISTA PECHO · DADOS 3D'],
     fabrics: [
-      { label: 'POLIALGODÓN', name: 'Polialgodón', tier: 'regular', price: 39900 },
-      { label: 'ALGODÓN LICRADO', name: 'Algodón Licrado', tier: 'regular', price: 44900 },
-      { label: 'OVERSIZE', name: 'Oversize', tier: 'oversize', price: 52900 }
+      { label: 'CUELLO REDONDO', name: 'Algodón Cuello Redondo', tier: 'regular', price: 39900 },
+      { label: '100% ALGODÓN', name: '100% Algodón', tier: 'regular', price: 44900 },
+      { label: 'OVERSIZE PESADA', name: 'Oversize Tela Pesada 100% Algodón', tier: 'oversize', price: 64900 }
     ],
     defaultFabricIdx: 2,
     sizes: ['S', 'M', 'L', 'XL']
@@ -421,8 +421,8 @@ window.MOONS_PRODUCTS = [
     img: 'img/carnaval-costenita.jpg',
     fallbackImg: 'img/mns04-modelo.jpg',
     fabrics: [
-      { label: 'POLIALGODÓN', name: 'Polialgodón', tier: 'regular', price: 39900 },
-      { label: 'ALGODÓN LICRADO', name: 'Algodón Licrado', tier: 'regular', price: 44900 }
+      { label: 'CUELLO REDONDO', name: 'Algodón Cuello Redondo', tier: 'regular', price: 39900 },
+      { label: '100% ALGODÓN', name: '100% Algodón', tier: 'regular', price: 44900 }
     ],
     defaultFabricIdx: 0,
     sizes: ['S', 'M', 'L', 'XL']
@@ -432,14 +432,14 @@ window.MOONS_PRODUCTS = [
     name: 'COSTEÑO CORE',
     tag: 'CARNAVAL 27',
     tag2: 'FRONTAL',
-    description: 'Estampado frontal de alto contraste. Curaduría Carnaval 27 para clima cálido en Polialgodón o Licrado.',
+    description: 'Estampado frontal de alto contraste. Curaduría Carnaval 27 para clima cálido en Cuello Redondo o 100% Algodón.',
     img: 'img/carnaval-costeno.jpg',
     altImg: 'img/carnaval-costeno-alt.jpg',
     fallbackImg: 'img/mns01-pecho.jpg',
     viewLabels: ['MODOR SUPPORT', 'CALLE CREMA'],
     fabrics: [
-      { label: 'POLIALGODÓN', name: 'Polialgodón', tier: 'regular', price: 39900 },
-      { label: 'ALGODÓN LICRADO', name: 'Algodón Licrado', tier: 'regular', price: 44900 }
+      { label: 'CUELLO REDONDO', name: 'Algodón Cuello Redondo', tier: 'regular', price: 39900 },
+      { label: '100% ALGODÓN', name: '100% Algodón', tier: 'regular', price: 44900 }
     ],
     defaultFabricIdx: 0,
     sizes: ['S', 'M', 'L', 'XL']
@@ -453,9 +453,9 @@ window.MOONS_PRODUCTS = [
     altImg: 'img/mns02-negro.jpg',
     viewLabels: ['CAFÉ', 'NEGRO'],
     fabrics: [
-      { label: 'POLIALGODÓN', name: 'Polialgodón', tier: 'regular', price: 39900 },
-      { label: 'ALGODÓN LICRADO', name: 'Algodón Licrado', tier: 'regular', price: 44900 },
-      { label: 'OVERSIZE', name: 'Oversize', tier: 'oversize', price: 52900 }
+      { label: 'CUELLO REDONDO', name: 'Algodón Cuello Redondo', tier: 'regular', price: 39900 },
+      { label: '100% ALGODÓN', name: '100% Algodón', tier: 'regular', price: 44900 },
+      { label: 'OVERSIZE PESADA', name: 'Oversize Tela Pesada 100% Algodón', tier: 'oversize', price: 64900 }
     ],
     defaultFabricIdx: 2,
     sizes: ['S', 'M', 'L', 'XL']
@@ -467,8 +467,8 @@ window.MOONS_PRODUCTS = [
     description: 'Ilustración de trazo abierto en azul cobalto sobre blanco o beige, pensada para clima cálido.',
     img: 'img/mns03-summer.jpg',
     fabrics: [
-      { label: 'POLIALGODÓN', name: 'Polialgodón', tier: 'regular', price: 39900 },
-      { label: 'ALGODÓN LICRADO', name: 'Algodón Licrado', tier: 'regular', price: 44900 }
+      { label: 'CUELLO REDONDO', name: 'Algodón Cuello Redondo', tier: 'regular', price: 39900 },
+      { label: '100% ALGODÓN', name: '100% Algodón', tier: 'regular', price: 44900 }
     ],
     defaultFabricIdx: 0,
     sizes: ['S', 'M', 'L', 'XL']
@@ -482,8 +482,8 @@ window.MOONS_PRODUCTS = [
     altImg: 'img/mns04-estudio.jpg',
     viewLabels: ['MODELO', 'ESTUDIO'],
     fabrics: [
-      { label: 'POLIALGODÓN', name: 'Polialgodón', tier: 'regular', price: 39900 },
-      { label: 'ALGODÓN LICRADO', name: 'Algodón Licrado', tier: 'regular', price: 44900 }
+      { label: 'CUELLO REDONDO', name: 'Algodón Cuello Redondo', tier: 'regular', price: 39900 },
+      { label: '100% ALGODÓN', name: '100% Algodón', tier: 'regular', price: 44900 }
     ],
     defaultFabricIdx: 0,
     sizes: ['S', 'M', 'L', 'XL']
@@ -494,10 +494,10 @@ window.MOONS_PRODUCTS = [
     tag: 'OVERSIZE',
     darkCard: true,
     containImg: true,
-    description: 'Silueta oversize en algodón licrado negro azabache de cuello firme con tipografía condensada en espalda.',
+    description: 'Silueta oversize en tela pesada 100% algodón negro azabache de cuello firme con tipografía condensada en espalda.',
     img: 'img/mns05-love.jpg',
     fabrics: [
-      { label: 'OVERSIZE', name: 'Oversize', tier: 'oversize', price: 52900 }
+      { label: 'OVERSIZE PESADA', name: 'Oversize Tela Pesada 100% Algodón', tier: 'oversize', price: 64900 }
     ],
     defaultFabricIdx: 0,
     sizes: ['S', 'M', 'L', 'XL']
@@ -509,8 +509,8 @@ window.MOONS_PRODUCTS = [
     description: 'Ilustración fina azul y carmesí en espalda + mini taza al pecho.',
     img: 'img/mns06-slow-mornings.jpg',
     fabrics: [
-      { label: 'POLIALGODÓN', name: 'Polialgodón', tier: 'regular', price: 39900 },
-      { label: 'ALGODÓN LICRADO', name: 'Algodón Licrado', tier: 'regular', price: 44900 }
+      { label: 'CUELLO REDONDO', name: 'Algodón Cuello Redondo', tier: 'regular', price: 39900 },
+      { label: '100% ALGODÓN', name: '100% Algodón', tier: 'regular', price: 44900 }
     ],
     defaultFabricIdx: 0,
     sizes: ['S', 'M', 'L', 'XL']
@@ -522,8 +522,8 @@ window.MOONS_PRODUCTS = [
     description: 'Arte bicolor en trazo continuo sobre blanco hueso, ideal para regalo.',
     img: 'img/mns07-la-vie.jpg',
     fabrics: [
-      { label: 'POLIALGODÓN', name: 'Polialgodón', tier: 'regular', price: 39900 },
-      { label: 'ALGODÓN LICRADO', name: 'Algodón Licrado', tier: 'regular', price: 44900 }
+      { label: 'CUELLO REDONDO', name: 'Algodón Cuello Redondo', tier: 'regular', price: 39900 },
+      { label: '100% ALGODÓN', name: '100% Algodón', tier: 'regular', price: 44900 }
     ],
     defaultFabricIdx: 0,
     sizes: ['S', 'M', 'L', 'XL']
@@ -538,9 +538,8 @@ window.MOONS_PRODUCTS = [
     altImg: 'img/parejas-duo.jpg',
     viewLabels: ['MNS-08 · BLANCO', 'DUPLA PAREJA'],
     fabrics: [
-      { label: 'POLIALGODÓN', name: 'Polialgodón', tier: 'regular', price: 39900 },
-      { label: 'ALGODÓN LICRADO', name: 'Algodón Licrado', tier: 'regular', price: 44900 },
-      { label: 'OVERSIZE', name: 'Oversize', tier: 'oversize', price: 52900 }
+      { label: 'CUELLO REDONDO', name: 'Algodón Cuello Redondo', tier: 'regular', price: 39900 },
+      { label: '100% ALGODÓN', name: '100% Algodón', tier: 'regular', price: 44900 }
     ],
     defaultFabricIdx: 0,
     sizes: ['S', 'M', 'L', 'XL']
@@ -552,8 +551,8 @@ window.MOONS_PRODUCTS = [
     description: 'Pecho izquierdo minimalista en beige cálido para combinar en pareja o con tu mejor amigo/a.',
     img: 'img/mns09-mia-sobria.jpg',
     fabrics: [
-      { label: 'POLIALGODÓN', name: 'Polialgodón', tier: 'regular', price: 39900 },
-      { label: 'ALGODÓN LICRADO', name: 'Algodón Licrado', tier: 'regular', price: 44900 }
+      { label: 'CUELLO REDONDO', name: 'Algodón Cuello Redondo', tier: 'regular', price: 39900 },
+      { label: '100% ALGODÓN', name: '100% Algodón', tier: 'regular', price: 44900 }
     ],
     defaultFabricIdx: 0,
     sizes: ['S', 'M', 'L', 'XL']
@@ -565,8 +564,8 @@ window.MOONS_PRODUCTS = [
     description: 'Triki editorial en espalda sobre blanco limpio. Ideal para pareja, parche o regalo sin clichés.',
     img: 'img/TRIKI.jpg',
     fabrics: [
-      { label: 'POLIALGODÓN', name: 'Polialgodón', tier: 'regular', price: 39900 },
-      { label: 'ALGODÓN LICRADO', name: 'Algodón Licrado', tier: 'regular', price: 44900 }
+      { label: 'CUELLO REDONDO', name: 'Algodón Cuello Redondo', tier: 'regular', price: 39900 },
+      { label: '100% ALGODÓN', name: '100% Algodón', tier: 'regular', price: 44900 }
     ],
     defaultFabricIdx: 0,
     sizes: ['S', 'M', 'L', 'XL']

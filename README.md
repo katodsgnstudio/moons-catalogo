@@ -20,7 +20,8 @@ Por defecto carga `data-theme="base"`. Para probar o enlazar campañas estaciona
 - `?theme=diciembre` — Diciembre 27 (modo oscuro con franjas hueso `#F4F1EA`)
 
 ## Tarifario y reglas de negocio
-- **Prendas:** Polialgodón `$39.900` · Algodón Licrado `$44.900` · Oversize `$52.900`.
-- **Combos Dúo:** Polialgodón `$74.900` · Algodón Licrado `$84.900` · Mixto `$89.900` · Oversize `$99.900`.
+- **Prendas:** Algodón Cuello Redondo `$39.900` · 100% Algodón `$44.900` · Oversize Tela Pesada 100% Algodón `$64.900`.
+- **Combos Dúo:** Cuello Redondo `$74.900` · 100% Algodón `$84.900` · Mixto `$99.900` · Oversize `$119.900`.
+- **Pedidos grupales / lotes (4+ / 6+ / 12+):** desde `$29.900` c/u cotizando por WhatsApp (50 % de anticipo).
 - **Domicilio Barranquilla:** `$5.000` (1 prenda) / **Gratis** en 2+ prendas.
 - **Anticipo de producción (50 %):** aplicado automáticamente en pedidos de 2+ prendas o envíos nacionales (flete al cobro).

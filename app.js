@@ -225,7 +225,7 @@
                   </div>
                   <h3 class="font-headline text-2xl sm:text-3xl font-bold uppercase">COSTEÑITA CORE + COSTEÑO CORE</h3>
                   <p class="text-xs leading-relaxed" style="color: var(--text-muted);">
-                    Lleva las dos referencias frontales de Carnaval 27 en Polialgodón fresco (<strong>$74.900</strong> el par) o Algodón Licrado (<strong>$84.900</strong> el par) con <strong>domicilio GRATIS en Barranquilla</strong>.
+                    Lleva las dos referencias frontales de Carnaval 27 en Algodón Cuello Redondo (<strong>$74.900</strong> el par) o 100% Algodón (<strong>$84.900</strong> el par) con <strong>domicilio GRATIS en Barranquilla</strong>.
                   </p>
                 </div>
 
@@ -248,8 +248,8 @@
                   <label class="block text-xs">
                     <span class="font-mono text-[10px] font-bold uppercase block mb-1">Tela del Combo</span>
                     <select id="carnaval-duo-fabric" class="w-full editorial-border py-1.5 px-2 text-xs font-mono font-bold">
-                      <option value="Polialgodón|39900|74900">Polialgodón ($74.900 el Combo Dúo)</option>
-                      <option value="Algodón Licrado|44900|84900">Algodón Licrado ($84.900 el Combo Dúo)</option>
+                      <option value="Algodón Cuello Redondo|39900|74900">Algodón Cuello Redondo ($74.900 el Combo Dúo)</option>
+                      <option value="100% Algodón|44900|84900">100% Algodón ($84.900 el Combo Dúo)</option>
                     </select>
                   </label>
                   <div class="flex items-center justify-between pt-2">
@@ -347,8 +347,8 @@
 
         if (mode === 'matching-fit') {
           document.getElementById('featured-badge-btn').addEventListener('click', () => {
-            addToCart({ ref: 'MNS-08', name: 'MIA AMORE ESPALDA', fabric: 'Polialgodón', tier: 'regular', price: 39900, size: 'M', img: 'img/mns08-mia-espalda.jpg' });
-            addToCart({ ref: 'MNS-09', name: 'MIA AMORE SOBRIA', fabric: 'Polialgodón', tier: 'regular', price: 39900, size: 'M', img: 'img/mns09-mia-sobria.jpg' });
+            addToCart({ ref: 'MNS-08', name: 'MIA AMORE ESPALDA', fabric: 'Algodón Cuello Redondo', tier: 'regular', price: 39900, size: 'M', img: 'img/mns08-mia-espalda.jpg' });
+            addToCart({ ref: 'MNS-09', name: 'MIA AMORE SOBRIA', fabric: 'Algodón Cuello Redondo', tier: 'regular', price: 39900, size: 'M', img: 'img/mns09-mia-sobria.jpg' });
             document.getElementById('cart-overlay').classList.remove('hidden');
           });
         }
@@ -382,12 +382,12 @@
 
         while (overs.length >= 2) {
           const a = overs.shift(), b = overs.shift();
-          comboTotal += Math.min(99900, a.price + b.price);
+          comboTotal += Math.min(119900, a.price + b.price);
           comboCount++;
         }
         while (overs.length >= 1 && regs.length >= 1) {
           const a = overs.shift(), b = regs.shift();
-          comboTotal += Math.min(89900, a.price + b.price);
+          comboTotal += Math.min(99900, a.price + b.price);
           comboCount++;
         }
         while (regs.length >= 2) {
@@ -709,7 +709,7 @@
           function getState() {
             const fabBtn = card.querySelector('.fabric-btn[aria-pressed="true"]');
             const pObj = PRODUCT_MAP[ref];
-            const defFab = pObj ? pObj.fabrics[pObj.defaultFabricIdx || 0] : { name: 'Algodón Licrado', tier: 'regular', price: 44900 };
+            const defFab = pObj ? pObj.fabrics[pObj.defaultFabricIdx || 0] : { name: '100% Algodón', tier: 'regular', price: 44900 };
             const sizeBtn = card.querySelector('.size-btn[aria-pressed="true"]');
             const imgEl = card.querySelector('.product-main-img');
             return {
@@ -837,7 +837,7 @@
               <span class="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#C61A27] block">PREVENTA · CARNAVAL 27</span>
               <h2 class="font-headline text-2xl sm:text-3xl font-bold uppercase tracking-tight" style="color: var(--text-main);">ENCARGA DESDE YA TU PRENDA DE CARNAVAL A TU GUSTO</h2>
               <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-muted);">
-                Pide el Drop oficial o envíanos tu propio diseño para estampar en DTF respirable (Polialgodón $39.900 o Algodón Licrado $44.900).
+                Pide el Drop oficial o envíanos tu propio diseño para estampar en DTF respirable (Algodón Cuello Redondo $39.900 o 100% Algodón $44.900).
               </p>
             </div>
             <div class="flex flex-wrap items-center gap-2.5 shrink-0">
