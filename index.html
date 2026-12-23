@@ -335,8 +335,14 @@
     </div>
   </div>
 
+  <!-- BOTÓN FLOTANTE MÓVIL DE BOLSA -->
+  <button id="mobile-cart-fab" type="button" class="md:hidden fixed bottom-4 right-4 z-40 hidden items-center gap-2 px-4 py-3 font-mono text-xs font-bold uppercase tracking-wider shadow-lg" style="background-color: var(--topbar-bg); color: var(--topbar-text); border: 1.5px solid var(--accent-secondary);" aria-label="Abrir bolsa de compras">
+    <span>VER BOLSA</span>
+    <span id="mobile-fab-count" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1 bg-[#C61A27] text-white text-[10px] font-bold tabular-nums">0</span>
+  </button>
+
   <!-- TOAST DE CONFIRMACIÓN -->
-  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[70] hidden px-5 py-2.5 text-xs font-mono font-bold uppercase tracking-wider" style="background-color: var(--topbar-bg); color: var(--topbar-text); border: 1.5px solid var(--accent-secondary);">
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[70] hidden px-5 py-2.5 text-xs font-mono font-bold uppercase tracking-wider" style="background-color: var(--topbar-bg); color: var(--topbar-text); border: 1.5px solid var(--accent-secondary);">
     Prenda agregada a tu bolsa
   </div>
 
@@ -436,7 +442,7 @@
 
       <div class="editorial-border-t px-5 py-4 space-y-3" style="background-color: var(--bg-subtle);">
         <div id="cart-summary" class="space-y-1.5 text-xs tabular-nums"></div>
-        <div id="cart-form-error" class="hidden p-2.5 bg-[#C61A27] text-white font-mono text-[11px] font-bold uppercase tracking-wide"></div>
+        <div id="cart-form-error" role="alert" aria-live="assertive" class="hidden p-2.5 bg-[#C61A27] text-white font-mono text-[11px] font-bold uppercase tracking-wide"></div>
 
         <a id="cart-whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 bg-[#C61A27] hover:opacity-90 text-white py-3.5 px-5 font-mono text-xs font-bold uppercase tracking-wider editorial-border transition-opacity">
           Enviar pedido completo por WhatsApp

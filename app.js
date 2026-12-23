@@ -414,6 +414,13 @@
 
         const totals = calculateCartTotals();
         badge.textContent = totals.totalUnits;
+        const mobileFab = document.getElementById('mobile-cart-fab');
+        const mobileFabCount = document.getElementById('mobile-fab-count');
+        if (mobileFab && mobileFabCount) {
+          mobileFabCount.textContent = totals.totalUnits;
+          mobileFab.classList.toggle('hidden', totals.totalUnits === 0);
+          mobileFab.classList.toggle('inline-flex', totals.totalUnits > 0);
+        }
 
         if (cart.length === 0) {
           container.innerHTML = '<div class="py-10 text-center text-sm" style="color: var(--text-muted);">Tu bolsa está vacía.<br/><span class="text-xs">Agrega prendas del catálogo y arma tu Combo Dúo.</span></div>';
@@ -553,6 +560,12 @@
         else cart.push({ ...item, qty: 1 });
         saveCart();
         renderCart();
+        const badge = document.getElementById('cart-count-badge');
+        if (badge) {
+          badge.classList.remove('badge-pop');
+          void badge.offsetWidth;
+          badge.classList.add('badge-pop');
+        }
         showToast(`Agregado: ${item.ref} (${item.size})`);
       }
 
@@ -634,7 +647,15 @@
           });
 
           const addBtn = card.querySelector('.add-cart-btn');
-          if (addBtn) addBtn.addEventListener('click', () => addToCart(getState()));
+          if (addBtn) {
+            const origText = addBtn.textContent.trim();
+            addBtn.addEventListener('click', () => {
+              addToCart(getState());
+              addBtn.textContent = '✓ AGREGADO';
+              clearTimeout(addBtn._t);
+              addBtn._t = setTimeout(() => { addBtn.textContent = origText; }, 1100);
+            });
+          }
 
           syncDirectWa();
         });
@@ -692,6 +713,8 @@
 
       const overlay = document.getElementById('cart-overlay');
       document.getElementById('open-cart-btn').addEventListener('click', () => overlay.classList.remove('hidden'));
+      const mobileFabBtn = document.getElementById('mobile-cart-fab');
+      if (mobileFabBtn) mobileFabBtn.addEventListener('click', () => overlay.classList.remove('hidden'));
       document.getElementById('close-cart-btn').addEventListener('click', () => overlay.classList.add('hidden'));
       overlay.addEventListener('click', e => { if (e.target === overlay) overlay.classList.add('hidden'); });
       document.getElementById('cart-delivery').addEventListener('change', renderCart);
@@ -823,7 +846,12 @@
       });
       document.getElementById('close-policy-modal').addEventListener('click', () => policyOverlay.classList.add('hidden'));
       policyOverlay.addEventListener('click', e => { if (e.target === policyOverlay) policyOverlay.classList.add('hidden'); });
-      document.addEventListener('keydown', e => { if (e.key === 'Escape') policyOverlay.classList.add('hidden'); });
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+          policyOverlay.classList.add('hidden');
+          overlay.classList.add('hidden');
+        }
+      });
 
       renderCart();
     })();
