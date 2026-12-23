@@ -35,43 +35,61 @@
           if (ctx.state === 'suspended') ctx.resume();
 
           const now = ctx.currentTime;
+
+          function noiseBurst(startTime, dur, filterFreq, q, vol) {
+            const len = Math.max(1, Math.floor(ctx.sampleRate * dur));
+            const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+            const data = buf.getChannelData(0);
+            for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * 0.35));
+            const src = ctx.createBufferSource();
+            src.buffer = buf;
+            const filter = ctx.createBiquadFilter();
+            filter.type = 'bandpass';
+            filter.frequency.setValueAtTime(filterFreq, startTime);
+            filter.Q.setValueAtTime(q, startTime);
+            const gain = ctx.createGain();
+            gain.gain.setValueAtTime(vol, startTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, startTime + dur);
+            src.connect(filter);
+            filter.connect(gain);
+            gain.connect(ctx.destination);
+            src.start(startTime);
+          }
+
           if (type === 'add') {
-            [[587.33, 0, 0.08], [880, 0.06, 0.14]].forEach(([freq, delay, dur]) => {
-              const osc = ctx.createOscillator();
-              const gain = ctx.createGain();
-              osc.type = 'sine';
-              osc.frequency.setValueAtTime(freq, now + delay);
-              gain.gain.setValueAtTime(0.08, now + delay);
-              gain.gain.exponentialRampToValueAtTime(0.001, now + delay + dur);
-              osc.connect(gain);
-              gain.connect(ctx.destination);
-              osc.start(now + delay);
-              osc.stop(now + delay + dur);
-            });
-          } else if (type === 'error') {
-            [220, 180].forEach((freq, idx) => {
-              const osc = ctx.createOscillator();
-              const gain = ctx.createGain();
-              osc.type = 'triangle';
-              osc.frequency.setValueAtTime(freq, now + idx * 0.09);
-              gain.gain.setValueAtTime(0.09, now + idx * 0.09);
-              gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.09 + 0.08);
-              osc.connect(gain);
-              gain.connect(ctx.destination);
-              osc.start(now + idx * 0.09);
-              osc.stop(now + idx * 0.09 + 0.08);
-            });
-          } else {
+            // Sello analógico + snap seco (sin campanita genérica)
             const osc = ctx.createOscillator();
             const gain = ctx.createGain();
-            osc.type = 'sine';
-            osc.frequency.setValueAtTime(520, now);
-            gain.gain.setValueAtTime(0.035, now);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.035);
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(145, now);
+            osc.frequency.exponentialRampToValueAtTime(58, now + 0.09);
+            gain.gain.setValueAtTime(0.16, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
             osc.connect(gain);
             gain.connect(ctx.destination);
             osc.start(now);
-            osc.stop(now + 0.035);
+            osc.stop(now + 0.1);
+            noiseBurst(now + 0.015, 0.032, 1650, 1.4, 0.11);
+          } else if (type === 'error') {
+            // Golpe seco grave
+            const osc = ctx.createOscillator();
+            const filter = ctx.createBiquadFilter();
+            const gain = ctx.createGain();
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(105, now);
+            osc.frequency.exponentialRampToValueAtTime(62, now + 0.12);
+            filter.type = 'lowpass';
+            filter.frequency.setValueAtTime(280, now);
+            gain.gain.setValueAtTime(0.12, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.13);
+            osc.connect(filter);
+            filter.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now);
+            osc.stop(now + 0.13);
+          } else {
+            // Clic mecánico corto de dial/tecla
+            noiseBurst(now, 0.014, 2400, 1.8, 0.075);
           }
         } catch (e) {}
       }
