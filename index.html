@@ -64,7 +64,7 @@
   <!-- 2. HEADER STICKY -->
   <header class="sticky top-0 z-40 editorial-border-b" style="background-color: var(--bg-page);">
     <div class="moons-container py-3 flex items-center justify-between gap-3">
-      <a href="#top" class="flex items-center gap-2.5 min-w-0">
+      <a href="?theme=base" class="flex items-center gap-2.5 min-w-0">
         <span class="font-headline text-2xl sm:text-3xl font-bold uppercase tracking-tight" style="color: var(--text-main);">MOON'S</span>
         <span id="header-theme-badge" class="font-mono text-[10px] font-bold uppercase tracking-[0.12em] px-2 py-0.5 shrink-0" style="background-color: var(--accent-secondary); color: var(--accent-secondary-text); border: 1px solid var(--header-badge-border, var(--border-subtle));">CATÁLOGO 27</span>
       </a>
@@ -73,7 +73,7 @@
         <a id="nav-featured" href="#seccion-destacada" class="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] hover:opacity-75 transition-opacity" style="color: var(--text-muted);">Catálogo</a>
         <a id="nav-oversize" href="#seccion-grid-2" class="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] hover:opacity-75 transition-opacity" style="color: var(--text-muted);">Oversize</a>
         <a id="nav-combos" href="#tarifario" class="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] hover:opacity-75 transition-opacity" style="color: var(--text-muted);">Combos Dúo</a>
-        <a href="?theme=carnaval" class="font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-[#C61A27] hover:opacity-75 transition-opacity">CARNAVAL 27</a>
+        <a id="nav-season-link" href="?theme=carnaval" class="font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-[#C61A27] hover:opacity-75 transition-opacity">CARNAVAL 27</a>
       </nav>
 
       <div class="flex items-center gap-2 shrink-0">
@@ -1054,6 +1054,13 @@
       // Inicialización
       applyTheme();
 
+      // Enlace estacional en navbar (volver a base si está en otro tema)
+      const navSeason = document.getElementById('nav-season-link');
+      if (navSeason && activeThemeId !== 'base') {
+        navSeason.href = '?theme=base';
+        navSeason.textContent = '← CATÁLOGO BASE';
+      }
+
       // Enlaces WhatsApp centralizados desde WHATSAPP_NUMBER
       const navWa = document.getElementById('nav-whatsapp-link');
       if (navWa) navWa.href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent("Hola MOON'S, quiero asesoría sobre el Catálogo 2026-2027")}`;
@@ -1144,7 +1151,7 @@
           html: `
             <p><strong>Derecho de retracto (compras de catálogo):</strong> Puedes ejercer el retracto dentro de los <strong>5 días hábiles</strong> siguientes a la entrega, siempre que la prenda esté sin uso, sin lavar, con etiquetas y en perfecto estado (el cliente asume el flete de retorno).</p>
             <p><strong>Excepción legal (Art. 47 Ley 1480 de 2011):</strong> Las prendas confeccionadas o estampadas bajo <strong>diseño personalizado del cliente</strong> (como encargos de Carnaval a tu gusto) <strong>no tienen derecho de retracto ni cambio por talla o diseño</strong>, salvo defecto de fabricación.</p>
-            <p><strong>Garantía (30 días):</strong> Cubre defectos de costura o desprendimiento anormal del estampado DTF.</p>
+            <p><strong>Garantía (30 días):</strong> Cubre defectos de costura o desprendimiento anormal del estampado DTF. La garantía aplica únicamente si se siguieron las instrucciones de cuidado DTF y no cubre desprendimiento por agua caliente, secadora, blanqueador o planchado directo sobre el arte.</p>
             <div class="p-3 editorial-border" style="background-color: var(--bg-subtle);">
               <strong>3 tips rápidos de cuidado DTF:</strong>
               <ul class="list-disc pl-4 mt-1 space-y-1">
