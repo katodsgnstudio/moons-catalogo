@@ -1,0 +1,399 @@
+/* ==========================================================================
+   MOON'S — Sistema de 4 Temas Estacionales (Stitch Editorial Architecture)
+   Interruptor único: <html data-theme="base|carnaval|amor-amistad|diciembre">
+   ========================================================================== */
+
+:root,
+[data-theme="base"] {
+  --bg-page: #FBFBF9;
+  --bg-card: #FBFBF9;
+  --bg-subtle: #F2F1EC;
+  --text-main: #141414;
+  --text-muted: #5D5F5D;
+  --border-subtle: #DCDCD6;
+  --border-color: #DCDCD6;
+  --border-soft: #E5E5DF;
+
+  --topbar-bg: #1E1E21;
+  --topbar-text: #FBFBF9;
+
+  --hero-left-bg: #1E2254;
+  --hero-left-text: #FBFBF9;
+  --hero-left-muted: #C8CBE8;
+  --hero-btn-primary-bg: #FBFBF9;
+  --hero-btn-primary-text: #1E2254;
+
+  --hero-right-bg: #1E1E21;
+  --hero-right-text: #FFFFFF;
+  --hero-right-badge-color: #C61A27;
+  --hero-right-footer-bg: #EAEAE5;
+  --hero-right-footer-text: #141414;
+
+  --accent-primary: #1E2254;
+  --accent-primary-text: #FBFBF9;
+  --accent-secondary: #EAEAE5;
+  --accent-secondary-text: #141414;
+  --header-badge-border: transparent;
+  --micro-badge-2-bg: #1E2254;
+  --micro-badge-2-text: #FBFBF9;
+  --accent-red: #C61A27;
+  --title-accent: #C61A27;
+
+  --btn-card-bg: #1E1E21;
+  --btn-card-text: #FFFFFF;
+  --price-color: #141414;
+  --tarifario-header-bg: #1E2254;
+  --tarifario-header-text: #FBFBF9;
+
+  --ticker-bg: #1E1E21;
+  --ticker-text: #FBFBF9;
+
+  --benefits-band-bg: transparent;
+  --benefit-bg: #FBFBF9;
+  --benefit-text: #141414;
+  --benefit-muted: #5D5F5D;
+  --benefit-border: #DCDCD6;
+  --benefit-3-bg: #EAEAE5;
+  --benefit-3-text: #141414;
+  --benefit-3-muted: #4A4A48;
+  --benefit-3-border: transparent;
+
+  --grid2-band-bg: transparent;
+  --grid2-band-text: #141414;
+  --grid2-band-muted: #5D5F5D;
+  --grid2-badge-bg: #FBFBF9;
+  --grid2-badge-text: #141414;
+
+  --pagos-bg: #EAEAE5;
+  --pagos-text: #141414;
+  --pagos-muted: #4A4A48;
+  --pagos-border: transparent;
+  --pagos-btn-bg: #141414;
+  --pagos-btn-text: #FFFFFF;
+
+  --dark-card-bg: #141414;
+  --dark-card-text: #FBFBF9;
+
+  --footer-bg: #1E1E21;
+  --footer-text: #FBFBF9;
+}
+
+[data-theme="carnaval"] {
+  --bg-page: #F4EDE0;
+  --bg-card: #F4EDE0;
+  --bg-subtle: #EAE1D0;
+  --text-main: #141414;
+  --text-muted: #5A554C;
+  --border-subtle: #CBC3B2;
+  --border-color: #CBC3B2;
+  --border-soft: #D8D0C0;
+
+  --topbar-bg: #1B2058;
+  --topbar-text: #F4EDE0;
+
+  --hero-left-bg: #1B2058;
+  --hero-left-text: #FBFBF9;
+  --hero-left-muted: #C8CBE8;
+  --hero-btn-primary-bg: #F2B705;
+  --hero-btn-primary-text: #141414;
+
+  --hero-right-bg: #C61A27;
+  --hero-right-text: #FFFFFF;
+  --hero-right-badge-color: #FFFFFF;
+  --hero-right-footer-bg: #F2B705;
+  --hero-right-footer-text: #141414;
+
+  --accent-primary: #1B2058;
+  --accent-primary-text: #FBFBF9;
+  --accent-secondary: #F2B705;
+  --accent-secondary-text: #141414;
+  --header-badge-border: transparent;
+  --micro-badge-2-bg: #F2B705;
+  --micro-badge-2-text: #141414;
+  --accent-red: #C61A27;
+  --title-accent: #C61A27;
+
+  --btn-card-bg: #1B2058;
+  --btn-card-text: #FFFFFF;
+  --price-color: #C61A27;
+  --tarifario-header-bg: #1B2058;
+  --tarifario-header-text: #FBFBF9;
+
+  --ticker-bg: #141414;
+  --ticker-text: #F2B705;
+
+  --benefits-band-bg: transparent;
+  --benefit-bg: #F4EDE0;
+  --benefit-text: #141414;
+  --benefit-muted: #5A554C;
+  --benefit-border: #CBC3B2;
+  --benefit-3-bg: #F2B705;
+  --benefit-3-text: #141414;
+  --benefit-3-muted: #2B2410;
+  --benefit-3-border: transparent;
+
+  --grid2-band-bg: transparent;
+  --grid2-band-text: #141414;
+  --grid2-band-muted: #5A554C;
+  --grid2-badge-bg: #F2B705;
+  --grid2-badge-text: #141414;
+
+  --pagos-bg: #F2B705;
+  --pagos-text: #141414;
+  --pagos-muted: #2B2410;
+  --pagos-border: transparent;
+  --pagos-btn-bg: #141414;
+  --pagos-btn-text: #FFFFFF;
+
+  --dark-card-bg: #141414;
+  --dark-card-text: #F4EDE0;
+
+  --footer-bg: #141414;
+  --footer-text: #F4EDE0;
+}
+
+[data-theme="amor-amistad"] {
+  --bg-page: #F7F1ED;
+  --bg-card: #F7F1ED;
+  --bg-subtle: #EAE0D5;
+  --text-main: #141414;
+  --text-muted: #5D5552;
+  --border-subtle: #DDD1CA;
+  --border-color: #DDD1CA;
+  --border-soft: #E6DDD7;
+
+  --topbar-bg: #5B1222;
+  --topbar-text: #FBFBF9;
+
+  --hero-left-bg: #5B1222;
+  --hero-left-text: #FBFBF9;
+  --hero-left-muted: #F0CBD2;
+  --hero-btn-primary-bg: #FBFBF9;
+  --hero-btn-primary-text: #5B1222;
+
+  --hero-right-bg: #D11D32;
+  --hero-right-text: #FFFFFF;
+  --hero-right-badge-color: #FFFFFF;
+  --hero-right-footer-bg: #EAE0D5;
+  --hero-right-footer-text: #141414;
+
+  --accent-primary: #5B1222;
+  --accent-primary-text: #FBFBF9;
+  --accent-secondary: #EAE0D5;
+  --accent-secondary-text: #141414;
+  --header-badge-border: transparent;
+  --micro-badge-2-bg: #5B1222;
+  --micro-badge-2-text: #FBFBF9;
+  --accent-red: #D11D32;
+  --title-accent: #D11D32;
+
+  --btn-card-bg: #5B1222;
+  --btn-card-text: #FFFFFF;
+  --price-color: #D11D32;
+  --tarifario-header-bg: #5B1222;
+  --tarifario-header-text: #FBFBF9;
+
+  --ticker-bg: #141414;
+  --ticker-text: #FBFBF9;
+
+  --benefits-band-bg: transparent;
+  --benefit-bg: #F7F1ED;
+  --benefit-text: #141414;
+  --benefit-muted: #5D5552;
+  --benefit-border: #DDD1CA;
+  --benefit-3-bg: #EAE0D5;
+  --benefit-3-text: #141414;
+  --benefit-3-muted: #4A433E;
+  --benefit-3-border: transparent;
+
+  --grid2-band-bg: transparent;
+  --grid2-band-text: #141414;
+  --grid2-band-muted: #5D5552;
+  --grid2-badge-bg: #F7F1ED;
+  --grid2-badge-text: #141414;
+
+  --pagos-bg: #EAE0D5;
+  --pagos-text: #141414;
+  --pagos-muted: #4A433E;
+  --pagos-border: transparent;
+  --pagos-btn-bg: #141414;
+  --pagos-btn-text: #FFFFFF;
+
+  --dark-card-bg: #141414;
+  --dark-card-text: #FBFBF9;
+
+  --footer-bg: #141414;
+  --footer-text: #FBFBF9;
+}
+
+[data-theme="diciembre"] {
+  --bg-page: #101012;
+  --bg-card: #16161A;
+  --bg-subtle: #1E1E24;
+  --text-main: #FBFBF9;
+  --text-muted: #B6B7B4;
+  --border-subtle: #2B2B31;
+  --border-color: #2B2B31;
+  --border-soft: #24242A;
+
+  --topbar-bg: #0E261B;
+  --topbar-text: #FBFBF9;
+
+  --hero-left-bg: #143627;
+  --hero-left-text: #FBFBF9;
+  --hero-left-muted: #C2DEC9;
+  --hero-btn-primary-bg: #D4A938;
+  --hero-btn-primary-text: #101012;
+
+  --hero-right-bg: #C61A27;
+  --hero-right-text: #FFFFFF;
+  --hero-right-badge-color: #FFFFFF;
+  --hero-right-footer-bg: #D4A938;
+  --hero-right-footer-text: #101012;
+
+  --accent-primary: #143627;
+  --accent-primary-text: #FBFBF9;
+  --accent-secondary: #D4A938;
+  --accent-secondary-text: #101012;
+  --header-badge-border: transparent;
+  --micro-badge-2-bg: #143627;
+  --micro-badge-2-text: #FBFBF9;
+  --accent-red: #C61A27;
+  --title-accent: #D4A938;
+
+  --btn-card-bg: #143627;
+  --btn-card-text: #FBFBF9;
+  --price-color: #D4A938;
+  --tarifario-header-bg: #143627;
+  --tarifario-header-text: #FBFBF9;
+
+  --ticker-bg: #D4A938;
+  --ticker-text: #101012;
+
+  --benefits-band-bg: #F4F1EA;
+  --benefit-bg: #FFFFFF;
+  --benefit-text: #101012;
+  --benefit-muted: #5D5F5D;
+  --benefit-border: #DCD8CE;
+  --benefit-3-bg: #143627;
+  --benefit-3-text: #FBFBF9;
+  --benefit-3-muted: #C2DEC9;
+  --benefit-3-border: transparent;
+
+  --grid2-band-bg: #F4F1EA;
+  --grid2-band-text: #101012;
+  --grid2-band-muted: #5D5F5D;
+  --grid2-badge-bg: #D4A938;
+  --grid2-badge-text: #101012;
+
+  --pagos-bg: #C61A27;
+  --pagos-text: #FFFFFF;
+  --pagos-muted: #FBE4E6;
+  --pagos-border: transparent;
+  --pagos-btn-bg: #D4A938;
+  --pagos-btn-text: #101012;
+
+  --dark-card-bg: #141417;
+  --dark-card-text: #FBFBF9;
+
+  --footer-bg: #0A0A0C;
+  --footer-text: #FBFBF9;
+}
+
+/* Base editorial rules */
+html {
+  background-color: var(--bg-page);
+  color: var(--text-main);
+}
+
+body {
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+.moons-container {
+  width: 100%;
+  max-width: 100%;
+  padding-inline: clamp(16px, 2.2vw, 36px);
+}
+
+.editorial-box {
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-card);
+}
+
+.editorial-border {
+  border: 1px solid var(--border-subtle);
+}
+
+.editorial-border-b {
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.editorial-border-t {
+  border-top: 1px solid var(--border-subtle);
+}
+
+.font-display-giant {
+  font-family: 'Anton', 'Oswald', sans-serif;
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+  overflow: visible;
+}
+
+.giant-hero-title {
+  font-size: clamp(2.85rem, 12.2vw, 11rem);
+  line-height: 0.92;
+  overflow: visible;
+  word-break: keep-all;
+}
+
+.font-mono-tech {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* Marquee ticker sin desborde horizontal */
+.ticker-wrap {
+  width: 100%;
+  overflow: hidden;
+  background-color: var(--ticker-bg);
+  color: var(--ticker-text);
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: moons-marquee 26s linear infinite;
+}
+
+.ticker-wrap:hover .ticker-track {
+  animation-play-state: paused;
+}
+
+@keyframes moons-marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* Dark mode selects */
+[data-theme="diciembre"] select {
+  background-color: #101012;
+  color: #FBFBF9;
+  border-color: #2B2B31;
+}
+
+/* Ajustes exclusivos para vista móvil (<= 768px) */
+@media (max-width: 768px) {
+  .giant-hero-title {
+    font-size: clamp(3.1rem, 13.5vw, 4.4rem);
+  }
+
+  #hero-center-card {
+    height: 240px;
+    max-height: 240px;
+  }
+}

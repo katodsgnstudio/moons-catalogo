@@ -1,0 +1,560 @@
+/* ==========================================================================
+   MOON'S — Configuración Modular de Temas y Catálogo de Productos
+   Rutas 100% relativas (img/...) compatibles con GitHub Pages.
+   ========================================================================== */
+
+// Cambia aquí el número oficial de WhatsApp (código de país + número, sin "+")
+const WHATSAPP_NUMBER = '573239251242';
+window.WHATSAPP_NUMBER = WHATSAPP_NUMBER;
+
+window.MOONS_THEMES = {
+  base: {
+    id: 'base',
+    topBar: {
+      left: 'BARRANQUILLA · CATÁLOGO OFICIAL · CONTRAENTREGA',
+      center: 'STREETWEAR EDITORIAL // EST. B/Q',
+      right: 'COL · 27'
+    },
+    headerBadge: 'CATÁLOGO 27',
+    navLabels: {
+      featured: 'Catálogo',
+      oversize: 'Oversize',
+      combos: 'Combos Dúo'
+    },
+    microStrip: {
+      left: 'BARRANQUILLA · TELA QUE RESPIRA · DTF LIMPIO',
+      badge1: 'B/Q',
+      badge2: 'EDICIÓN 27'
+    },
+    giantTitle: {
+      main: 'COLECCIÓN',
+      accent: '27'
+    },
+    heroLeft: {
+      badge: 'CATÁLOGO OFICIAL // MOON\'S',
+      brandTag: 'KATO.DSGN × MOON\'S',
+      headline: 'STREETWEAR LIGERO PARA EL CLIMA DE BARRANQUILLA.',
+      body: 'Polialgodón fresco ($39.900) y Algodón Licrado ($44.900). Domicilio gratis en Combo Dúo.',
+      cta1: 'EXPLORAR CATÁLOGO',
+      cta2: 'COMBOS DÚO'
+    },
+    heroCenter: {
+      img: 'img/hero-vitrina.jpg',
+      alt: 'Vitrina MOON\'S Barranquilla',
+      captionLeft: '01 / ESTUDIO B/QUILLA',
+      captionRight: 'STREETWEAR'
+    },
+    heroRight: {
+      badge: 'FILOSOFÍA DE PRENDA',
+      title: 'CERO PARCHES PESADOS. TELA QUE RESPIRA.',
+      img: 'img/mns01-espalda.jpg',
+      fallbackImg: 'img/mns01-espalda.jpg',
+      alt: 'Sorry But I Don\'t Care — MOON\'S',
+      refLabel: '02 / REF. MNS-01',
+      priceLabel: '$52.900'
+    },
+    ticker: [
+      'MOON\'S BARRANQUILLA',
+      'POLIALGODÓN $39.900',
+      'ALGODÓN LICRADO $44.900',
+      'OVERSIZE $52.900',
+      'DOMICILIO GRATIS EN COMBO DÚO'
+    ],
+    benefits: [
+      {
+        tag: '01 / POLIALGODÓN',
+        title: 'FRESCO & LIVIANO',
+        desc: 'Ideal para el clima cálido de Barranquilla; no se encoge ni se arruga.'
+      },
+      {
+        tag: '02 / ALGODÓN LICRADO',
+        title: 'HORMA STREETWEAR',
+        desc: 'Suave al tacto, mejor caída y cuello firme que no se deforma.'
+      },
+      {
+        tag: '03 / COMPRA SEGURA',
+        title: 'CONTRAENTREGA',
+        desc: 'Contraentrega en B/quilla ($5.000) o domicilio GRATIS en Combo Dúo.'
+      }
+    ],
+    featuredSection: {
+      eyebrow: 'CATÁLOGO PERMANENTE · EDICIÓN 27',
+      title: 'STREETWEAR DE ESTUDIO',
+      badge: 'PEDIDO INMEDIATO · B/QUILLA',
+      mode: 'featured-product',
+      productRef: 'MNS-01'
+    },
+    grid1: {
+      eyebrow: '01 / CURADURÍA PERMANENTE',
+      title: 'REFERENCIAS PRINCIPALES',
+      refs: ['MNS-02', 'MNS-03', 'MNS-04', 'MNS-C01', 'MNS-C02']
+    },
+    grid2: {
+      eyebrow: '02 / ESENCIALES LIFESTYLE & OVERSIZE',
+      title: 'SILUETAS FAVORITAS TODO EL AÑO',
+      badge: 'POLIALGODÓN $39.900 · LICRADO $44.900 · OVERSIZE $52.900',
+      refs: ['MNS-05', 'MNS-06', 'MNS-07']
+    },
+    tarifarioTitle: 'ARMA TU COMBO DÚO · COLECCIÓN 27',
+    footer: {
+      eyebrow: 'MOON\'S · COLECCIÓN 27 BARRANQUILLA · CATÁLOGO OFICIAL',
+      title: '¿LISTO PARA ESTRENAR TU MOON\'S?',
+      desc: 'Contraentrega en Barranquilla · Nequi / Bancolombia para envíos nacionales.'
+    }
+  },
+
+  carnaval: {
+    id: 'carnaval',
+    topBar: {
+      left: 'BARRANQUILLA · DROP 27 · EDICIÓN LIMITADA',
+      center: 'CARNAVAL 27 // BARRANQUILLA STREETWEAR',
+      right: 'VÍA 40 · 27'
+    },
+    headerBadge: 'CARNAVAL 27',
+    navLabels: {
+      featured: 'Drop 27',
+      oversize: 'Lifestyle',
+      combos: 'Combos Dúo'
+    },
+    microStrip: {
+      left: 'BARRANQUILLA · DROP 27 · EDICIÓN LIMITADA',
+      badge1: 'VÍA 40 · 27',
+      badge2: 'VERBENA 2027'
+    },
+    giantTitle: {
+      main: 'CARNAVAL',
+      accent: '27'
+    },
+    heroLeft: {
+      badge: 'CARTEL DE TEMPORADA',
+      brandTag: 'KATO.DSGN × MOON\'S',
+      headline: '¡AJÁ, Y QUÉ! ARMA TU PINTA EN POLIALGODÓN FRESCO Y ALGODÓN LICRADO.',
+      body: 'Referencias oficiales MOON\'S curadas desde Barranquilla. Domicilio gratis en Combo Dúo.',
+      cta1: 'EXPLORAR DROP 27',
+      cta2: 'COMBOS DÚO →'
+    },
+    heroCenter: {
+      img: 'img/hero-vitrina.jpg',
+      alt: 'Vitrina Carnaval 27 MOON\'S',
+      captionLeft: '01 / VITRINA B/QUILLA',
+      captionRight: 'STREETWEAR'
+    },
+    heroRight: {
+      badge: 'SELLO IMPRESO',
+      title: 'QUIEN LO VIVE ES QUIEN LO GOZA',
+      img: 'img/carnaval-costenita.jpg',
+      fallbackImg: 'img/mns01-espalda.jpg',
+      alt: 'Costeñita Core — Drop Carnaval 27',
+      refLabel: '02 / REF. MNS-C01',
+      priceLabel: 'DESDE $39.900'
+    },
+    ticker: [
+      'CARNAVAL 27',
+      'BARRANQUILLA',
+      'VÍA 40 · 27',
+      'QUIEN LO VIVE ES QUIEN LO GOZA',
+      'POLIALGODÓN $39.900',
+      'LICRADO $44.900',
+      'DOMICILIO GRATIS COMBO DÚO'
+    ],
+    benefits: [
+      {
+        tag: '01 / POLIALGODÓN',
+        title: 'FRESCO & LIVIANO',
+        desc: 'Ideal para el clima cálido de Barranquilla; no se encoge ni se arruga.'
+      },
+      {
+        tag: '02 / ALGODÓN LICRADO',
+        title: 'HORMA STREETWEAR',
+        desc: 'Suave al tacto, mejor caída y cuello firme que no se deforma.'
+      },
+      {
+        tag: '03 / DTF & ENTREGAS',
+        title: 'COMPRA SEGURA',
+        desc: 'Contraentrega en B/quilla ($5.000) o domicilio GRATIS en Combo Dúo.'
+      }
+    ],
+    featuredSection: {
+      eyebrow: 'DROP CARNAVAL 27 · EDICIÓN LIMITADA',
+      title: 'COMBO DÚO CARNAVAL',
+      badge: 'DOMICILIO GRATIS · B/QUILLA',
+      mode: 'carnaval-duo',
+      productRef: 'MNS-C01'
+    },
+    grid1: {
+      eyebrow: '01 / PIEZAS DE CARNAVAL & ESTUDIO',
+      title: 'STREETWEAR GRÁFICO',
+      refs: ['MNS-C01', 'MNS-C02', 'MNS-01', 'MNS-02', 'MNS-03', 'MNS-04']
+    },
+    grid2: {
+      eyebrow: '02 / ESENCIALES LIFESTYLE & OVERSIZE',
+      title: 'SILUETAS FAVORITAS TODO EL AÑO',
+      badge: 'POLIALGODÓN $39.900 · LICRADO $44.900 · OVERSIZE $52.900',
+      refs: ['MNS-05', 'MNS-06', 'MNS-07']
+    },
+    tarifarioTitle: 'ARMA TU COMBO DÚO · CARNAVAL 27',
+    footer: {
+      eyebrow: 'MOON\'S · CARNAVAL 27 BARRANQUILLA · QUIEN LO VIVE ES QUIEN LO GOZA',
+      title: '¿LISTO PARA ARMAR TU PINTA DE CARNAVAL?',
+      desc: 'Contraentrega en Barranquilla · Nequi / Bancolombia para envíos nacionales.'
+    }
+  },
+
+  'amor-amistad': {
+    id: 'amor-amistad',
+    topBar: {
+      left: 'BARRANQUILLA · EDICIÓN DÚO · SEPTIEMBRE 27',
+      center: 'AMOR & AMISTAD 27 // FANZINE STREETWEAR',
+      right: 'PAREJAS & PARCHES · 27'
+    },
+    headerBadge: 'AMOR & AMISTAD 27',
+    navLabels: {
+      featured: 'Combos Dúo',
+      oversize: 'Regalos Top',
+      combos: 'Tarifario'
+    },
+    microStrip: {
+      left: 'BARRANQUILLA · EDICIÓN DÚO · SEPTIEMBRE 27',
+      badge1: 'COMBO DÚO',
+      badge2: 'SEPTIEMBRE 27'
+    },
+    giantTitle: {
+      main: 'AMOR &',
+      accent: 'AMISTAD'
+    },
+    heroLeft: {
+      badge: 'EDICIÓN DE TEMPORADA',
+      brandTag: 'KATO.DSGN × MOON\'S',
+      headline: 'ARMA EL COMBO DÚO. PINTAS A JUEGO PARA PAREJA O PARCHE.',
+      body: 'Combina cualquier referencia oficial MOON\'S desde $74.900 con empaque listo para regalar y domicilio gratis en Barranquilla.',
+      cta1: 'EXPLORAR COMBOS DÚO',
+      cta2: 'VER CATÁLOGO'
+    },
+    heroCenter: {
+      img: 'img/mns09-mia-sobria.jpg',
+      alt: 'Mia Amore Sobria — Matching Fit',
+      captionLeft: '01 / MATCHING FIT',
+      captionRight: 'PAREJA O PARCHE'
+    },
+    heroRight: {
+      badge: 'SELLO EDITORIAL',
+      title: 'EL REGALO QUE SÍ SE PONEN',
+      img: 'img/parejas-duo.jpg',
+      fallbackImg: 'img/mns08-mia-espalda.jpg',
+      alt: 'Combo Dúo Mia Amore',
+      refLabel: '02 / REF. MNS-08',
+      priceLabel: '$39.900'
+    },
+    ticker: [
+      'AMOR & AMISTAD',
+      'COMBO DÚO CON DOMICILIO GRATIS EN B/QUILLA',
+      'POLIALGODÓN $39.900 · LICRADO $44.900',
+      'REGALA STREETWEAR'
+    ],
+    benefits: [
+      {
+        tag: '01 / POLIALGODÓN',
+        title: 'FRESCO & LIVIANO',
+        desc: 'Ideal para el clima cálido de Barranquilla; no se encoge ni se arruga.'
+      },
+      {
+        tag: '02 / ALGODÓN LICRADO',
+        title: 'HORMA STREETWEAR',
+        desc: 'Suave al tacto, mejor caída y cuello firme que no se deforma.'
+      },
+      {
+        tag: '03 / COMBOS DÚO & ENVÍOS',
+        title: 'EMPAQUE DE REGALO',
+        desc: 'Contraentrega en B/quilla ($5.000) o domicilio GRATIS en Combo Dúo.'
+      }
+    ],
+    featuredSection: {
+      eyebrow: '01 / CÁPSULA PAREJAS & PARCHES',
+      title: 'MATCHING FIT · MIA AMORE',
+      badge: 'AGREGAR COMBO DÚO MNS-08 + MNS-09 ($74.900)',
+      mode: 'matching-fit',
+      productRef: 'MNS-08'
+    },
+    grid1: {
+      eyebrow: '01 / PAREJAS & ESTUDIO',
+      title: 'FAVORITAS PARA REGALAR',
+      refs: ['MNS-09', 'MNS-01', 'MNS-02']
+    },
+    grid2: {
+      eyebrow: '02 / SILUETAS PARA REGALAR',
+      title: 'REGALOS TOP DE TEMPORADA',
+      badge: 'POLIALGODÓN $39.900 · LICRADO $44.900 · OVERSIZE $52.900',
+      refs: ['MNS-05', 'MNS-06', 'MNS-07']
+    },
+    tarifarioTitle: 'ARMA TU COMBO DÚO · AMOR & AMISTAD 27',
+    footer: {
+      eyebrow: 'MOON\'S · AMOR & AMISTAD 27 BARRANQUILLA · EDICIÓN DÚO',
+      title: '¿LISTO PARA REGALAR MOON\'S?',
+      desc: 'Contraentrega en Barranquilla · Nequi / Bancolombia para envíos nacionales.'
+    }
+  },
+
+  diciembre: {
+    id: 'diciembre',
+    topBar: {
+      left: 'BARRANQUILLA · VELITAS · ESTRENOS 24 & 31',
+      center: 'DICIEMBRE 27 // NOCHE DE ESTRENO',
+      right: 'CARIBE · 27'
+    },
+    headerBadge: 'DICIEMBRE 27',
+    navLabels: {
+      featured: 'Estrenos 24/31',
+      oversize: 'Top Regalos',
+      combos: 'Combos Dúo'
+    },
+    microStrip: {
+      left: 'BARRANQUILLA · VELITAS · ESTRENOS 24 & 31',
+      badge1: 'NOCHE DE VELITAS',
+      badge2: 'EDICIÓN DIC'
+    },
+    giantTitle: {
+      main: 'DICIEMBRE',
+      accent: '27'
+    },
+    heroLeft: {
+      badge: 'NOCHE DE ESTRENO',
+      brandTag: 'KATO.DSGN × MOON\'S',
+      headline: 'ASEGURA TU ESTRENO DEL 24 Y 31. PINTAS FRESCAS PARA LA BRISA DE DICIEMBRE.',
+      body: 'Polialgodón ligero y algodón licrado de cuello firme para celebrar en Barranquilla sin pasar calor.',
+      cta1: 'VER ESTRENOS',
+      cta2: 'COMBOS REGALO'
+    },
+    heroCenter: {
+      img: 'img/hero-vitrina.jpg',
+      alt: 'Vitrina Diciembre 27 MOON\'S',
+      captionLeft: '01 / ESTRENO 24 & 31',
+      captionRight: 'STREETWEAR'
+    },
+    heroRight: {
+      badge: 'COMBO DÚO',
+      title: 'REGALA SIN COMPLICARTE · DOMICILIO GRATIS EN COMBO DÚO',
+      img: 'img/mns01-espalda.jpg',
+      fallbackImg: 'img/mns01-espalda.jpg',
+      alt: 'Sorry But I Don\'t Care — Estreno Diciembre',
+      refLabel: '02 / REF. MNS-01',
+      priceLabel: '$52.900'
+    },
+    ticker: [
+      'DICIEMBRE 27',
+      'NOCHE DE VELITAS',
+      'ESTRENOS 24 Y 31',
+      'CONTRAENTREGA EN B/QUILLA',
+      'COMBOS PARA REGALAR'
+    ],
+    benefits: [
+      {
+        tag: '01 / POLIALGODÓN',
+        title: 'FRESCO EN BRISA',
+        desc: 'Ideal para las noches de velitas, 24 y 31 en Barranquilla; liviano y sin arrugas.'
+      },
+      {
+        tag: '02 / ALGODÓN LICRADO',
+        title: 'HORMA DE ESTRENO',
+        desc: 'Caída estructurada, tacto suave y cuello firme que mantiene su forma.'
+      },
+      {
+        tag: '03 / ENTREGAS DICIEMBRE',
+        title: 'ENVÍO INMEDIATO',
+        desc: 'Contraentrega en B/quilla ($5.000) o domicilio GRATIS en Combo Dúo.'
+      }
+    ],
+    featuredSection: {
+      eyebrow: '01 / CURADURÍA DE ESTRENO · EDICIÓN DIC',
+      title: 'PINTAS PARA EL 24 Y 31',
+      badge: 'DESPACHO INMEDIATO · B/QUILLA',
+      mode: 'featured-product',
+      productRef: 'MNS-01'
+    },
+    grid1: {
+      eyebrow: '01 / ESTRENOS & ESTUDIO',
+      title: 'REFERENCIAS DE ESTRENO',
+      refs: ['MNS-02', 'MNS-03', 'MNS-04']
+    },
+    grid2: {
+      eyebrow: '02 / ESENCIALES PARA REGALAR',
+      title: 'TOP REGALOS & OVERSIZE',
+      badge: 'POLIALGODÓN $39.900 · LICRADO $44.900 · OVERSIZE $52.900',
+      refs: ['MNS-05', 'MNS-06', 'MNS-07']
+    },
+    tarifarioTitle: 'COMBOS PARA REGALAR · DICIEMBRE 27',
+    footer: {
+      eyebrow: 'MOON\'S · DICIEMBRE 27 BARRANQUILLA · VELITAS & ESTRENOS 24/31',
+      title: '¿LISTO PARA ESTRENAR EN DICIEMBRE?',
+      desc: 'Contraentrega en Barranquilla · Nequi / Bancolombia para envíos nacionales.'
+    }
+  }
+};
+
+/* ==========================================================================
+   Catálogo modular de productos MOON'S
+   Para añadir nuevas piezas de Carnaval o Fotos_Base_Limpias, agrega un objeto.
+   ========================================================================== */
+window.MOONS_PRODUCTS = [
+  {
+    ref: 'MNS-01',
+    name: 'SORRY BUT I DON\'T CARE',
+    tag: 'BEST SELLER',
+    tag2: 'NUEVO',
+    description: 'Verde bosque con dados 3D al pecho izquierdo y frase editorial en espalda. Base Beige o Blanca.',
+    img: 'img/mns01-espalda.jpg',
+    altImg: 'img/mns01-pecho.jpg',
+    viewLabels: ['VISTA ESPALDA', 'VISTA PECHO · DADOS 3D'],
+    fabrics: [
+      { label: 'POLIALGODÓN', name: 'Polialgodón', tier: 'regular', price: 39900 },
+      { label: 'ALGODÓN LICRADO', name: 'Algodón Licrado', tier: 'regular', price: 44900 },
+      { label: 'OVERSIZE', name: 'Oversize', tier: 'oversize', price: 52900 }
+    ],
+    defaultFabricIdx: 2,
+    sizes: ['S', 'M', 'L', 'XL']
+  },
+  {
+    ref: 'MNS-C01',
+    name: 'COSTEÑITA CORE',
+    tag: 'CARNAVAL 27',
+    tag2: 'FRONTAL',
+    description: 'Planchada frontal nítida en DTF respirable. Silueta femenina con chaqueta negra, fresca para verbena y calle.',
+    img: 'img/carnaval-costenita.jpg',
+    fallbackImg: 'img/mns04-modelo.jpg',
+    fabrics: [
+      { label: 'POLIALGODÓN', name: 'Polialgodón', tier: 'regular', price: 39900 },
+      { label: 'ALGODÓN LICRADO', name: 'Algodón Licrado', tier: 'regular', price: 44900 }
+    ],
+    defaultFabricIdx: 0,
+    sizes: ['S', 'M', 'L', 'XL']
+  },
+  {
+    ref: 'MNS-C02',
+    name: 'COSTEÑO CORE',
+    tag: 'CARNAVAL 27',
+    tag2: 'FRONTAL',
+    description: 'Estampado frontal de alto contraste. Curaduría Carnaval 27 para clima cálido en Polialgodón o Licrado.',
+    img: 'img/carnaval-costeno.jpg',
+    altImg: 'img/carnaval-costeno-alt.jpg',
+    fallbackImg: 'img/mns01-pecho.jpg',
+    viewLabels: ['MODOR SUPPORT', 'CALLE CREMA'],
+    fabrics: [
+      { label: 'POLIALGODÓN', name: 'Polialgodón', tier: 'regular', price: 39900 },
+      { label: 'ALGODÓN LICRADO', name: 'Algodón Licrado', tier: 'regular', price: 44900 }
+    ],
+    defaultFabricIdx: 0,
+    sizes: ['S', 'M', 'L', 'XL']
+  },
+  {
+    ref: 'MNS-02',
+    name: 'KEEP GOD FIRST',
+    tag: 'BEST SELLER',
+    description: 'Lettering orgánico en crema dorado sobre espalda amplia + detalle sutil al pecho.',
+    img: 'img/mns02-cafe.jpg',
+    altImg: 'img/mns02-negro.jpg',
+    viewLabels: ['CAFÉ', 'NEGRO'],
+    fabrics: [
+      { label: 'POLIALGODÓN', name: 'Polialgodón', tier: 'regular', price: 39900 },
+      { label: 'ALGODÓN LICRADO', name: 'Algodón Licrado', tier: 'regular', price: 44900 },
+      { label: 'OVERSIZE', name: 'Oversize', tier: 'oversize', price: 52900 }
+    ],
+    defaultFabricIdx: 2,
+    sizes: ['S', 'M', 'L', 'XL']
+  },
+  {
+    ref: 'MNS-03',
+    name: 'SUMMER VACATION MOOD',
+    tag: 'BEST SELLER',
+    description: 'Ilustración de trazo abierto en azul cobalto sobre blanco o beige, pensada para clima cálido.',
+    img: 'img/mns03-summer.jpg',
+    fabrics: [
+      { label: 'POLIALGODÓN', name: 'Polialgodón', tier: 'regular', price: 39900 },
+      { label: 'ALGODÓN LICRADO', name: 'Algodón Licrado', tier: 'regular', price: 44900 }
+    ],
+    defaultFabricIdx: 0,
+    sizes: ['S', 'M', 'L', 'XL']
+  },
+  {
+    ref: 'MNS-04',
+    name: 'SALT WATER SOUL',
+    tag: 'NUEVO',
+    description: 'Tipografía serif en azul marino y acento carmesí al frente o espalda en DTF nítido.',
+    img: 'img/mns04-modelo.jpg',
+    altImg: 'img/mns04-estudio.jpg',
+    viewLabels: ['MODELO', 'ESTUDIO'],
+    fabrics: [
+      { label: 'POLIALGODÓN', name: 'Polialgodón', tier: 'regular', price: 39900 },
+      { label: 'ALGODÓN LICRADO', name: 'Algodón Licrado', tier: 'regular', price: 44900 }
+    ],
+    defaultFabricIdx: 0,
+    sizes: ['S', 'M', 'L', 'XL']
+  },
+  {
+    ref: 'MNS-05',
+    name: 'LOVE OVERSIZE NEGRO',
+    tag: 'OVERSIZE',
+    darkCard: true,
+    description: 'Silueta oversize en algodón licrado negro azabache de cuello firme con tipografía condensada en espalda.',
+    img: 'img/mns05-love.jpg',
+    fabrics: [
+      { label: 'OVERSIZE', name: 'Oversize', tier: 'oversize', price: 52900 }
+    ],
+    defaultFabricIdx: 0,
+    sizes: ['S', 'M', 'L', 'XL']
+  },
+  {
+    ref: 'MNS-06',
+    name: 'SLOW MORNINGS · NO RUSH',
+    tag: 'BEST SELLER',
+    description: 'Ilustración fina azul y carmesí en espalda + mini taza al pecho.',
+    img: 'img/mns06-slow-mornings.jpg',
+    fabrics: [
+      { label: 'POLIALGODÓN', name: 'Polialgodón', tier: 'regular', price: 39900 },
+      { label: 'ALGODÓN LICRADO', name: 'Algodón Licrado', tier: 'regular', price: 44900 }
+    ],
+    defaultFabricIdx: 0,
+    sizes: ['S', 'M', 'L', 'XL']
+  },
+  {
+    ref: 'MNS-07',
+    name: 'LA VIE EST BELLE',
+    tag: 'NUEVO',
+    description: 'Arte bicolor en trazo continuo sobre blanco hueso, ideal para regalo.',
+    img: 'img/mns07-la-vie.jpg',
+    fabrics: [
+      { label: 'POLIALGODÓN', name: 'Polialgodón', tier: 'regular', price: 39900 },
+      { label: 'ALGODÓN LICRADO', name: 'Algodón Licrado', tier: 'regular', price: 44900 }
+    ],
+    defaultFabricIdx: 0,
+    sizes: ['S', 'M', 'L', 'XL']
+  },
+  {
+    ref: 'MNS-08',
+    name: 'MIA AMORE ESPALDA',
+    tag: 'COMBO DÚO',
+    tag2: 'MATCHING FIT',
+    description: 'Espalda serif carmesí + detalle al pecho. Pensada para combinar en pareja o con tu parche sin caer en clichés.',
+    img: 'img/mns08-mia-espalda.jpg',
+    altImg: 'img/parejas-duo.jpg',
+    viewLabels: ['MNS-08 · BLANCO', 'DUPLA PAREJA'],
+    fabrics: [
+      { label: 'POLIALGODÓN', name: 'Polialgodón', tier: 'regular', price: 39900 },
+      { label: 'ALGODÓN LICRADO', name: 'Algodón Licrado', tier: 'regular', price: 44900 },
+      { label: 'OVERSIZE', name: 'Oversize', tier: 'oversize', price: 52900 }
+    ],
+    defaultFabricIdx: 0,
+    sizes: ['S', 'M', 'L', 'XL']
+  },
+  {
+    ref: 'MNS-09',
+    name: 'MIA AMORE SOBRIA',
+    tag: 'MATCHING FIT',
+    description: 'Pecho izquierdo minimalista en beige cálido para combinar en pareja o con tu mejor amigo/a.',
+    img: 'img/mns09-mia-sobria.jpg',
+    fabrics: [
+      { label: 'POLIALGODÓN', name: 'Polialgodón', tier: 'regular', price: 39900 },
+      { label: 'ALGODÓN LICRADO', name: 'Algodón Licrado', tier: 'regular', price: 44900 }
+    ],
+    defaultFabricIdx: 0,
+    sizes: ['S', 'M', 'L', 'XL']
+  }
+];
