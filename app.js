@@ -701,8 +701,15 @@
         const el = document.getElementById(id);
         el.addEventListener('input', () => {
           el.classList.remove('ring-2', 'ring-[#C61A27]');
+          const errBox = document.getElementById('cart-form-error');
+          if (errBox) errBox.classList.add('hidden');
           renderCart();
         });
+      });
+
+      document.getElementById('cart-habeas').addEventListener('change', () => {
+        const errBox = document.getElementById('cart-form-error');
+        if (errBox) errBox.classList.add('hidden');
       });
 
       const verifyMapsLink = document.getElementById('verify-maps-link');
@@ -711,16 +718,20 @@
           const addr = document.getElementById('cart-address');
           if (!addr.value.trim()) {
             e.preventDefault();
-            addr.focus();
-            addr.classList.add('ring-2', 'ring-[#C61A27]');
-            showToast('Escribe tu dirección para verificarla en Maps');
+            failField(addr, 'Escribe tu dirección para verificarla en Maps');
           }
         });
       }
 
       function failField(el, msg) {
         el.focus();
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
         el.classList.add('ring-2', 'ring-[#C61A27]');
+        const errBox = document.getElementById('cart-form-error');
+        if (errBox) {
+          errBox.textContent = msg;
+          errBox.classList.remove('hidden');
+        }
         showToast(msg);
       }
 
@@ -731,6 +742,8 @@
         const city = document.getElementById('cart-city');
         const mode = document.getElementById('cart-delivery').value;
         const habeas = document.getElementById('cart-habeas');
+        const errBox = document.getElementById('cart-form-error');
+        if (errBox) errBox.classList.add('hidden');
 
         const phoneDigits = phone.value.replace(/\D/g, '');
         const addrVal = addr.value.trim();
@@ -749,7 +762,7 @@
           e.preventDefault(); failField(addr, 'Ingresa dirección completa (ej. Cra 45 # 80-20, Barrio)'); return;
         }
         if (!habeas.checked) {
-          e.preventDefault(); habeas.focus(); showToast('Acepta la Política de Privacidad'); return;
+          e.preventDefault(); failField(habeas, 'Acepta la Política de Privacidad'); return;
         }
         renderCart();
       });

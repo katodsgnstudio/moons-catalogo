@@ -336,7 +336,7 @@
   </div>
 
   <!-- TOAST DE CONFIRMACIÓN -->
-  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden bg-[#1E1E21] text-white border border-white/20 px-5 py-2.5 text-xs font-mono uppercase tracking-wider shadow-lg">
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[70] hidden bg-[#1E1E21] text-white border border-white/20 px-5 py-2.5 text-xs font-mono uppercase tracking-wider shadow-lg">
     Prenda agregada a tu bolsa
   </div>
 
@@ -356,15 +356,18 @@
 
         <!-- Formulario inteligente de entrega -->
         <div id="cart-checkout-form" class="editorial-border p-3.5 space-y-2.5 text-xs" style="background-color: var(--bg-subtle);">
-          <span class="font-mono text-[10px] font-bold uppercase tracking-wider block" style="color: var(--text-muted);">Datos para despacho</span>
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-mono text-[10px] font-bold uppercase tracking-wider" style="color: var(--text-muted);">Datos para despacho</span>
+            <span class="font-mono text-[9px] font-bold uppercase text-[#C61A27]">Campos obligatorios</span>
+          </div>
 
           <label class="block">
-            <span class="font-mono text-[10px] uppercase font-semibold block mb-1" style="color: var(--text-muted);">Nombre completo *</span>
+            <span class="font-mono text-[10px] uppercase font-semibold block mb-1" style="color: var(--text-muted);">Nombre completo <span class="text-[#C61A27] font-bold">(Obligatorio)</span></span>
             <input id="cart-buyer-name" type="text" required placeholder="Tu nombre y apellido" class="w-full text-xs py-1.5 px-2.5 editorial-border bg-white text-[#1E1E21]" />
           </label>
 
           <label class="block">
-            <span class="font-mono text-[10px] uppercase font-semibold block mb-1" style="color: var(--text-muted);">Celular / WhatsApp *</span>
+            <span class="font-mono text-[10px] uppercase font-semibold block mb-1" style="color: var(--text-muted);">Celular / WhatsApp <span class="text-[#C61A27] font-bold">(Obligatorio)</span></span>
             <input id="cart-buyer-phone" type="tel" required placeholder="Ej. 300 123 4567" class="w-full text-xs py-1.5 px-2.5 editorial-border bg-white text-[#1E1E21]" />
           </label>
 
@@ -379,21 +382,21 @@
 
           <div id="cart-city-wrap" class="hidden">
             <label class="block">
-              <span class="font-mono text-[10px] uppercase font-semibold block mb-1" style="color: var(--text-muted);">Ciudad / Municipio *</span>
+              <span class="font-mono text-[10px] uppercase font-semibold block mb-1" style="color: var(--text-muted);">Ciudad / Municipio <span class="text-[#C61A27] font-bold">(Obligatorio)</span></span>
               <input id="cart-city" type="text" placeholder="Ej. Medellín, Bogotá, Cali..." class="w-full text-xs py-1.5 px-2.5 editorial-border bg-white text-[#1E1E21]" />
             </label>
           </div>
 
           <div class="space-y-1">
             <div class="flex items-center justify-between gap-2">
-              <span class="font-mono text-[10px] uppercase font-semibold" style="color: var(--text-muted);">Dirección y barrio *</span>
+              <span class="font-mono text-[10px] uppercase font-semibold" style="color: var(--text-muted);">Dirección y barrio <span class="text-[#C61A27] font-bold">(Obligatorio)</span></span>
               <a id="verify-maps-link" href="#" target="_blank" rel="noopener noreferrer" class="font-mono text-[10px] font-bold uppercase underline text-[#C61A27] hover:opacity-80">Verificar en Google Maps ↗</a>
             </div>
             <input id="cart-address" type="text" required placeholder="Ej. Cra 45 # 80-20, Barrio Alto Prado" class="w-full text-xs py-1.5 px-2.5 editorial-border bg-white text-[#1E1E21]" />
           </div>
 
           <label class="block">
-            <span class="font-mono text-[10px] uppercase font-semibold block mb-1" style="color: var(--text-muted);">Indicaciones / Referencia</span>
+            <span class="font-mono text-[10px] uppercase font-semibold block mb-1" style="color: var(--text-muted);">Indicaciones / Referencia <span class="opacity-65">(Opcional)</span></span>
             <input id="cart-notes" type="text" placeholder="Ej. Casa esquinera blanca, rejas negras, frente al parque..." class="w-full text-xs py-1.5 px-2.5 editorial-border bg-white text-[#1E1E21]" />
           </label>
 
@@ -425,7 +428,7 @@
           <label class="flex items-start gap-2 pt-1 cursor-pointer">
             <input id="cart-habeas" type="checkbox" class="mt-0.5 shrink-0" />
             <span class="text-[11px] leading-snug" style="color: var(--text-muted);">
-              Autorizo el uso de mis datos únicamente para gestionar y despachar este pedido (<button type="button" data-policy-modal="privacidad" class="underline font-semibold" style="color: var(--text-main);">Política de Privacidad</button>).
+              Autorizo el uso de mis datos únicamente para gestionar y despachar este pedido (<button type="button" data-policy-modal="privacidad" class="underline font-semibold" style="color: var(--text-main);">Política de Privacidad</button>). <span class="text-[#C61A27] font-bold">(Obligatorio)</span>
             </span>
           </label>
         </div>
@@ -433,6 +436,7 @@
 
       <div class="editorial-border-t px-5 py-4 space-y-3" style="background-color: var(--bg-subtle);">
         <div id="cart-summary" class="space-y-1.5 text-xs tabular-nums"></div>
+        <div id="cart-form-error" class="hidden p-2.5 bg-[#C61A27] text-white font-mono text-[11px] font-bold uppercase tracking-wide"></div>
 
         <a id="cart-whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 bg-[#C61A27] hover:opacity-90 text-white py-3.5 px-5 font-mono text-xs font-bold uppercase tracking-wider editorial-border transition-opacity">
           Enviar pedido completo por WhatsApp
