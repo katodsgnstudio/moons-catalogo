@@ -160,8 +160,8 @@
                 <span class="px-1.5 py-0.5 bg-[#C61A27] text-white">${p.tag}</span>
                 <span style="color: ${mutedColor};">REF. ${p.ref}</span>
               </div>
-              <div class="aspect-[4/4.3] bg-[#F2F1EB] overflow-hidden">
-                <img src="${p.img}" data-img-primary="${p.img}" ${p.altImg ? `data-img-alt="${p.altImg}"` : ''} ${p.fallbackImg ? `onerror="if(this.src.indexOf('${p.fallbackImg}')===-1)this.src='${p.fallbackImg}'"` : ''} alt="${p.name}" class="product-main-img w-full h-full object-cover object-center" />
+              <div class="aspect-[4/4.3] ${p.containImg ? 'bg-[#D8D6D1]' : 'bg-[#F2F1EB]'} overflow-hidden">
+                <img src="${p.img}" data-img-primary="${p.img}" ${p.altImg ? `data-img-alt="${p.altImg}"` : ''} ${p.fallbackImg ? `onerror="if(this.src.indexOf('${p.fallbackImg}')===-1)this.src='${p.fallbackImg}'"` : ''} alt="${p.name}" class="product-main-img w-full h-full ${p.containImg ? 'object-contain' : 'object-cover object-center'}" />
               </div>
               ${viewsHtml}
             </div>

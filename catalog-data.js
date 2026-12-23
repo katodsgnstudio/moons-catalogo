@@ -39,9 +39,9 @@ window.MOONS_THEMES = {
       cta2: 'COMBOS DÚO'
     },
     heroCenter: {
-      img: 'img/hero-vitrina.jpg',
-      alt: 'Vitrina MOON\'S Barranquilla',
-      captionLeft: '01 / ESTUDIO B/QUILLA',
+      img: 'img/mns02-cafe.jpg',
+      alt: 'Keep God First — MOON\'S Streetwear',
+      captionLeft: '01 / CURADURÍA B/QUILLA',
       captionRight: 'STREETWEAR'
     },
     heroRight: {
@@ -134,10 +134,10 @@ window.MOONS_THEMES = {
       cta2: 'COMBOS DÚO →'
     },
     heroCenter: {
-      img: 'img/hero-vitrina.jpg',
-      alt: 'Vitrina Carnaval 27 MOON\'S',
-      captionLeft: '01 / VITRINA B/QUILLA',
-      captionRight: 'STREETWEAR'
+      img: 'img/carnaval-costeno.jpg',
+      alt: 'Costeño Core — Drop Carnaval 27 MOON\'S',
+      captionLeft: '01 / REF. MNS-C02 · COSTEÑO CORE',
+      captionRight: 'CARNAVAL 27'
     },
     heroRight: {
       badge: 'SELLO IMPRESO',
@@ -325,8 +325,8 @@ window.MOONS_THEMES = {
       cta2: 'COMBOS REGALO'
     },
     heroCenter: {
-      img: 'img/hero-vitrina.jpg',
-      alt: 'Vitrina Diciembre 27 MOON\'S',
+      img: 'img/mns02-negro.jpg',
+      alt: 'Keep God First Negro — Estreno Diciembre MOON\'S',
       captionLeft: '01 / ESTRENO 24 & 31',
       captionRight: 'STREETWEAR'
     },
@@ -493,6 +493,7 @@ window.MOONS_PRODUCTS = [
     name: 'LOVE OVERSIZE NEGRO',
     tag: 'OVERSIZE',
     darkCard: true,
+    containImg: true,
     description: 'Silueta oversize en algodón licrado negro azabache de cuello firme con tipografía condensada en espalda.',
     img: 'img/mns05-love.jpg',
     fabrics: [

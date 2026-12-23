@@ -112,22 +112,29 @@
       </h1>
 
       <!-- Grid Hero 3 columnas -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch lg:min-h-[clamp(460px,34vw,620px)] lg:h-[clamp(460px,34vw,620px)]">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch lg:min-h-[420px] lg:h-[clamp(420px,30vw,520px)]">
         <!-- Columna izquierda: Bloque de color plano -->
-        <div class="order-1 lg:order-1 lg:col-span-5 editorial-border p-5 sm:p-7 flex flex-col justify-between gap-6" style="background-color: var(--hero-left-bg); color: var(--hero-left-text);">
-          <div class="space-y-4">
+        <div class="order-1 lg:order-1 lg:col-span-5 editorial-border p-5 sm:p-7 flex flex-col justify-between gap-4" style="background-color: var(--hero-left-bg); color: var(--hero-left-text);">
+          <div class="space-y-3">
             <div class="flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.14em]" style="color: var(--hero-left-muted);">
               <span id="hero-left-badge" class="px-2 py-0.5 border border-current">CATÁLOGO OFICIAL</span>
               <span id="hero-left-brand">KATO.DSGN × MOON'S</span>
             </div>
-            <h2 id="hero-left-headline" class="font-headline text-2xl sm:text-3xl font-bold uppercase leading-[1.08] tracking-tight">
+            <h2 id="hero-left-headline" class="font-headline text-2xl sm:text-3xl lg:text-4xl font-bold uppercase leading-[1.05] tracking-tight">
               STREETWEAR LIGERO PARA EL CLIMA DE BARRANQUILLA.
             </h2>
             <p id="hero-left-body" class="text-xs sm:text-sm leading-relaxed" style="color: var(--hero-left-muted);">
               Polialgodón fresco ($39.900) y Algodón Licrado ($44.900). Domicilio gratis en Combo Dúo.
             </p>
           </div>
-          <div class="flex flex-wrap items-center gap-2.5 pt-2">
+
+          <div class="border-t border-b border-current/20 py-3 grid grid-cols-3 gap-2 font-mono text-[10px] uppercase" style="color: var(--hero-left-muted);">
+            <div><strong class="block text-xs" style="color: var(--hero-left-text);">$39.900</strong>Polialgodón</div>
+            <div><strong class="block text-xs" style="color: var(--hero-left-text);">$44.900</strong>Licrado</div>
+            <div><strong class="block text-xs" style="color: var(--hero-left-text);">$52.900</strong>Oversize</div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
             <a id="hero-cta-1" href="#seccion-destacada" class="px-4 py-2.5 text-[11px] font-mono font-bold uppercase tracking-wider editorial-border transition-transform hover:-translate-y-0.5" style="background-color: var(--hero-btn-primary-bg); color: var(--hero-btn-primary-text);">
               EXPLORAR CATÁLOGO
             </a>
@@ -137,9 +144,9 @@
           </div>
         </div>
 
-        <!-- Columna central: Foto vitrina / estudio -->
+        <!-- Columna central: Foto prenda protagonista 01 -->
         <div id="hero-center-card" class="order-3 lg:order-2 lg:col-span-4 editorial-border relative overflow-hidden h-[240px] lg:h-full bg-[#1E1E21]">
-          <img id="hero-center-img" src="img/hero-vitrina.jpg" alt="Vitrina MOON'S Barranquilla" class="w-full h-full object-cover object-center" />
+          <img id="hero-center-img" src="img/mns02-cafe.jpg" alt="Keep God First — MOON'S Streetwear" class="w-full h-full object-cover object-top" />
           <div class="absolute inset-x-0 bottom-0 bg-[#1E1E21]/90 text-white px-3.5 py-2 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.12em]">
             <span id="hero-center-left">01 / ESTUDIO B/QUILLA</span>
             <span id="hero-center-right">STREETWEAR</span>
