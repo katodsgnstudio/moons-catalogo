@@ -423,18 +423,12 @@ button:active, a.editorial-border:active {
   transition: box-shadow 300ms ease-out;
 }
 
-/* Baliza sutil para invitar a Carnaval 27 */
-@keyframes moons-beacon {
-  0%, 100% { transform: scale(1); opacity: 1; }
-  50% { transform: scale(1.6); opacity: 0.45; }
-}
-
+/* Baliza estática discreta para Carnaval 27 */
 .carnaval-beacon {
   display: inline-block;
   width: 6px;
   height: 6px;
   background-color: #C61A27;
-  animation: moons-beacon 2.2s ease-in-out infinite;
 }
 
 /* Barrido editorial sutil en CTAs principales al hacer hover */

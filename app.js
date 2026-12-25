@@ -147,52 +147,52 @@
         const mutedColor = isDark ? '#B6B7B4' : 'var(--text-muted)';
 
         const viewsHtml = p.altImg && p.viewLabels ? `
-          <div class="flex gap-1 px-2.5 pt-2">
-            <button type="button" data-view="primary" aria-pressed="true" class="view-toggle flex-1 py-1 text-[9px] font-mono font-bold uppercase editorial-border bg-[#1E1E21] text-white">${p.viewLabels[0]}</button>
-            <button type="button" data-view="alt" aria-pressed="false" class="view-toggle flex-1 py-1 text-[9px] font-mono font-bold uppercase editorial-border bg-white text-[#1E1E21]">${p.viewLabels[1]}</button>
+          <div class="flex gap-1.5 px-3 pt-2.5">
+            <button type="button" data-view="primary" aria-pressed="true" class="view-toggle flex-1 min-h-[38px] py-2 text-[11px] font-mono font-bold uppercase editorial-border bg-[#1E1E21] text-white">${p.viewLabels[0]}</button>
+            <button type="button" data-view="alt" aria-pressed="false" class="view-toggle flex-1 min-h-[38px] py-2 text-[11px] font-mono font-bold uppercase editorial-border bg-white text-[#1E1E21]">${p.viewLabels[1]}</button>
           </div>
         ` : '';
 
         const fabricsHtml = p.fabrics.length > 1 ? `
-          <div class="flex flex-wrap gap-1">
+          <div class="flex flex-wrap gap-1.5">
             ${p.fabrics.map((f, idx) => {
               const active = idx === (p.defaultFabricIdx || 0);
-              return `<button type="button" data-fabric="${f.name}" data-tier="${f.tier}" data-price="${f.price}" aria-pressed="${active}" class="fabric-btn px-2 py-0.5 text-[9px] font-mono font-bold uppercase editorial-border ${active ? 'bg-[#1E1E21] text-white' : 'bg-white text-[#1E1E21]'}">${f.label}</button>`;
+              return `<button type="button" data-fabric="${f.name}" data-tier="${f.tier}" data-price="${f.price}" aria-pressed="${active}" class="fabric-btn min-h-[38px] px-2.5 py-2 text-[11px] font-mono font-bold uppercase editorial-border ${active ? 'bg-[#1E1E21] text-white' : 'bg-white text-[#1E1E21]'}">${f.label}</button>`;
             }).join('')}
           </div>
-        ` : `<span class="font-mono text-[9px] font-bold uppercase px-2 py-0.5 editorial-border inline-block">${defFab.label}</span>`;
+        ` : `<span class="font-mono text-[11px] font-bold uppercase px-2.5 py-1 editorial-border inline-block">${defFab.label}</span>`;
 
         const sizesHtml = p.sizes.map((s, idx) => {
           const active = idx === 1; // M por defecto
-          return `<button type="button" aria-pressed="${active}" class="size-btn px-2 py-0.5 text-[10px] font-mono font-bold uppercase editorial-border ${active ? 'bg-[#1E1E21] text-white' : 'bg-white text-[#1E1E21]'}">${s}</button>`;
+          return `<button type="button" aria-pressed="${active}" class="size-btn min-w-[40px] min-h-[40px] px-2.5 py-2 text-xs font-mono font-bold uppercase editorial-border ${active ? 'bg-[#1E1E21] text-white' : 'bg-white text-[#1E1E21]'}">${s}</button>`;
         }).join('');
 
         return `
           <article data-product-card data-ref="${p.ref}" data-name="${p.name}" class="editorial-border flex flex-col justify-between overflow-hidden" style="${cardStyle}">
             <div>
-              <div class="px-2.5 py-2 flex items-center justify-between gap-1 editorial-border-b font-mono text-[9px] font-bold uppercase">
-                <span class="px-1.5 py-0.5 bg-[#C61A27] text-white">${p.tag}</span>
+              <div class="px-3 py-2 flex items-center justify-between gap-1 editorial-border-b font-mono text-[11px] font-bold uppercase">
+                <span class="px-2 py-0.5 bg-[#C61A27] text-white">${p.tag}</span>
                 <span style="color: ${mutedColor};">REF. ${p.ref}</span>
               </div>
               <div class="aspect-[4/4.3] ${p.containImg ? 'bg-[#D8D6D1]' : 'bg-[#F2F1EB]'} overflow-hidden relative group">
-                <img src="${p.img}" loading="lazy" data-img-primary="${p.img}" ${p.altImg ? `data-img-alt="${p.altImg}"` : ''} ${p.fallbackImg ? `onerror="if(this.src.indexOf('${p.fallbackImg}')===-1)this.src='${p.fallbackImg}'"` : ''} alt="${p.name}" class="product-main-img cursor-zoom-in w-full h-full ${p.containImg ? 'object-contain' : 'object-cover object-center'}" />
-                <span class="pointer-events-none absolute bottom-2 right-2 px-2 py-0.5 bg-black/70 text-white font-mono text-[9px] uppercase tracking-wider opacity-80 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">Ampliar ↗</span>
+                <img src="${p.img}" width="800" height="860" loading="lazy" data-img-primary="${p.img}" ${p.altImg ? `data-img-alt="${p.altImg}"` : ''} ${p.fallbackImg ? `onerror="if(this.src.indexOf('${p.fallbackImg}')===-1)this.src='${p.fallbackImg}'"` : ''} alt="${p.name}" class="product-main-img cursor-zoom-in w-full h-full ${p.containImg ? 'object-contain' : 'object-cover object-center'}" />
+                <span class="pointer-events-none absolute bottom-2 right-2 px-2 py-0.5 bg-black/70 text-white font-mono text-[10px] uppercase tracking-wider opacity-80 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">Ampliar ↗</span>
               </div>
               ${viewsHtml}
             </div>
 
-            <div class="p-3 sm:p-4 space-y-2.5 flex-1 flex flex-col justify-between">
+            <div class="p-3.5 sm:p-4 space-y-2.5 flex-1 flex flex-col justify-between">
               <div class="space-y-1.5">
-                <h3 class="font-headline text-base sm:text-xl font-bold uppercase leading-tight">${p.name}</h3>
-                <p class="text-[11px] leading-snug line-clamp-2" style="color: ${mutedColor};">${p.description}</p>
+                <h3 class="font-headline text-lg sm:text-xl font-bold uppercase leading-tight">${p.name}</h3>
+                <p class="text-xs leading-snug line-clamp-2" style="color: ${mutedColor};">${p.description}</p>
               </div>
 
               <div class="space-y-2 pt-1">
                 ${fabricsHtml}
-                <div class="flex flex-wrap gap-1">${sizesHtml}</div>
+                <div class="flex flex-wrap gap-1.5">${sizesHtml}</div>
                 <div class="flex items-center justify-between gap-2 pt-2 editorial-border-t">
-                  <span class="price-display font-headline text-lg sm:text-xl font-bold tabular-nums" style="color: ${isDark ? '#FBFBF9' : 'var(--price-color, var(--text-main))'};">${fmtCOP(defFab.price)}</span>
-                  <button type="button" class="add-cart-btn px-3 py-1.5 hover:opacity-90 font-mono text-[10px] font-bold uppercase tracking-wider editorial-border" style="background-color: ${isDark ? '#C61A27' : 'var(--btn-card-bg, #1E1E21)'}; color: ${isDark ? '#FFFFFF' : 'var(--btn-card-text, #FFFFFF)'};">
+                  <span class="price-display font-headline text-xl font-bold tabular-nums" style="color: ${isDark ? '#FBFBF9' : 'var(--price-color, var(--text-main))'};">${fmtCOP(defFab.price)}</span>
+                  <button type="button" class="add-cart-btn min-h-[40px] px-4 py-2 hover:opacity-90 font-mono text-xs font-bold uppercase tracking-wider editorial-border" style="background-color: ${isDark ? '#C61A27' : 'var(--btn-card-bg, #1E1E21)'}; color: ${isDark ? '#FFFFFF' : 'var(--btn-card-text, #FFFFFF)'};">
                     + BOLSA
                   </button>
                 </div>
@@ -561,14 +561,14 @@
             shipTip = `
               <div class="space-y-1 pt-0.5">
                 <div class="flex justify-between font-mono text-[10px] font-bold text-[#143627]"><span>COMBO DÚO ACTIVADO ✓</span><span>ENVÍO GRATIS</span></div>
-                <div class="w-full h-1.5 bg-black/10 overflow-hidden"><div class="h-full bg-[#143627] transition-all duration-300" style="width:100%"></div></div>
+                <div class="w-full h-1.5 bg-black/10 overflow-hidden"><div class="h-full bg-[#143627] transition-[width] duration-300" style="width:100%"></div></div>
               </div>`;
           } else {
             shipLabel = fmtCOP(totals.shipping);
             shipTip = `
               <div class="space-y-1 pt-0.5">
                 <div class="text-[11px] text-[#C61A27] font-semibold">Agrega 1 prenda más para envío GRATIS en Barranquilla</div>
-                <div class="w-full h-1.5 bg-black/10 overflow-hidden"><div class="h-full bg-[#C61A27] transition-all duration-300" style="width:50%"></div></div>
+                <div class="w-full h-1.5 bg-black/10 overflow-hidden"><div class="h-full bg-[#C61A27] transition-[width] duration-300" style="width:50%"></div></div>
               </div>`;
           }
         } else if (totals.deliveryMode === 'area_metro') {
