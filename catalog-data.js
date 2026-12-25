@@ -93,7 +93,7 @@ window.MOONS_THEMES = {
       eyebrow: '02 / ESENCIALES LIFESTYLE & OVERSIZE',
       title: 'SILUETAS FAVORITAS TODO EL AÑO',
       badge: 'CUELLO REDONDO $39.900 · 100% ALGODÓN $44.900 · OVERSIZE PESADA $64.900',
-      refs: ['MNS-05', 'MNS-06', 'MNS-07']
+      refs: ['MNS-05']
     },
     tarifarioTitle: 'ARMA TU COMBO DÚO · COLECCIÓN 27',
     footer: {
@@ -190,7 +190,7 @@ window.MOONS_THEMES = {
       eyebrow: '02 / ESENCIALES LIFESTYLE & OVERSIZE',
       title: 'SILUETAS FAVORITAS TODO EL AÑO',
       badge: 'CUELLO REDONDO $39.900 · 100% ALGODÓN $44.900 · OVERSIZE PESADA $64.900',
-      refs: ['MNS-05', 'MNS-06', 'MNS-07']
+      refs: ['MNS-05']
     },
     tarifarioTitle: 'ARMA TU COMBO DÚO · CARNAVAL 27',
     footer: {
@@ -284,7 +284,7 @@ window.MOONS_THEMES = {
       eyebrow: '02 / SILUETAS PARA REGALAR',
       title: 'REGALOS TOP DE TEMPORADA',
       badge: 'CUELLO REDONDO $39.900 · 100% ALGODÓN $44.900 · OVERSIZE PESADA $64.900',
-      refs: ['MNS-05', 'MNS-06', 'MNS-07']
+      refs: ['MNS-05']
     },
     tarifarioTitle: 'ARMA TU COMBO DÚO · AMOR & AMISTAD 27',
     footer: {
@@ -379,7 +379,7 @@ window.MOONS_THEMES = {
       eyebrow: '02 / ESENCIALES PARA REGALAR',
       title: 'TOP REGALOS & OVERSIZE',
       badge: 'CUELLO REDONDO $39.900 · 100% ALGODÓN $44.900 · OVERSIZE PESADA $64.900',
-      refs: ['MNS-05', 'MNS-06', 'MNS-07']
+      refs: ['MNS-05']
     },
     tarifarioTitle: 'COMBOS PARA REGALAR · DICIEMBRE 27',
     footer: {
@@ -479,8 +479,8 @@ window.MOONS_PRODUCTS = [
     tag: 'NUEVO',
     description: 'Tipografía serif en azul marino y acento carmesí al frente o espalda en DTF nítido.',
     img: 'img/mns04-modelo.jpg',
-    altImg: 'img/mns04-estudio.jpg',
-    viewLabels: ['MODELO', 'ESTUDIO'],
+    altImg: 'img/mns04-rubia.jpg',
+    viewLabels: ['MODELO', 'RUBIA'],
     fabrics: [
       { label: 'CUELLO REDONDO', name: 'Algodón Cuello Redondo', tier: 'regular', price: 39900 },
       { label: '100% ALGODÓN', name: '100% Algodón', tier: 'regular', price: 44900 }
@@ -574,8 +574,10 @@ window.MOONS_PRODUCTS = [
     ref: 'MNS-11',
     name: 'BARRANQUILLA 1924',
     tag: 'NUEVO',
-    description: 'Orgullo Rojiblanco 1924. Ilustración arquitectónica de Barranquilla en espalda carmesí sobre crudo.',
+    description: 'Orgullo Rojiblanco 1924. Ilustración arquitectónica de Barranquilla en espalda carmesí sobre crudo + escudo Junior al pecho.',
     img: 'img/mns11-barranquilla.jpg',
+    altImg: 'img/mns11-junior-pecho.jpg',
+    viewLabels: ['ESPALDA 1924', 'PECHO JUNIOR'],
     fabrics: [
       { label: 'CUELLO REDONDO', name: 'Algodón Cuello Redondo', tier: 'regular', price: 39900 },
       { label: '100% ALGODÓN', name: '100% Algodón', tier: 'regular', price: 44900 },
