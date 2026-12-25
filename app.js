@@ -143,11 +143,6 @@
         return lower.charAt(0).toUpperCase() + lower.slice(1);
       }
 
-      function toTitleCase(str) {
-        if (!str) return '';
-        return str.toLowerCase().replace(/\b\w/g, c => c.toUpperCase());
-      }
-
       function buildCompactCard(p, forceDark) {
         if (!p) return '';
         const defFab = p.fabrics[p.defaultFabricIdx || 0];
@@ -162,9 +157,9 @@
         const idleBtn = isDark ? 'bg-[#1C1C22] text-[#FBFBF9]' : 'bg-white text-[#1E1E21]';
 
         const viewsHtml = p.altImg && p.viewLabels ? `
-          <div class="absolute bottom-2 left-2 z-10 flex gap-1">
-            <button type="button" data-view="primary" aria-pressed="true" class="view-toggle min-h-[32px] px-2.5 py-1 text-xs font-medium editorial-border ${activeBtn}">${toSentenceCase(p.viewLabels[0])}</button>
-            <button type="button" data-view="alt" aria-pressed="false" class="view-toggle min-h-[32px] px-2.5 py-1 text-xs font-medium editorial-border ${idleBtn}">${toSentenceCase(p.viewLabels[1])}</button>
+          <div class="absolute top-2 right-2 z-10 flex gap-1">
+            <button type="button" data-view="primary" aria-pressed="true" class="view-toggle min-h-[32px] px-2.5 py-1 text-xs font-medium editorial-border ${activeBtn}">${p.viewLabels[0]}</button>
+            <button type="button" data-view="alt" aria-pressed="false" class="view-toggle min-h-[32px] px-2.5 py-1 text-xs font-medium editorial-border ${idleBtn}">${p.viewLabels[1]}</button>
           </div>
         ` : '';
 
@@ -184,22 +179,22 @@
             <div>
               <div class="px-3.5 py-2 flex items-center justify-between gap-2 editorial-border-b text-xs">
                 <span class="px-2 py-0.5 font-medium" style="background-color: ${chipBg}; border: 1px solid ${chipBorder}; color: ${mutedColor};">${toSentenceCase(p.tag)}</span>
-                <span class="font-mono text-xs tabular-nums" style="color: ${mutedColor};">${p.ref}</span>
+                <span class="text-xs" style="color: ${mutedColor};">${defFab.tier === 'oversize' ? 'Oversize' : 'Regular'}</span>
               </div>
-              <div class="aspect-[4/4.3] ${p.containImg ? 'bg-[#D8D6D1]' : 'bg-[#F2F1EB]'} overflow-hidden relative group">
-                <img src="${p.img}" width="800" height="860" loading="lazy" data-img-primary="${p.img}" ${p.altImg ? `data-img-alt="${p.altImg}"` : ''} ${p.fallbackImg ? `onerror="if(this.src.indexOf('${p.fallbackImg}')===-1)this.src='${p.fallbackImg}'"` : ''} alt="${p.name}" class="product-main-img cursor-zoom-in w-full h-full ${p.containImg ? 'object-contain' : 'object-cover object-center'}" />
+              <div class="aspect-[4/4.1] lg:aspect-square ${p.containImg ? 'bg-[#D8D6D1]' : 'bg-[#F2F1EB]'} overflow-hidden relative group">
+                <img src="${p.img}" width="800" height="800" loading="lazy" decoding="async" data-img-primary="${p.img}" ${p.altImg ? `data-img-alt="${p.altImg}"` : ''} ${p.fallbackImg ? `onerror="if(this.src.indexOf('${p.fallbackImg}')===-1)this.src='${p.fallbackImg}'"` : ''} alt="${p.name}" class="product-main-img cursor-zoom-in w-full h-full ${p.containImg ? 'object-contain' : 'object-cover object-center'}" />
                 ${viewsHtml}
                 <span class="pointer-events-none absolute bottom-2 right-2 px-2 py-1 bg-black/70 text-white text-xs opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">Ver</span>
               </div>
             </div>
 
-            <div class="p-3.5 sm:p-4 space-y-3 flex-1 flex flex-col justify-between">
+            <div class="p-3.5 sm:p-4 space-y-2.5 flex-1 flex flex-col justify-between">
               <div class="flex items-start justify-between gap-3">
-                <h3 class="font-headline text-lg sm:text-xl font-bold leading-tight min-w-0">${toTitleCase(p.name)}</h3>
+                <h3 class="font-headline text-lg sm:text-xl font-bold leading-tight min-w-0">${p.name}</h3>
                 <span class="price-display font-headline text-xl font-bold tabular-nums shrink-0" style="color: ${isDark ? '#FBFBF9' : 'var(--text-main)'};">${fmtCOP(defFab.price)}</span>
               </div>
 
-              <div class="space-y-2.5">
+              <div class="space-y-2">
                 ${fabricSelectHtml}
                 <div class="flex flex-wrap gap-1.5" role="group" aria-label="Tallas de ${p.name}">${sizesHtml}</div>
                 <button type="button" class="add-cart-btn w-full min-h-[44px] px-4 py-2.5 hover:opacity-90 text-xs font-semibold tracking-wide editorial-border" style="background-color: ${isDark ? '#C61A27' : 'var(--btn-card-bg, #1E1E21)'}; color: ${isDark ? '#FFFFFF' : 'var(--btn-card-text, #FFFFFF)'};">
@@ -221,19 +216,16 @@
           container.innerHTML = `
             <div class="editorial-box grid grid-cols-1 lg:grid-cols-12 overflow-hidden">
               <div class="lg:col-span-7 bg-[#F2F1EB] relative min-h-[300px] lg:border-r-[1.5px]" style="border-color: var(--border-color);">
-                <div class="grid grid-cols-2 h-full min-h-[300px] max-h-[460px]">
-                  <img src="${ella.img}" onerror="this.src='${ella.fallbackImg}'" alt="${ella.name}" class="w-full h-full object-cover object-center" />
-                  <img src="${el.img}" onerror="this.src='${el.fallbackImg}'" alt="${el.name}" class="w-full h-full object-cover object-center border-l-[1.5px]" style="border-color: var(--border-color);" />
-                </div>
+                <img src="img/duo-costeno-costenita.jpg" width="1198" height="1200" loading="lazy" decoding="async" alt="Combo Dúo Carnaval — Costeñita Core + Costeño Core" class="product-main-img cursor-zoom-in w-full h-full object-cover object-center max-h-[520px]" />
               </div>
 
               <div class="lg:col-span-5 p-5 sm:p-7 flex flex-col justify-between gap-5">
                 <div class="space-y-3">
                   <div class="flex flex-wrap gap-1.5 font-mono text-[10px] font-bold uppercase">
-                    <span class="px-2 py-0.5 bg-[#C61A27] text-white">DROP CARNAVAL 27</span>
-                    <span class="px-2 py-0.5 bg-[#F2C12E] text-[#1E1E21] editorial-border">COMBO DÚO</span>
+                    <span class="px-2 py-0.5 bg-[#C61A27] text-white">Drop Carnaval 27</span>
+                    <span class="px-2 py-0.5 bg-[#F2C12E] text-[#1E1E21] editorial-border">Combo Dúo</span>
                   </div>
-                  <h3 class="font-headline text-2xl sm:text-3xl font-bold uppercase">COSTEÑITA CORE + COSTEÑO CORE</h3>
+                  <h3 class="font-headline text-2xl sm:text-3xl font-bold">Costeñita Core + Costeño Core</h3>
                   <p class="text-xs leading-relaxed" style="color: var(--text-muted);">
                     Lleva las dos referencias frontales de Carnaval 27 en Algodón Cuello Redondo (<strong>$74.900</strong> el par) o 100% Algodón (<strong>$84.900</strong> el par) con <strong>domicilio GRATIS en Barranquilla</strong>.
                   </p>
@@ -241,13 +233,13 @@
 
                 <div class="grid grid-cols-2 gap-3 text-xs">
                   <label class="block">
-                    <span class="font-mono text-[10px] font-bold uppercase block mb-1">Talla Costeñita (MNS-C01)</span>
-                    <select id="carnaval-size-ella" class="w-full editorial-border py-1.5 px-2 text-xs font-mono font-bold">
+                    <span class="text-xs font-medium block mb-1">Talla Costeñita Core</span>
+                    <select id="carnaval-size-ella" class="w-full editorial-border py-2 px-2 text-xs font-semibold">
                       <option value="S">S</option><option value="M" selected>M</option><option value="L">L</option><option value="XL">XL</option>
                     </select>
                   </label>
                   <label class="block">
-                    <span class="font-mono text-[10px] font-bold uppercase block mb-1">Talla Costeño (MNS-C02)</span>
+                    <span class="text-xs font-medium block mb-1">Talla Costeño Core</span>
                     <select id="carnaval-size-el" class="w-full editorial-border py-1.5 px-2 text-xs font-mono font-bold">
                       <option value="S">S</option><option value="M">M</option><option value="L" selected>L</option><option value="XL">XL</option>
                     </select>
@@ -317,9 +309,8 @@
                 <div class="flex flex-wrap items-center gap-2 text-xs">
                   <span class="px-2.5 py-0.5 font-medium" style="background-color: var(--bg-subtle); border: 1px solid var(--border-subtle); color: var(--text-muted);">${toSentenceCase(p.tag)}</span>
                   ${p.tag2 ? `<span class="px-2.5 py-0.5 editorial-border" style="color: var(--text-muted);">${toSentenceCase(p.tag2)}</span>` : ''}
-                  <span class="font-mono text-xs tabular-nums" style="color: var(--text-muted);">${p.ref}</span>
                 </div>
-                <h3 class="font-headline text-3xl sm:text-4xl font-bold uppercase">${p.name}</h3>
+                <h3 class="font-headline text-3xl sm:text-4xl font-bold">${p.name}</h3>
                 <p class="text-sm leading-relaxed" style="color: var(--text-muted);">${p.description}</p>
               </div>
 
@@ -870,7 +861,51 @@
       const navSeason = document.getElementById('nav-season-link');
       if (navSeason && activeThemeId !== 'base') {
         navSeason.href = '?theme=base';
-        navSeason.textContent = '← CATÁLOGO BASE';
+        navSeason.textContent = '← Catálogo base';
+      }
+
+      // Enlace Combos Dúo en Carnaval apunta al bloque interactivo Combo Dúo Carnaval
+      const navCombos = document.getElementById('nav-combos');
+      if (navCombos && activeThemeId === 'carnaval') {
+        navCombos.href = '#seccion-destacada';
+      }
+
+      // Filtros rápidos de cuadrícula (Todas · Oversize · Carnaval)
+      function applyGridFilter(filterKey) {
+        document.querySelectorAll('.grid-filter-btn').forEach(b => {
+          const active = b.getAttribute('data-grid-filter') === filterKey;
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
+          b.classList.toggle('bg-[#1E1E21]', active);
+          b.classList.toggle('text-white', active);
+          b.classList.toggle('bg-white', !active);
+          b.classList.toggle('text-[#1E1E21]', !active);
+        });
+
+        let list = THEME.grid1.refs;
+        if (filterKey === 'oversize') {
+          list = PRODUCTS.filter(p => p.fabrics.some(f => f.tier === 'oversize')).map(p => p.ref);
+        } else if (filterKey === 'carnaval') {
+          list = PRODUCTS.filter(p => p.tag.toLowerCase().includes('carnaval') || p.ref.startsWith('MNS-C')).map(p => p.ref);
+        }
+        document.getElementById('grid-1-container').innerHTML = list.map(r => buildCompactCard(PRODUCT_MAP[r], false)).join('');
+        bindProductCards();
+        bindLightboxImages();
+      }
+
+      document.querySelectorAll('.grid-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          applyGridFilter(btn.getAttribute('data-grid-filter'));
+          playUiSound('tap');
+        });
+      });
+
+      const navOversize = document.getElementById('nav-oversize');
+      if (navOversize) {
+        navOversize.addEventListener('click', (e) => {
+          e.preventDefault();
+          applyGridFilter('oversize');
+          document.getElementById('seccion-grid-1').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
       }
 
       // Enlaces WhatsApp centralizados desde WHATSAPP_NUMBER
@@ -1122,7 +1157,7 @@
       });
       document.getElementById('close-policy-modal').addEventListener('click', () => policyOverlay.classList.add('hidden'));
       policyOverlay.addEventListener('click', e => { if (e.target === policyOverlay) policyOverlay.classList.add('hidden'); });
-      // Lightbox zoom de producto
+      // Lightbox zoom de producto (cierra con tap en foto, fondo, × o Esc)
       const lightbox = document.getElementById('img-lightbox');
       const lightboxImg = document.getElementById('lightbox-img');
       const lightboxCap = document.getElementById('lightbox-caption');
@@ -1133,17 +1168,23 @@
         if (lightboxCap) lightboxCap.textContent = caption || 'MOON\'S';
         lightbox.classList.remove('hidden');
       }
-      document.querySelectorAll('.product-main-img').forEach(img => {
-        img.addEventListener('click', () => {
-          const card = img.closest('[data-product-card]');
-          const ref = card ? card.getAttribute('data-ref') : '';
-          const title = card ? card.getAttribute('data-name') : img.alt;
-          openLightbox(img.src, ref ? `${ref} · ${title}` : title);
+      function bindLightboxImages() {
+        document.querySelectorAll('.product-main-img').forEach(img => {
+          if (img._lbBound) return;
+          img._lbBound = true;
+          img.addEventListener('click', () => {
+            const card = img.closest('[data-product-card]');
+            const title = card ? card.getAttribute('data-name') : img.alt;
+            openLightbox(img.src, title);
+          });
         });
-      });
+      }
+      bindLightboxImages();
       if (lightbox) {
         document.getElementById('close-lightbox-btn').addEventListener('click', () => lightbox.classList.add('hidden'));
-        lightbox.addEventListener('click', e => { if (e.target === lightbox) lightbox.classList.add('hidden'); });
+        lightbox.addEventListener('click', e => {
+          if (e.target === lightbox || e.target === lightboxImg) lightbox.classList.add('hidden');
+        });
       }
 
       document.addEventListener('keydown', e => {

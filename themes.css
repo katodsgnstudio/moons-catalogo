@@ -306,6 +306,12 @@ html {
   color: var(--text-main);
 }
 
+section[id],
+#tarifario,
+#grid2-band {
+  scroll-margin-top: 84px;
+}
+
 body {
   background-color: var(--bg-page);
   color: var(--text-main);

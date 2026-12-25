@@ -50,7 +50,7 @@ window.MOONS_THEMES = {
       img: 'img/mns01-espalda.jpg',
       fallbackImg: 'img/mns01-espalda.jpg',
       alt: 'Sorry But I Don\'t Care — MOON\'S',
-      refLabel: '02 / REF. MNS-01',
+      refLabel: '02 / Destacada',
       priceLabel: '$64.900'
     },
     ticker: [
@@ -134,18 +134,18 @@ window.MOONS_THEMES = {
       cta2: 'COMBOS DÚO →'
     },
     heroCenter: {
-      img: 'img/carnaval-costeno.jpg',
+      img: 'img/costeno-core-palmeras.jpg',
       alt: 'Costeño Core — Drop Carnaval 27 MOON\'S',
-      captionLeft: '01 / REF. MNS-C02 · COSTEÑO CORE',
+      captionLeft: '01 / Costeño Core',
       captionRight: 'CARNAVAL 27'
     },
     heroRight: {
       badge: 'SELLO IMPRESO',
       title: 'QUIEN LO VIVE ES QUIEN LO GOZA',
-      img: 'img/carnaval-costenita.jpg',
-      fallbackImg: 'img/mns01-espalda.jpg',
+      img: 'img/costenita-core-sol.jpg',
+      fallbackImg: 'img/carnaval-costenita.jpg',
       alt: 'Costeñita Core — Drop Carnaval 27',
-      refLabel: '02 / REF. MNS-C01',
+      refLabel: '02 / Costeñita Core',
       priceLabel: 'DESDE $39.900'
     },
     ticker: [
@@ -242,7 +242,7 @@ window.MOONS_THEMES = {
       img: 'img/parejas-duo.jpg',
       fallbackImg: 'img/mns08-mia-espalda.jpg',
       alt: 'Combo Dúo Mia Amore',
-      refLabel: '02 / REF. MNS-08',
+      refLabel: '02 / Matching Fit',
       priceLabel: '$39.900'
     },
     ticker: [
@@ -271,7 +271,7 @@ window.MOONS_THEMES = {
     featuredSection: {
       eyebrow: '01 / CÁPSULA PAREJAS & PARCHES',
       title: 'MATCHING FIT · MIA AMORE',
-      badge: 'AGREGAR COMBO DÚO MNS-08 + MNS-09 ($74.900)',
+      badge: 'Agregar Combo Dúo Mia Amore ($74.900)',
       mode: 'matching-fit',
       productRef: 'MNS-08'
     },
@@ -336,7 +336,7 @@ window.MOONS_THEMES = {
       img: 'img/mns01-espalda.jpg',
       fallbackImg: 'img/mns01-espalda.jpg',
       alt: 'Sorry But I Don\'t Care — Estreno Diciembre',
-      refLabel: '02 / REF. MNS-01',
+      refLabel: '02 / Destacada',
       priceLabel: '$64.900'
     },
     ticker: [
@@ -397,7 +397,7 @@ window.MOONS_THEMES = {
 window.MOONS_PRODUCTS = [
   {
     ref: 'MNS-01',
-    name: 'SORRY BUT I DON\'T CARE',
+    name: 'Sorry But I Don\'t Care',
     tag: 'BEST SELLER',
     tag2: 'NUEVO',
     description: 'Verde bosque con dados 3D al pecho izquierdo y frase editorial en espalda. Base Beige o Blanca.',
@@ -414,39 +414,41 @@ window.MOONS_PRODUCTS = [
   },
   {
     ref: 'MNS-C01',
-    name: 'COSTEÑITA CORE',
-    tag: 'CARNAVAL 27',
-    tag2: 'FRONTAL',
-    description: 'Planchada frontal nítida en DTF respirable. Silueta femenina con chaqueta negra, fresca para verbena y calle.',
-    img: 'img/carnaval-costenita.jpg',
+    name: 'Costeñita Core',
+    tag: 'Carnaval 27',
+    tag2: 'Frontal',
+    description: 'Planchada frontal nítida en DTF respirable. Fresca para verbena y calle.',
+    img: 'img/costenita-core-sol.jpg',
+    altImg: 'img/carnaval-costenita.jpg',
     fallbackImg: 'img/mns04-modelo.jpg',
+    viewLabels: ['Sol', 'Calle'],
     fabrics: [
-      { label: 'CUELLO REDONDO', name: 'Algodón Cuello Redondo', tier: 'regular', price: 39900 },
-      { label: '100% ALGODÓN', name: '100% Algodón', tier: 'regular', price: 44900 }
+      { label: 'Cuello Redondo', name: 'Algodón Cuello Redondo', tier: 'regular', price: 39900 },
+      { label: '100% Algodón', name: '100% Algodón', tier: 'regular', price: 44900 }
     ],
     defaultFabricIdx: 0,
     sizes: ['S', 'M', 'L', 'XL']
   },
   {
     ref: 'MNS-C02',
-    name: 'COSTEÑO CORE',
-    tag: 'CARNAVAL 27',
-    tag2: 'FRONTAL',
-    description: 'Estampado frontal de alto contraste. Curaduría Carnaval 27 para clima cálido en Cuello Redondo o 100% Algodón.',
-    img: 'img/carnaval-costeno.jpg',
-    altImg: 'img/carnaval-costeno-alt.jpg',
+    name: 'Costeño Core',
+    tag: 'Carnaval 27',
+    tag2: 'Frontal',
+    description: 'Estampado frontal de alto contraste. Curaduría Carnaval 27 para clima cálido.',
+    img: 'img/costeno-core-palmeras.jpg',
+    altImg: 'img/carnaval-costeno.jpg',
     fallbackImg: 'img/mns01-pecho.jpg',
-    viewLabels: ['MODOR SUPPORT', 'CALLE CREMA'],
+    viewLabels: ['Palmeras', 'Calle'],
     fabrics: [
-      { label: 'CUELLO REDONDO', name: 'Algodón Cuello Redondo', tier: 'regular', price: 39900 },
-      { label: '100% ALGODÓN', name: '100% Algodón', tier: 'regular', price: 44900 }
+      { label: 'Cuello Redondo', name: 'Algodón Cuello Redondo', tier: 'regular', price: 39900 },
+      { label: '100% Algodón', name: '100% Algodón', tier: 'regular', price: 44900 }
     ],
     defaultFabricIdx: 0,
     sizes: ['S', 'M', 'L', 'XL']
   },
   {
     ref: 'MNS-02',
-    name: 'KEEP GOD FIRST',
+    name: 'Keep God First',
     tag: 'BEST SELLER',
     description: 'Lettering orgánico en crema dorado sobre espalda amplia + detalle sutil al pecho.',
     img: 'img/mns02-cafe.jpg',
@@ -462,7 +464,7 @@ window.MOONS_PRODUCTS = [
   },
   {
     ref: 'MNS-03',
-    name: 'SUMMER VACATION MOOD',
+    name: 'Summer Vacation Mood',
     tag: 'BEST SELLER',
     description: 'Ilustración de trazo abierto en azul cobalto sobre blanco o beige, pensada para clima cálido.',
     img: 'img/mns03-summer.jpg',
@@ -475,7 +477,7 @@ window.MOONS_PRODUCTS = [
   },
   {
     ref: 'MNS-04',
-    name: 'SALT WATER SOUL',
+    name: 'Salt Water Soul',
     tag: 'NUEVO',
     description: 'Tipografía serif en azul marino y acento carmesí al frente en DTF nítido.',
     img: 'img/mns04-modelo.jpg',
@@ -490,7 +492,7 @@ window.MOONS_PRODUCTS = [
   },
   {
     ref: 'MNS-05',
-    name: 'LOVE OVERSIZE NEGRO',
+    name: 'Love Oversize Negro',
     tag: 'OVERSIZE',
     darkCard: true,
     description: 'Silueta oversize en tela pesada 100% algodón negro azabache de cuello firme con tipografía condensada en espalda.',
@@ -503,7 +505,7 @@ window.MOONS_PRODUCTS = [
   },
   {
     ref: 'MNS-06',
-    name: 'SLOW MORNINGS · NO RUSH',
+    name: 'Slow Mornings · No Rush',
     tag: 'BEST SELLER',
     description: 'Ilustración fina azul y carmesí en espalda + mini taza al pecho.',
     img: 'img/mns06-slow-mornings.jpg',
@@ -516,7 +518,7 @@ window.MOONS_PRODUCTS = [
   },
   {
     ref: 'MNS-07',
-    name: 'LA VIE EST BELLE',
+    name: 'La Vie Est Belle',
     tag: 'NUEVO',
     description: 'Arte bicolor en trazo continuo sobre blanco hueso, ideal para regalo.',
     img: 'img/mns07-la-vie.jpg',
@@ -529,13 +531,13 @@ window.MOONS_PRODUCTS = [
   },
   {
     ref: 'MNS-08',
-    name: 'MIA AMORE ESPALDA',
-    tag: 'COMBO DÚO',
-    tag2: 'MATCHING FIT',
+    name: 'Mia Amore',
+    tag: 'Combo Dúo',
+    tag2: 'Matching Fit',
     description: 'Espalda serif carmesí + detalle al pecho. Pensada para combinar en pareja o con tu parche sin caer en clichés.',
     img: 'img/mns08-mia-espalda.jpg',
     altImg: 'img/parejas-duo.jpg',
-    viewLabels: ['MNS-08 · BLANCO', 'DUPLA PAREJA'],
+    viewLabels: ['Blanco', 'Pareja'],
     fabrics: [
       { label: 'CUELLO REDONDO', name: 'Algodón Cuello Redondo', tier: 'regular', price: 39900 },
       { label: '100% ALGODÓN', name: '100% Algodón', tier: 'regular', price: 44900 }
@@ -545,7 +547,7 @@ window.MOONS_PRODUCTS = [
   },
   {
     ref: 'MNS-09',
-    name: 'MIA AMORE SOBRIA',
+    name: 'Mia Amore Sobria',
     tag: 'MATCHING FIT',
     description: 'Pecho izquierdo minimalista en beige cálido para combinar en pareja o con tu mejor amigo/a.',
     img: 'img/mns09-mia-sobria.jpg',
@@ -558,7 +560,7 @@ window.MOONS_PRODUCTS = [
   },
   {
     ref: 'MNS-10',
-    name: 'TRIKI MATCH',
+    name: 'Triki Match',
     tag: 'MATCHING FIT',
     description: 'Triki editorial en espalda sobre blanco limpio. Ideal para pareja, parche o regalo sin clichés.',
     img: 'img/TRIKI.jpg',
@@ -571,12 +573,12 @@ window.MOONS_PRODUCTS = [
   },
   {
     ref: 'MNS-11',
-    name: 'BARRANQUILLA 1924',
-    tag: 'NUEVO',
-    description: 'Orgullo Rojiblanco 1924. Ilustración arquitectónica de Barranquilla en espalda carmesí sobre crudo + escudo Junior al pecho.',
+    name: 'Junior 1924',
+    tag: 'Nuevo',
+    description: 'Orgullo Rojiblanco 1924. Ilustración arquitectónica en espalda carmesí sobre crudo + escudo Junior al pecho.',
     img: 'img/mns11-barranquilla.jpg',
     altImg: 'img/mns11-junior-pecho.jpg',
-    viewLabels: ['ESPALDA 1924', 'PECHO JUNIOR'],
+    viewLabels: ['Espalda', 'Pecho'],
     fabrics: [
       { label: 'CUELLO REDONDO', name: 'Algodón Cuello Redondo', tier: 'regular', price: 39900 },
       { label: '100% ALGODÓN', name: '100% Algodón', tier: 'regular', price: 44900 },
