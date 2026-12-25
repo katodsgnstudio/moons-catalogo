@@ -493,7 +493,6 @@ window.MOONS_PRODUCTS = [
     name: 'LOVE OVERSIZE NEGRO',
     tag: 'OVERSIZE',
     darkCard: true,
-    containImg: true,
     description: 'Silueta oversize en tela pesada 100% algodón negro azabache de cuello firme con tipografía condensada en espalda.',
     img: 'img/mns05-love.jpg',
     fabrics: [
