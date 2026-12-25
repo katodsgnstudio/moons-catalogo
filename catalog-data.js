@@ -87,7 +87,7 @@ window.MOONS_THEMES = {
     grid1: {
       eyebrow: '01 / CURADURÍA PERMANENTE',
       title: 'REFERENCIAS PRINCIPALES',
-      refs: ['MNS-02', 'MNS-03', 'MNS-04', 'MNS-10', 'MNS-C01', 'MNS-C02']
+      refs: ['MNS-11', 'MNS-02', 'MNS-03', 'MNS-04', 'MNS-10', 'MNS-C01', 'MNS-C02']
     },
     grid2: {
       eyebrow: '02 / ESENCIALES LIFESTYLE & OVERSIZE',
@@ -184,7 +184,7 @@ window.MOONS_THEMES = {
     grid1: {
       eyebrow: '01 / PIEZAS DE CARNAVAL & ESTUDIO',
       title: 'STREETWEAR GRÁFICO',
-      refs: ['MNS-C01', 'MNS-C02', 'MNS-01', 'MNS-02', 'MNS-03', 'MNS-04']
+      refs: ['MNS-C01', 'MNS-C02', 'MNS-11', 'MNS-01', 'MNS-02', 'MNS-03', 'MNS-04']
     },
     grid2: {
       eyebrow: '02 / ESENCIALES LIFESTYLE & OVERSIZE',
@@ -373,7 +373,7 @@ window.MOONS_THEMES = {
     grid1: {
       eyebrow: '01 / ESTRENOS & ESTUDIO',
       title: 'REFERENCIAS DE ESTRENO',
-      refs: ['MNS-02', 'MNS-03', 'MNS-04']
+      refs: ['MNS-11', 'MNS-02', 'MNS-03', 'MNS-04']
     },
     grid2: {
       eyebrow: '02 / ESENCIALES PARA REGALAR',
@@ -568,6 +568,20 @@ window.MOONS_PRODUCTS = [
       { label: '100% ALGODÓN', name: '100% Algodón', tier: 'regular', price: 44900 }
     ],
     defaultFabricIdx: 0,
+    sizes: ['S', 'M', 'L', 'XL']
+  },
+  {
+    ref: 'MNS-11',
+    name: 'BARRANQUILLA 1924',
+    tag: 'NUEVO',
+    description: 'Orgullo Rojiblanco 1924. Ilustración arquitectónica de Barranquilla en espalda carmesí sobre crudo.',
+    img: 'img/mns11-barranquilla.jpg',
+    fabrics: [
+      { label: 'CUELLO REDONDO', name: 'Algodón Cuello Redondo', tier: 'regular', price: 39900 },
+      { label: '100% ALGODÓN', name: '100% Algodón', tier: 'regular', price: 44900 },
+      { label: 'OVERSIZE PESADA', name: 'Oversize Tela Pesada 100% Algodón', tier: 'oversize', price: 64900 }
+    ],
+    defaultFabricIdx: 2,
     sizes: ['S', 'M', 'L', 'XL']
   }
 ];

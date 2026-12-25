@@ -50,7 +50,7 @@
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
   <!-- Rutas 100% relativas para GitHub Pages (cargado al final del head) -->
-  <link rel="stylesheet" href="./themes.css?v=20261223h" />
+  <link rel="stylesheet" href="./themes.css?v=20261225" />
 </head>
 <body class="font-body antialiased selection:bg-[#C61A27] selection:text-white">
 
@@ -214,16 +214,16 @@
       <div id="featured-container"></div>
     </section>
 
-    <!-- 7. GRILLA PRINCIPAL (2 cols móvil / 3 cols desktop) -->
+    <!-- 7. GRILLA PRINCIPAL (1 col móvil grande / 2 sm / 3 desktop) -->
     <section id="seccion-grid-1" class="moons-container py-6 space-y-4">
       <div>
         <span id="grid1-eyebrow" class="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] block mb-1" style="color: var(--text-muted);">01 / CURADURÍA PERMANENTE</span>
         <h2 id="grid1-title" class="font-headline text-2xl sm:text-3xl font-bold uppercase tracking-tight" style="color: var(--text-main);">REFERENCIAS PRINCIPALES</h2>
       </div>
-      <div id="grid-1-container" class="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-5"></div>
+      <div id="grid-1-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
     </section>
 
-    <!-- 8. GRILLA LIFESTYLE & OVERSIZE (2 cols móvil / 3 cols desktop) -->
+    <!-- 8. GRILLA LIFESTYLE & OVERSIZE (1 col móvil grande / 2 sm / 3 desktop) -->
     <div id="grid2-band" class="w-full" style="background-color: var(--grid2-band-bg, transparent); color: var(--grid2-band-text, var(--text-main));">
       <section id="seccion-grid-2" class="moons-container py-8 space-y-4">
         <div class="flex flex-wrap items-end justify-between gap-3">
@@ -235,7 +235,7 @@
             CUELLO REDONDO $39.900 · 100% ALGODÓN $44.900 · OVERSIZE PESADA $64.900
           </span>
         </div>
-        <div id="grid-2-container" class="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-5"></div>
+        <div id="grid-2-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
       </section>
     </div>
 
@@ -333,6 +333,15 @@
       </div>
     </div>
   </footer>
+
+  <!-- LIGHTBOX ZOOM DE PRODUCTO -->
+  <div id="img-lightbox" class="fixed inset-0 z-[65] hidden bg-black/85 backdrop-blur-[2px] flex flex-col items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Vista ampliada de prenda">
+    <div class="w-full max-w-3xl flex items-center justify-between text-white pb-3">
+      <span id="lightbox-caption" class="font-mono text-xs uppercase tracking-wider truncate">MOON'S</span>
+      <button id="close-lightbox-btn" type="button" class="w-9 h-9 border border-white/30 flex items-center justify-center text-sm font-bold hover:bg-white hover:text-black" aria-label="Cerrar vista ampliada">✕</button>
+    </div>
+    <img id="lightbox-img" src="" alt="" class="max-w-full max-h-[82vh] object-contain border border-white/20 bg-[#141414]" />
+  </div>
 
   <!-- MODAL DE POLÍTICAS LEGALES -->
   <div id="policy-modal-overlay" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-[2px] flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="policy-modal-title">
@@ -465,10 +474,10 @@
   </div>
 
   <!-- Datos modulares de temas y productos -->
-  <script src="./catalog-data.js?v=20261223h"></script>
+  <script src="./catalog-data.js?v=20261225"></script>
 
   <!-- Motor de renderizado + Carrito + WhatsApp -->
-  <script src="./app.js?v=20261223h"></script>
+  <script src="./app.js?v=20261225"></script>
 </body>
 </html>
 

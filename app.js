@@ -174,8 +174,9 @@
                 <span class="px-1.5 py-0.5 bg-[#C61A27] text-white">${p.tag}</span>
                 <span style="color: ${mutedColor};">REF. ${p.ref}</span>
               </div>
-              <div class="aspect-[4/4.3] ${p.containImg ? 'bg-[#D8D6D1]' : 'bg-[#F2F1EB]'} overflow-hidden">
-                <img src="${p.img}" data-img-primary="${p.img}" ${p.altImg ? `data-img-alt="${p.altImg}"` : ''} ${p.fallbackImg ? `onerror="if(this.src.indexOf('${p.fallbackImg}')===-1)this.src='${p.fallbackImg}'"` : ''} alt="${p.name}" class="product-main-img w-full h-full ${p.containImg ? 'object-contain' : 'object-cover object-center'}" />
+              <div class="aspect-[4/4.3] ${p.containImg ? 'bg-[#D8D6D1]' : 'bg-[#F2F1EB]'} overflow-hidden relative group">
+                <img src="${p.img}" loading="lazy" data-img-primary="${p.img}" ${p.altImg ? `data-img-alt="${p.altImg}"` : ''} ${p.fallbackImg ? `onerror="if(this.src.indexOf('${p.fallbackImg}')===-1)this.src='${p.fallbackImg}'"` : ''} alt="${p.name}" class="product-main-img cursor-zoom-in w-full h-full ${p.containImg ? 'object-contain' : 'object-cover object-center'}" />
+                <span class="pointer-events-none absolute bottom-2 right-2 px-2 py-0.5 bg-black/70 text-white font-mono text-[9px] uppercase tracking-wider opacity-80 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">Ampliar ↗</span>
               </div>
               ${viewsHtml}
             </div>
@@ -290,8 +291,9 @@
         container.innerHTML = `
           <article data-product-card data-ref="${p.ref}" data-name="${p.name}" class="editorial-box grid grid-cols-1 lg:grid-cols-12 overflow-hidden">
             <div class="lg:col-span-7 bg-[#F2F1EB] flex flex-col justify-between lg:border-r-[1.5px]" style="border-color: var(--border-color);">
-              <div class="aspect-[4/3.6] overflow-hidden">
-                <img src="${p.img}" data-img-primary="${p.img}" ${p.altImg ? `data-img-alt="${p.altImg}"` : ''} alt="${p.name}" class="product-main-img w-full h-full object-cover object-center" />
+              <div class="aspect-[4/3.6] overflow-hidden relative group">
+                <img src="${p.img}" data-img-primary="${p.img}" ${p.altImg ? `data-img-alt="${p.altImg}"` : ''} alt="${p.name}" class="product-main-img cursor-zoom-in w-full h-full object-cover object-center" />
+                <span class="pointer-events-none absolute bottom-2 right-2 px-2 py-0.5 bg-black/70 text-white font-mono text-[9px] uppercase tracking-wider opacity-80 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">Ampliar ↗</span>
               </div>
               ${p.altImg && p.viewLabels ? `
                 <div class="p-3 flex flex-wrap gap-2 editorial-border-t" style="background-color: var(--bg-card);">
@@ -1065,8 +1067,33 @@
       });
       document.getElementById('close-policy-modal').addEventListener('click', () => policyOverlay.classList.add('hidden'));
       policyOverlay.addEventListener('click', e => { if (e.target === policyOverlay) policyOverlay.classList.add('hidden'); });
+      // Lightbox zoom de producto
+      const lightbox = document.getElementById('img-lightbox');
+      const lightboxImg = document.getElementById('lightbox-img');
+      const lightboxCap = document.getElementById('lightbox-caption');
+      function openLightbox(src, caption) {
+        if (!lightbox || !lightboxImg) return;
+        lightboxImg.src = src;
+        lightboxImg.alt = caption || 'Prenda MOON\'S';
+        if (lightboxCap) lightboxCap.textContent = caption || 'MOON\'S';
+        lightbox.classList.remove('hidden');
+      }
+      document.querySelectorAll('.product-main-img').forEach(img => {
+        img.addEventListener('click', () => {
+          const card = img.closest('[data-product-card]');
+          const ref = card ? card.getAttribute('data-ref') : '';
+          const title = card ? card.getAttribute('data-name') : img.alt;
+          openLightbox(img.src, ref ? `${ref} · ${title}` : title);
+        });
+      });
+      if (lightbox) {
+        document.getElementById('close-lightbox-btn').addEventListener('click', () => lightbox.classList.add('hidden'));
+        lightbox.addEventListener('click', e => { if (e.target === lightbox) lightbox.classList.add('hidden'); });
+      }
+
       document.addEventListener('keydown', e => {
         if (e.key === 'Escape') {
+          if (lightbox) lightbox.classList.add('hidden');
           policyOverlay.classList.add('hidden');
           overlay.classList.add('hidden');
         }
