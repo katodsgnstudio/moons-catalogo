@@ -769,9 +769,9 @@
               if (!img) return;
               const nextSrc = btn.getAttribute('data-view') === 'alt' ? img.getAttribute('data-img-alt') : img.getAttribute('data-img-primary');
               if (img.getAttribute('src') !== nextSrc) {
-                img.style.opacity = '0.35';
+                img.style.opacity = '0.2';
                 img.src = nextSrc;
-                setTimeout(() => { img.style.opacity = '1'; }, 90);
+                setTimeout(() => { img.style.opacity = '1'; }, 160);
               }
               btn.parentElement.querySelectorAll('.view-toggle').forEach(b => {
                 b.setAttribute('aria-pressed', 'false');
@@ -785,12 +785,20 @@
             });
           });
 
+          function triggerPriceTick(pEl, newPrice) {
+            if (!pEl) return;
+            pEl.textContent = fmtCOP(newPrice);
+            pEl.classList.remove('price-tick');
+            void pEl.offsetWidth;
+            pEl.classList.add('price-tick');
+          }
+
           const fabSelect = card.querySelector('.fabric-select');
           if (fabSelect) {
             fabSelect.addEventListener('change', () => {
               const opt = fabSelect.options[fabSelect.selectedIndex];
               const pEl = card.querySelector('.price-display');
-              if (pEl && opt) pEl.textContent = fmtCOP(opt.getAttribute('data-price'));
+              if (opt) triggerPriceTick(pEl, opt.getAttribute('data-price'));
               syncDirectWa();
               playUiSound('tap');
             });
@@ -808,7 +816,7 @@
               btn.classList.add('bg-[#1E1E21]', 'text-white');
 
               const pEl = card.querySelector('.price-display');
-              if (pEl) pEl.textContent = fmtCOP(btn.getAttribute('data-price'));
+              triggerPriceTick(pEl, btn.getAttribute('data-price'));
               syncDirectWa();
               playUiSound('tap');
             });
@@ -835,6 +843,8 @@
             const origText = addBtn.textContent.trim();
             const origBg = addBtn.style.backgroundColor;
             addBtn.addEventListener('click', () => {
+              const w = addBtn.offsetWidth;
+              if (w) addBtn.style.minWidth = `${w}px`;
               addToCart(getState(), card);
               addBtn.textContent = 'Agregado ✓';
               addBtn.style.backgroundColor = '#143627';
@@ -842,7 +852,7 @@
               addBtn._t = setTimeout(() => {
                 addBtn.textContent = origText;
                 addBtn.style.backgroundColor = origBg;
-              }, 1400);
+              }, 1100);
             });
           }
 
@@ -1173,6 +1183,24 @@
         giantAccent.addEventListener('dblclick', () => {
           showToast('HECHO EN BARRANQUILLA · DTF RESPIRABLE · 0% PARCHES');
         });
+      }
+
+      // Revelado editorial discreto por sección (una sola vez)
+      const revealSections = document.querySelectorAll('#benefits-band, #base-carnaval-banner, #seccion-destacada, #seccion-grid-1, #grid2-band, #tarifario');
+      const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (prefersReduced || !('IntersectionObserver' in window)) {
+        revealSections.forEach(s => s.classList.add('is-revealed'));
+      } else {
+        revealSections.forEach(s => s.classList.add('editorial-reveal'));
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-revealed');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08 });
+        revealSections.forEach(s => io.observe(s));
       }
 
       renderCart();
