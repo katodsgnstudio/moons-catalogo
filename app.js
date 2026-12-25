@@ -107,10 +107,10 @@
             : 'background-color: var(--benefit-bg, var(--bg-card)); color: var(--benefit-text, var(--text-main)); border: 1px solid var(--benefit-border, var(--border-subtle));';
           const mutedStyle = isThird ? 'color: var(--benefit-3-muted);' : 'color: var(--benefit-muted, var(--text-muted));';
           return `
-            <div class="p-4 space-y-1.5" style="${bgStyle}">
+            <div class="p-3 sm:p-3.5 space-y-0.5" style="${bgStyle}">
               <span class="font-mono text-[10px] font-bold uppercase tracking-[0.12em] block" style="${mutedStyle}">${b.tag}</span>
-              <h3 class="font-headline text-lg font-bold uppercase">${b.title}</h3>
-              <p class="text-xs leading-relaxed" style="${mutedStyle}">${b.desc}</p>
+              <h3 class="font-headline text-base sm:text-lg font-bold uppercase leading-tight">${b.title}</h3>
+              <p class="text-xs leading-snug" style="${mutedStyle}">${b.desc}</p>
             </div>
           `;
         }).join('');
@@ -924,11 +924,11 @@
         const customWaMsg = "Hola MOON'S, quiero encargar desde ya una prenda personalizada para Carnaval 27. Te paso mi idea/diseño:";
         carnavalBanner.classList.remove('hidden');
         carnavalBanner.innerHTML = `
-          <div class="editorial-box p-5 sm:p-7 flex flex-col lg:flex-row lg:items-center justify-between gap-5" style="background-color: var(--bg-subtle);">
-            <div class="space-y-1.5 max-w-2xl">
+          <div class="editorial-box p-3.5 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-3 sm:gap-5" style="background-color: var(--bg-subtle);">
+            <div class="space-y-1 max-w-2xl">
               <span class="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#C61A27] block">PREVENTA · CARNAVAL 27</span>
-              <h2 class="font-headline text-2xl sm:text-3xl font-bold uppercase tracking-tight" style="color: var(--text-main);">ENCARGA DESDE YA TU PRENDA DE CARNAVAL A TU GUSTO</h2>
-              <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-muted);">
+              <h2 class="font-headline text-xl sm:text-2xl font-bold uppercase tracking-tight" style="color: var(--text-main);">ENCARGA DESDE YA TU PRENDA DE CARNAVAL A TU GUSTO</h2>
+              <p class="text-xs leading-snug" style="color: var(--text-muted);">
                 Pide el Drop oficial o envíanos tu propio diseño para estampar en DTF respirable (Algodón Cuello Redondo $39.900 o 100% Algodón $44.900).
               </p>
             </div>
