@@ -425,6 +425,15 @@ a.editorial-border:active {
   transform: scale(0.97);
 }
 
+@keyframes moons-size-tick {
+  0% { transform: scale(0.92); }
+  100% { transform: scale(1); }
+}
+
+.size-tick {
+  animation: moons-size-tick 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
 @keyframes moons-price-tick {
   0% { opacity: 0.35; transform: translateY(4px); }
   100% { opacity: 1; transform: translateY(0); }

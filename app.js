@@ -833,6 +833,9 @@
               btn.setAttribute('aria-pressed', 'true');
               btn.classList.remove('bg-white', 'text-[#1E1E21]', 'bg-[#1C1C22]', 'text-[#FBFBF9]');
               btn.classList.add(isDarkCard ? 'bg-[#FBFBF9]' : 'bg-[#1E1E21]', isDarkCard ? 'text-[#141414]' : 'text-white');
+              btn.classList.remove('size-tick');
+              void btn.offsetWidth;
+              btn.classList.add('size-tick');
               syncDirectWa();
               playUiSound('tap');
             });
