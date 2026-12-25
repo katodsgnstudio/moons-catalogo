@@ -87,13 +87,13 @@ window.MOONS_THEMES = {
     grid1: {
       eyebrow: '01 / CURADURÍA PERMANENTE',
       title: 'REFERENCIAS PRINCIPALES',
-      refs: ['MNS-11', 'MNS-02', 'MNS-03', 'MNS-04', 'MNS-10', 'MNS-C01', 'MNS-C02']
+      refs: ['MNS-11', 'MNS-02', 'MNS-03', 'MNS-04', 'MNS-04B', 'MNS-10']
     },
     grid2: {
       eyebrow: '02 / ESENCIALES LIFESTYLE & OVERSIZE',
       title: 'SILUETAS FAVORITAS TODO EL AÑO',
       badge: 'CUELLO REDONDO $39.900 · 100% ALGODÓN $44.900 · OVERSIZE PESADA $64.900',
-      refs: ['MNS-05']
+      refs: ['MNS-C01', 'MNS-C02', 'MNS-05']
     },
     tarifarioTitle: 'ARMA TU COMBO DÚO · COLECCIÓN 27',
     footer: {
@@ -184,13 +184,13 @@ window.MOONS_THEMES = {
     grid1: {
       eyebrow: '01 / PIEZAS DE CARNAVAL & ESTUDIO',
       title: 'STREETWEAR GRÁFICO',
-      refs: ['MNS-C01', 'MNS-C02', 'MNS-11', 'MNS-01', 'MNS-02', 'MNS-03', 'MNS-04']
+      refs: ['MNS-C01', 'MNS-C02', 'MNS-11', 'MNS-01', 'MNS-02', 'MNS-03']
     },
     grid2: {
       eyebrow: '02 / ESENCIALES LIFESTYLE & OVERSIZE',
       title: 'SILUETAS FAVORITAS TODO EL AÑO',
       badge: 'CUELLO REDONDO $39.900 · 100% ALGODÓN $44.900 · OVERSIZE PESADA $64.900',
-      refs: ['MNS-05']
+      refs: ['MNS-04', 'MNS-04B', 'MNS-05']
     },
     tarifarioTitle: 'ARMA TU COMBO DÚO · CARNAVAL 27',
     footer: {
@@ -278,13 +278,13 @@ window.MOONS_THEMES = {
     grid1: {
       eyebrow: '01 / PAREJAS & ESTUDIO',
       title: 'FAVORITAS PARA REGALAR',
-      refs: ['MNS-09', 'MNS-10', 'MNS-01', 'MNS-02']
+      refs: ['MNS-09', 'MNS-10', 'MNS-01']
     },
     grid2: {
       eyebrow: '02 / SILUETAS PARA REGALAR',
       title: 'REGALOS TOP DE TEMPORADA',
       badge: 'CUELLO REDONDO $39.900 · 100% ALGODÓN $44.900 · OVERSIZE PESADA $64.900',
-      refs: ['MNS-05']
+      refs: ['MNS-02', 'MNS-04', 'MNS-05']
     },
     tarifarioTitle: 'ARMA TU COMBO DÚO · AMOR & AMISTAD 27',
     footer: {
@@ -373,13 +373,13 @@ window.MOONS_THEMES = {
     grid1: {
       eyebrow: '01 / ESTRENOS & ESTUDIO',
       title: 'REFERENCIAS DE ESTRENO',
-      refs: ['MNS-11', 'MNS-02', 'MNS-03', 'MNS-04']
+      refs: ['MNS-11', 'MNS-02', 'MNS-03']
     },
     grid2: {
       eyebrow: '02 / ESENCIALES PARA REGALAR',
       title: 'TOP REGALOS & OVERSIZE',
       badge: 'CUELLO REDONDO $39.900 · 100% ALGODÓN $44.900 · OVERSIZE PESADA $64.900',
-      refs: ['MNS-05']
+      refs: ['MNS-04', 'MNS-04B', 'MNS-05']
     },
     tarifarioTitle: 'COMBOS PARA REGALAR · DICIEMBRE 27',
     footer: {
@@ -481,6 +481,21 @@ window.MOONS_PRODUCTS = [
     img: 'img/mns04-modelo.jpg',
     altImg: 'img/mns04-rubia.jpg',
     viewLabels: ['MODELO', 'RUBIA'],
+    fabrics: [
+      { label: 'CUELLO REDONDO', name: 'Algodón Cuello Redondo', tier: 'regular', price: 39900 },
+      { label: '100% ALGODÓN', name: '100% Algodón', tier: 'regular', price: 44900 }
+    ],
+    defaultFabricIdx: 0,
+    sizes: ['S', 'M', 'L', 'XL']
+  },
+  {
+    ref: 'MNS-04B',
+    name: 'SALT WATER SOUL · CREMA',
+    tag: 'NUEVO',
+    description: 'Edición en tono crema cálido con tipografía serif azul marino y estrella carmesí en DTF nítido.',
+    img: 'img/mns04-rubia.jpg',
+    altImg: 'img/mns04-modelo.jpg',
+    viewLabels: ['RUBIA · CREMA', 'MODELO · BLANCO'],
     fabrics: [
       { label: 'CUELLO REDONDO', name: 'Algodón Cuello Redondo', tier: 'regular', price: 39900 },
       { label: '100% ALGODÓN', name: '100% Algodón', tier: 'regular', price: 44900 }
