@@ -137,6 +137,12 @@
       /* ------------------------------------------------------------------
          2. RENDERIZADO DE PRODUCTOS Y CÁPSULAS ESPECIALES
          ------------------------------------------------------------------ */
+      function toSentenceCase(str) {
+        if (!str) return '';
+        const lower = str.toLowerCase();
+        return lower.charAt(0).toUpperCase() + lower.slice(1);
+      }
+
       function buildCompactCard(p, forceDark) {
         if (!p) return '';
         const defFab = p.fabrics[p.defaultFabricIdx || 0];
@@ -145,57 +151,55 @@
           ? 'background-color: var(--dark-card-bg); color: var(--dark-card-text); border: 1px solid #2B2B31;'
           : 'background-color: var(--bg-card); color: var(--text-main);';
         const mutedColor = isDark ? '#B6B7B4' : 'var(--text-muted)';
+        const chipBg = isDark ? '#25252C' : 'var(--bg-subtle)';
+        const chipBorder = isDark ? '#3A3A44' : 'var(--border-subtle)';
+        const activeBtn = isDark ? 'bg-[#FBFBF9] text-[#141414]' : 'bg-[#1E1E21] text-white';
+        const idleBtn = isDark ? 'bg-[#1C1C22] text-[#FBFBF9]' : 'bg-white text-[#1E1E21]';
 
         const viewsHtml = p.altImg && p.viewLabels ? `
-          <div class="flex gap-1.5 px-3 pt-2.5">
-            <button type="button" data-view="primary" aria-pressed="true" class="view-toggle flex-1 min-h-[38px] py-2 text-[11px] font-mono font-bold uppercase editorial-border bg-[#1E1E21] text-white">${p.viewLabels[0]}</button>
-            <button type="button" data-view="alt" aria-pressed="false" class="view-toggle flex-1 min-h-[38px] py-2 text-[11px] font-mono font-bold uppercase editorial-border bg-white text-[#1E1E21]">${p.viewLabels[1]}</button>
+          <div class="flex gap-2 px-3.5 pt-3">
+            <button type="button" data-view="primary" aria-pressed="true" class="view-toggle flex-1 min-h-[44px] sm:min-h-[38px] px-2 text-xs font-medium editorial-border ${activeBtn}">${toSentenceCase(p.viewLabels[0])}</button>
+            <button type="button" data-view="alt" aria-pressed="false" class="view-toggle flex-1 min-h-[44px] sm:min-h-[38px] px-2 text-xs font-medium editorial-border ${idleBtn}">${toSentenceCase(p.viewLabels[1])}</button>
           </div>
         ` : '';
 
-        const fabricsHtml = p.fabrics.length > 1 ? `
-          <div class="flex flex-wrap gap-1.5">
-            ${p.fabrics.map((f, idx) => {
-              const active = idx === (p.defaultFabricIdx || 0);
-              return `<button type="button" data-fabric="${f.name}" data-tier="${f.tier}" data-price="${f.price}" aria-pressed="${active}" class="fabric-btn min-h-[38px] px-2.5 py-2 text-[11px] font-mono font-bold uppercase editorial-border ${active ? 'bg-[#1E1E21] text-white' : 'bg-white text-[#1E1E21]'}">${f.label}</button>`;
-            }).join('')}
-          </div>
-        ` : `<span class="font-mono text-[11px] font-bold uppercase px-2.5 py-1 editorial-border inline-block">${defFab.label}</span>`;
+        const fabricSelectHtml = p.fabrics.length > 1 ? `
+          <select aria-label="Seleccionar tela de ${p.name}" class="fabric-select w-full min-h-[44px] sm:min-h-[38px] px-2.5 text-xs editorial-border ${idleBtn}">
+            ${p.fabrics.map((f, idx) => `<option value="${idx}" data-fabric="${f.name}" data-tier="${f.tier}" data-price="${f.price}" ${idx === (p.defaultFabricIdx || 0) ? 'selected' : ''}>${f.name} · ${fmtCOP(f.price)}</option>`).join('')}
+          </select>
+        ` : `<div class="text-xs" style="color: ${mutedColor};">${defFab.name}</div>`;
 
         const sizesHtml = p.sizes.map((s, idx) => {
-          const active = idx === 1; // M por defecto
-          return `<button type="button" aria-pressed="${active}" class="size-btn min-w-[40px] min-h-[40px] px-2.5 py-2 text-xs font-mono font-bold uppercase editorial-border ${active ? 'bg-[#1E1E21] text-white' : 'bg-white text-[#1E1E21]'}">${s}</button>`;
+          const active = idx === 1;
+          return `<button type="button" aria-pressed="${active}" class="size-btn min-w-[44px] min-h-[44px] sm:min-w-[40px] sm:min-h-[38px] px-2 text-xs font-semibold editorial-border ${active ? activeBtn : idleBtn}">${s}</button>`;
         }).join('');
 
         return `
-          <article data-product-card data-ref="${p.ref}" data-name="${p.name}" class="editorial-border flex flex-col justify-between overflow-hidden" style="${cardStyle}">
+          <article data-product-card data-ref="${p.ref}" data-name="${p.name}" class="editorial-border flex flex-col justify-between overflow-hidden min-w-0" style="${cardStyle}">
             <div>
-              <div class="px-3 py-2 flex items-center justify-between gap-1 editorial-border-b font-mono text-[11px] font-bold uppercase">
-                <span class="px-2 py-0.5 bg-[#C61A27] text-white">${p.tag}</span>
-                <span style="color: ${mutedColor};">REF. ${p.ref}</span>
+              <div class="px-3.5 py-2 flex items-center justify-between gap-2 editorial-border-b text-xs">
+                <span class="px-2 py-0.5 font-medium" style="background-color: ${chipBg}; border: 1px solid ${chipBorder}; color: ${mutedColor};">${toSentenceCase(p.tag)}</span>
+                <span class="font-mono text-xs tabular-nums" style="color: ${mutedColor};">${p.ref}</span>
               </div>
               <div class="aspect-[4/4.3] ${p.containImg ? 'bg-[#D8D6D1]' : 'bg-[#F2F1EB]'} overflow-hidden relative group">
                 <img src="${p.img}" width="800" height="860" loading="lazy" data-img-primary="${p.img}" ${p.altImg ? `data-img-alt="${p.altImg}"` : ''} ${p.fallbackImg ? `onerror="if(this.src.indexOf('${p.fallbackImg}')===-1)this.src='${p.fallbackImg}'"` : ''} alt="${p.name}" class="product-main-img cursor-zoom-in w-full h-full ${p.containImg ? 'object-contain' : 'object-cover object-center'}" />
-                <span class="pointer-events-none absolute bottom-2 right-2 px-2 py-0.5 bg-black/70 text-white font-mono text-[10px] uppercase tracking-wider opacity-80 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">Ampliar ↗</span>
+                <span class="pointer-events-none absolute bottom-2 right-2 px-2 py-1 bg-black/70 text-white text-xs opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">Ver</span>
               </div>
               ${viewsHtml}
             </div>
 
-            <div class="p-3.5 sm:p-4 space-y-2.5 flex-1 flex flex-col justify-between">
-              <div class="space-y-1.5">
-                <h3 class="font-headline text-lg sm:text-xl font-bold uppercase leading-tight">${p.name}</h3>
-                <p class="text-xs leading-snug line-clamp-2" style="color: ${mutedColor};">${p.description}</p>
+            <div class="p-3.5 sm:p-4 space-y-3 flex-1 flex flex-col justify-between">
+              <div class="flex items-start justify-between gap-3">
+                <h3 class="font-headline text-lg sm:text-xl font-bold leading-tight min-w-0">${toSentenceCase(p.name)}</h3>
+                <span class="price-display font-headline text-xl font-bold tabular-nums shrink-0" style="color: ${isDark ? '#FBFBF9' : 'var(--text-main)'};">${fmtCOP(defFab.price)}</span>
               </div>
 
-              <div class="space-y-2 pt-1">
-                ${fabricsHtml}
-                <div class="flex flex-wrap gap-1.5">${sizesHtml}</div>
-                <div class="flex items-center justify-between gap-2 pt-2 editorial-border-t">
-                  <span class="price-display font-headline text-xl font-bold tabular-nums" style="color: ${isDark ? '#FBFBF9' : 'var(--price-color, var(--text-main))'};">${fmtCOP(defFab.price)}</span>
-                  <button type="button" class="add-cart-btn min-h-[40px] px-4 py-2 hover:opacity-90 font-mono text-xs font-bold uppercase tracking-wider editorial-border" style="background-color: ${isDark ? '#C61A27' : 'var(--btn-card-bg, #1E1E21)'}; color: ${isDark ? '#FFFFFF' : 'var(--btn-card-text, #FFFFFF)'};">
-                    + BOLSA
-                  </button>
-                </div>
+              <div class="space-y-2.5">
+                ${fabricSelectHtml}
+                <div class="flex flex-wrap gap-1.5" role="group" aria-label="Tallas de ${p.name}">${sizesHtml}</div>
+                <button type="button" class="add-cart-btn w-full min-h-[44px] px-4 py-2.5 hover:opacity-90 text-xs font-semibold tracking-wide editorial-border" style="background-color: ${isDark ? '#C61A27' : 'var(--btn-card-bg, #1E1E21)'}; color: ${isDark ? '#FFFFFF' : 'var(--btn-card-text, #FFFFFF)'};">
+                  Agregar a la bolsa
+                </button>
               </div>
             </div>
           </article>
@@ -303,34 +307,53 @@
               ` : ''}
             </div>
 
-            <div class="lg:col-span-5 p-5 sm:p-8 flex flex-col justify-between gap-6">
+            <div class="lg:col-span-5 p-5 sm:p-8 flex flex-col justify-center gap-5">
               <div class="space-y-3">
-                <div class="flex flex-wrap gap-1.5 font-mono text-[10px] font-bold uppercase">
-                  <span class="px-2 py-0.5 bg-[#C61A27] text-white">${p.tag}</span>
-                  ${p.tag2 ? `<span class="px-2 py-0.5 editorial-border">${p.tag2}</span>` : ''}
-                  <span class="px-2 py-0.5 editorial-border">REF. ${p.ref}</span>
+                <div class="flex flex-wrap items-center gap-2 text-xs">
+                  <span class="px-2.5 py-0.5 font-medium" style="background-color: var(--bg-subtle); border: 1px solid var(--border-subtle); color: var(--text-muted);">${toSentenceCase(p.tag)}</span>
+                  ${p.tag2 ? `<span class="px-2.5 py-0.5 editorial-border" style="color: var(--text-muted);">${toSentenceCase(p.tag2)}</span>` : ''}
+                  <span class="font-mono text-xs tabular-nums" style="color: var(--text-muted);">${p.ref}</span>
                 </div>
                 <h3 class="font-headline text-3xl sm:text-4xl font-bold uppercase">${p.name}</h3>
-                <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-muted);">${p.description}</p>
+                <p class="text-sm leading-relaxed" style="color: var(--text-muted);">${p.description}</p>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2.5 p-3.5 editorial-border text-xs" style="background-color: var(--bg-subtle);">
+                <div>
+                  <span class="block text-xs" style="color: var(--text-muted);">Tela</span>
+                  <strong class="font-semibold">Algodón suave / pesada</strong>
+                </div>
+                <div>
+                  <span class="block text-xs" style="color: var(--text-muted);">Estampado</span>
+                  <strong class="font-semibold">DTF respirable</strong>
+                </div>
+                <div>
+                  <span class="block text-xs" style="color: var(--text-muted);">Corte</span>
+                  <strong class="font-semibold">Oversize o regular</strong>
+                </div>
+                <div>
+                  <span class="block text-xs" style="color: var(--text-muted);">Despacho</span>
+                  <strong class="font-semibold">B/quilla 24–48 h</strong>
+                </div>
               </div>
 
               <div class="space-y-4">
                 <div>
-                  <span class="font-mono text-[10px] font-bold uppercase block mb-1.5" style="color: var(--text-muted);">TELA Y SILUETA</span>
+                  <span class="text-xs font-medium block mb-1.5" style="color: var(--text-muted);">Tela y silueta</span>
                   <div class="flex flex-wrap gap-1.5">
                     ${p.fabrics.map((f, idx) => {
                       const active = idx === (p.defaultFabricIdx || 0);
-                      return `<button type="button" data-fabric="${f.name}" data-tier="${f.tier}" data-price="${f.price}" aria-pressed="${active}" class="fabric-btn px-3 py-1.5 text-[10px] font-mono font-bold uppercase editorial-border ${active ? 'bg-[#1E1E21] text-white' : 'bg-white text-[#1E1E21]'}">${f.label}</button>`;
+                      return `<button type="button" data-fabric="${f.name}" data-tier="${f.tier}" data-price="${f.price}" aria-pressed="${active}" class="fabric-btn min-h-[44px] sm:min-h-[40px] px-3 py-2 text-xs font-medium editorial-border ${active ? 'bg-[#1E1E21] text-white' : 'bg-white text-[#1E1E21]'}">${toSentenceCase(f.label)}</button>`;
                     }).join('')}
                   </div>
                 </div>
 
                 <div>
-                  <span class="font-mono text-[10px] font-bold uppercase block mb-1.5" style="color: var(--text-muted);">TALLA</span>
+                  <span class="text-xs font-medium block mb-1.5" style="color: var(--text-muted);">Talla</span>
                   <div class="flex flex-wrap gap-1.5">
                     ${p.sizes.map((s, idx) => {
                       const active = idx === 1;
-                      return `<button type="button" aria-pressed="${active}" class="size-btn px-3 py-1.5 text-xs font-mono font-bold uppercase editorial-border ${active ? 'bg-[#1E1E21] text-white' : 'bg-white text-[#1E1E21]'}">${s}</button>`;
+                      return `<button type="button" aria-pressed="${active}" class="size-btn min-w-[44px] min-h-[44px] px-3 py-2 text-xs font-semibold editorial-border ${active ? 'bg-[#1E1E21] text-white' : 'bg-white text-[#1E1E21]'}">${s}</button>`;
                     }).join('')}
                   </div>
                 </div>
@@ -338,8 +361,8 @@
                 <div class="pt-3 editorial-border-t flex flex-wrap items-center justify-between gap-3">
                   <span class="price-display font-headline text-3xl font-bold tabular-nums">${fmtCOP(defFab.price)}</span>
                   <div class="flex items-center gap-2">
-                    <button type="button" class="add-cart-btn px-4 py-2.5 bg-[#1E1E21] text-white font-mono text-[11px] font-bold uppercase tracking-wider editorial-border hover:opacity-90">+ BOLSA</button>
-                    <a href="#" target="_blank" rel="noopener noreferrer" class="wa-order-link px-4 py-2.5 bg-[#C61A27] text-white font-mono text-[11px] font-bold uppercase tracking-wider editorial-border hover:opacity-90">PEDIR</a>
+                    <button type="button" class="add-cart-btn min-h-[44px] px-4 py-2.5 bg-[#1E1E21] text-white text-xs font-semibold editorial-border hover:opacity-90">Agregar</button>
+                    <a href="#" target="_blank" rel="noopener noreferrer" class="wa-order-link inline-flex items-center min-h-[44px] px-4 py-2.5 bg-[#C61A27] text-white text-xs font-semibold editorial-border hover:opacity-90">Pedir por WhatsApp</a>
                   </div>
                 </div>
               </div>
@@ -710,6 +733,8 @@
 
           function getState() {
             const fabBtn = card.querySelector('.fabric-btn[aria-pressed="true"]');
+            const fabSel = card.querySelector('.fabric-select');
+            const selOpt = fabSel ? fabSel.options[fabSel.selectedIndex] : null;
             const pObj = PRODUCT_MAP[ref];
             const defFab = pObj ? pObj.fabrics[pObj.defaultFabricIdx || 0] : { name: '100% Algodón', tier: 'regular', price: 44900 };
             const sizeBtn = card.querySelector('.size-btn[aria-pressed="true"]');
@@ -717,9 +742,9 @@
             return {
               ref,
               name,
-              fabric: fabBtn ? fabBtn.getAttribute('data-fabric') : defFab.name,
-              tier: fabBtn ? fabBtn.getAttribute('data-tier') : defFab.tier,
-              price: fabBtn ? Number(fabBtn.getAttribute('data-price')) : defFab.price,
+              fabric: fabBtn ? fabBtn.getAttribute('data-fabric') : (selOpt ? selOpt.getAttribute('data-fabric') : defFab.name),
+              tier: fabBtn ? fabBtn.getAttribute('data-tier') : (selOpt ? selOpt.getAttribute('data-tier') : defFab.tier),
+              price: fabBtn ? Number(fabBtn.getAttribute('data-price')) : (selOpt ? Number(selOpt.getAttribute('data-price')) : defFab.price),
               size: sizeBtn ? sizeBtn.textContent.trim() : 'M',
               img: imgEl ? imgEl.getAttribute('src') : '',
             };
@@ -755,6 +780,17 @@
             });
           });
 
+          const fabSelect = card.querySelector('.fabric-select');
+          if (fabSelect) {
+            fabSelect.addEventListener('change', () => {
+              const opt = fabSelect.options[fabSelect.selectedIndex];
+              const pEl = card.querySelector('.price-display');
+              if (pEl && opt) pEl.textContent = fmtCOP(opt.getAttribute('data-price'));
+              syncDirectWa();
+              playUiSound('tap');
+            });
+          }
+
           card.querySelectorAll('.fabric-btn').forEach(btn => {
             btn.addEventListener('click', () => {
               btn.parentElement.querySelectorAll('.fabric-btn').forEach(b => {
@@ -775,14 +811,15 @@
 
           card.querySelectorAll('.size-btn').forEach(btn => {
             btn.addEventListener('click', () => {
+              const isDarkCard = btn.classList.contains('bg-[#FBFBF9]') || btn.classList.contains('bg-[#1C1C22]');
               btn.parentElement.querySelectorAll('.size-btn').forEach(b => {
                 b.setAttribute('aria-pressed', 'false');
-                b.classList.remove('bg-[#1E1E21]', 'text-white');
-                b.classList.add('bg-white', 'text-[#1E1E21]');
+                b.classList.remove('bg-[#1E1E21]', 'text-white', 'bg-[#FBFBF9]', 'text-[#141414]');
+                b.classList.add(isDarkCard ? 'bg-[#1C1C22]' : 'bg-white', isDarkCard ? 'text-[#FBFBF9]' : 'text-[#1E1E21]');
               });
               btn.setAttribute('aria-pressed', 'true');
-              btn.classList.remove('bg-white', 'text-[#1E1E21]');
-              btn.classList.add('bg-[#1E1E21]', 'text-white');
+              btn.classList.remove('bg-white', 'text-[#1E1E21]', 'bg-[#1C1C22]', 'text-[#FBFBF9]');
+              btn.classList.add(isDarkCard ? 'bg-[#FBFBF9]' : 'bg-[#1E1E21]', isDarkCard ? 'text-[#141414]' : 'text-white');
               syncDirectWa();
               playUiSound('tap');
             });
@@ -794,7 +831,7 @@
             const origBg = addBtn.style.backgroundColor;
             addBtn.addEventListener('click', () => {
               addToCart(getState(), card);
-              addBtn.textContent = '✓ AGREGADO';
+              addBtn.textContent = 'Agregado ✓';
               addBtn.style.backgroundColor = '#143627';
               clearTimeout(addBtn._t);
               addBtn._t = setTimeout(() => {
