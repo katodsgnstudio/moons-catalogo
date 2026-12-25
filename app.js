@@ -143,6 +143,11 @@
         return lower.charAt(0).toUpperCase() + lower.slice(1);
       }
 
+      function toTitleCase(str) {
+        if (!str) return '';
+        return str.toLowerCase().replace(/\b\w/g, c => c.toUpperCase());
+      }
+
       function buildCompactCard(p, forceDark) {
         if (!p) return '';
         const defFab = p.fabrics[p.defaultFabricIdx || 0];
@@ -157,9 +162,9 @@
         const idleBtn = isDark ? 'bg-[#1C1C22] text-[#FBFBF9]' : 'bg-white text-[#1E1E21]';
 
         const viewsHtml = p.altImg && p.viewLabels ? `
-          <div class="flex gap-2 px-3.5 pt-3">
-            <button type="button" data-view="primary" aria-pressed="true" class="view-toggle flex-1 min-h-[44px] sm:min-h-[38px] px-2 text-xs font-medium editorial-border ${activeBtn}">${toSentenceCase(p.viewLabels[0])}</button>
-            <button type="button" data-view="alt" aria-pressed="false" class="view-toggle flex-1 min-h-[44px] sm:min-h-[38px] px-2 text-xs font-medium editorial-border ${idleBtn}">${toSentenceCase(p.viewLabels[1])}</button>
+          <div class="absolute bottom-2 left-2 z-10 flex gap-1">
+            <button type="button" data-view="primary" aria-pressed="true" class="view-toggle min-h-[32px] px-2.5 py-1 text-xs font-medium editorial-border ${activeBtn}">${toSentenceCase(p.viewLabels[0])}</button>
+            <button type="button" data-view="alt" aria-pressed="false" class="view-toggle min-h-[32px] px-2.5 py-1 text-xs font-medium editorial-border ${idleBtn}">${toSentenceCase(p.viewLabels[1])}</button>
           </div>
         ` : '';
 
@@ -167,7 +172,7 @@
           <select aria-label="Seleccionar tela de ${p.name}" class="fabric-select w-full min-h-[44px] sm:min-h-[38px] px-2.5 text-xs editorial-border ${idleBtn}">
             ${p.fabrics.map((f, idx) => `<option value="${idx}" data-fabric="${f.name}" data-tier="${f.tier}" data-price="${f.price}" ${idx === (p.defaultFabricIdx || 0) ? 'selected' : ''}>${f.name} · ${fmtCOP(f.price)}</option>`).join('')}
           </select>
-        ` : `<div class="text-xs" style="color: ${mutedColor};">${defFab.name}</div>`;
+        ` : `<div class="min-h-[44px] sm:min-h-[38px] flex items-center text-xs" style="color: ${mutedColor};">${defFab.name}</div>`;
 
         const sizesHtml = p.sizes.map((s, idx) => {
           const active = idx === 1;
@@ -183,14 +188,14 @@
               </div>
               <div class="aspect-[4/4.3] ${p.containImg ? 'bg-[#D8D6D1]' : 'bg-[#F2F1EB]'} overflow-hidden relative group">
                 <img src="${p.img}" width="800" height="860" loading="lazy" data-img-primary="${p.img}" ${p.altImg ? `data-img-alt="${p.altImg}"` : ''} ${p.fallbackImg ? `onerror="if(this.src.indexOf('${p.fallbackImg}')===-1)this.src='${p.fallbackImg}'"` : ''} alt="${p.name}" class="product-main-img cursor-zoom-in w-full h-full ${p.containImg ? 'object-contain' : 'object-cover object-center'}" />
+                ${viewsHtml}
                 <span class="pointer-events-none absolute bottom-2 right-2 px-2 py-1 bg-black/70 text-white text-xs opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">Ver</span>
               </div>
-              ${viewsHtml}
             </div>
 
             <div class="p-3.5 sm:p-4 space-y-3 flex-1 flex flex-col justify-between">
               <div class="flex items-start justify-between gap-3">
-                <h3 class="font-headline text-lg sm:text-xl font-bold leading-tight min-w-0">${toSentenceCase(p.name)}</h3>
+                <h3 class="font-headline text-lg sm:text-xl font-bold leading-tight min-w-0">${toTitleCase(p.name)}</h3>
                 <span class="price-display font-headline text-xl font-bold tabular-nums shrink-0" style="color: ${isDark ? '#FBFBF9' : 'var(--text-main)'};">${fmtCOP(defFab.price)}</span>
               </div>
 
