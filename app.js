@@ -227,8 +227,9 @@
                   </div>
                   <h3 class="font-headline text-2xl sm:text-3xl font-bold">Costeñita Core + Costeño Core</h3>
                   <p class="text-xs leading-relaxed" style="color: var(--text-muted);">
-                    Lleva las dos referencias frontales de Carnaval 27 en Algodón Cuello Redondo (<strong>$74.900</strong> el par) o 100% Algodón (<strong>$84.900</strong> el par) con <strong>domicilio GRATIS en Barranquilla</strong>.
+                    Combos Dúo desde <strong>$74.900</strong> (ahorra hasta $9.900 frente a compra suelta): Cuello Redondo <strong>$74.900</strong> o 100% Algodón <strong>$84.900</strong> con <strong>domicilio gratis en Barranquilla</strong>.
                   </p>
+                  <p class="text-[11px] font-medium" style="color: var(--text-main);">Pedidos para el Bando sujetos a cupo de producción.</p>
                 </div>
 
                 <div class="grid grid-cols-2 gap-3 text-xs">
@@ -493,82 +494,14 @@
             cart[idx].qty += delta;
             if (cart[idx].qty <= 0) cart.splice(idx, 1);
             saveCart();
-            // Easter eggs editoriales MOON'S (sin ruido visual)
-      let logoTaps = 0;
-      let logoTimer = null;
-      const brandLogo = document.getElementById('brand-logo-link');
-      if (brandLogo) {
-        brandLogo.addEventListener('click', (e) => {
-          logoTaps += 1;
-          clearTimeout(logoTimer);
-          logoTimer = setTimeout(() => { logoTaps = 0; }, 1200);
-          if (logoTaps >= 4) {
-            e.preventDefault();
-            logoTaps = 0;
-            const order = ['base', 'carnaval', 'amor-amistad', 'diciembre'];
-            const next = order[(order.indexOf(activeThemeId) + 1) % order.length];
-            const labels = {
-              base: 'MODO BASE · ESTUDIO B/QUILLA',
-              carnaval: '¡AJÁ, Y QUÉ! · MODO CARNAVAL 27',
-              'amor-amistad': 'MODO AMOR & AMISTAD · MATCHING FIT',
-              diciembre: 'MODO DICIEMBRE · NOCHE DE VELITAS'
-            };
-            showToast(labels[next]);
-            setTimeout(() => { window.location.search = '?theme=' + next; }, 650);
-          }
-        });
-      }
-
-      const giantAccent = document.getElementById('giant-title-accent');
-      if (giantAccent) {
-        giantAccent.title = 'Doble clic para ver sello de taller';
-        giantAccent.addEventListener('dblclick', () => {
-          showToast('HECHO EN BARRANQUILLA · DTF RESPIRABLE · 0% PARCHES');
-        });
-      }
-
-      renderCart();
+            renderCart();
           });
         });
         container.querySelectorAll('[data-del-idx]').forEach(btn => {
           btn.addEventListener('click', () => {
             cart.splice(Number(btn.getAttribute('data-del-idx')), 1);
             saveCart();
-            // Easter eggs editoriales MOON'S (sin ruido visual)
-      let logoTaps = 0;
-      let logoTimer = null;
-      const brandLogo = document.getElementById('brand-logo-link');
-      if (brandLogo) {
-        brandLogo.addEventListener('click', (e) => {
-          logoTaps += 1;
-          clearTimeout(logoTimer);
-          logoTimer = setTimeout(() => { logoTaps = 0; }, 1200);
-          if (logoTaps >= 4) {
-            e.preventDefault();
-            logoTaps = 0;
-            const order = ['base', 'carnaval', 'amor-amistad', 'diciembre'];
-            const next = order[(order.indexOf(activeThemeId) + 1) % order.length];
-            const labels = {
-              base: 'MODO BASE · ESTUDIO B/QUILLA',
-              carnaval: '¡AJÁ, Y QUÉ! · MODO CARNAVAL 27',
-              'amor-amistad': 'MODO AMOR & AMISTAD · MATCHING FIT',
-              diciembre: 'MODO DICIEMBRE · NOCHE DE VELITAS'
-            };
-            showToast(labels[next]);
-            setTimeout(() => { window.location.search = '?theme=' + next; }, 650);
-          }
-        });
-      }
-
-      const giantAccent = document.getElementById('giant-title-accent');
-      if (giantAccent) {
-        giantAccent.title = 'Doble clic para ver sello de taller';
-        giantAccent.addEventListener('dblclick', () => {
-          showToast('HECHO EN BARRANQUILLA · DTF RESPIRABLE · 0% PARCHES');
-        });
-      }
-
-      renderCart();
+            renderCart();
           });
         });
 
@@ -576,17 +509,17 @@
         let shipTip = '';
         if (totals.deliveryMode === 'barranquilla') {
           if (totals.shipping === 0) {
-            shipLabel = '<span class="text-[#C61A27] font-bold">ENVÍO GRATIS (Combo Dúo)</span>';
+            shipLabel = '<span class="text-[#C61A27] font-bold">Domicilio gratis en Barranquilla</span>';
             shipTip = `
               <div class="space-y-1 pt-0.5">
-                <div class="flex justify-between font-mono text-[10px] font-bold text-[#143627]"><span>COMBO DÚO ACTIVADO ✓</span><span>ENVÍO GRATIS</span></div>
+                <div class="flex justify-between font-mono text-[10px] font-bold text-[#143627]"><span>Combo Dúo activo</span><span>Domicilio gratis</span></div>
                 <div class="w-full h-1.5 bg-black/10 overflow-hidden"><div class="h-full bg-[#143627] transition-[width] duration-300" style="width:100%"></div></div>
               </div>`;
           } else {
             shipLabel = fmtCOP(totals.shipping);
             shipTip = `
               <div class="space-y-1 pt-0.5">
-                <div class="text-[11px] text-[#C61A27] font-semibold">Agrega 1 prenda más para envío GRATIS en Barranquilla</div>
+                <div class="text-[11px] text-[#C61A27] font-semibold">Agrega 1 prenda más para domicilio gratis en B/Q</div>
                 <div class="w-full h-1.5 bg-black/10 overflow-hidden"><div class="h-full bg-[#C61A27] transition-[width] duration-300" style="width:50%"></div></div>
               </div>`;
           }
@@ -868,6 +801,11 @@
       const navCombos = document.getElementById('nav-combos');
       if (navCombos && activeThemeId === 'carnaval') {
         navCombos.href = '#seccion-destacada';
+      }
+      const tarifarioCta = document.getElementById('tarifario-cta-link');
+      if (tarifarioCta && activeThemeId === 'carnaval') {
+        tarifarioCta.href = '#seccion-destacada';
+        tarifarioCta.textContent = 'Armar Combo Dúo →';
       }
 
       // Filtros rápidos de cuadrícula (Todas · Oversize · Carnaval)
