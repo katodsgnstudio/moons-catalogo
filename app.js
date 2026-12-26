@@ -797,15 +797,48 @@
         navSeason.textContent = '← Catálogo base';
       }
 
-      // Enlace Combos Dúo en Carnaval apunta al bloque interactivo Combo Dúo Carnaval
-      const navCombos = document.getElementById('nav-combos');
-      if (navCombos && activeThemeId === 'carnaval') {
-        navCombos.href = '#seccion-destacada';
+      // Enlace Combos Dúo y CTA interno según tema activo
+      function flashComboBlock(targetEl) {
+        if (!targetEl) return;
+        const box = targetEl.querySelector('.editorial-box') || targetEl;
+        box.classList.remove('combo-focus-flash');
+        void box.offsetWidth;
+        box.classList.add('combo-focus-flash');
+        clearTimeout(box._cfTimer);
+        box._cfTimer = setTimeout(() => box.classList.remove('combo-focus-flash'), 1200);
       }
+
+      const navCombos = document.getElementById('nav-combos');
+      const heroCta2 = document.getElementById('hero-cta-2');
+      const comboTargetId = activeThemeId === 'carnaval' ? 'seccion-destacada' : 'tarifario';
+      [navCombos, heroCta2].forEach(link => {
+        if (!link) return;
+        link.href = '#' + comboTargetId;
+        link.addEventListener('click', (e) => {
+          const target = document.getElementById(comboTargetId);
+          if (!target) return;
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          setTimeout(() => flashComboBlock(target), 220);
+        });
+      });
+
       const tarifarioCta = document.getElementById('tarifario-cta-link');
-      if (tarifarioCta && activeThemeId === 'carnaval') {
-        tarifarioCta.href = '#seccion-destacada';
-        tarifarioCta.textContent = 'Armar Combo Dúo →';
+      if (tarifarioCta) {
+        if (activeThemeId === 'carnaval') {
+          tarifarioCta.href = '#seccion-destacada';
+          tarifarioCta.textContent = 'Armar Combo Dúo →';
+          tarifarioCta.addEventListener('click', (e) => {
+            const target = document.getElementById('seccion-destacada');
+            if (!target) return;
+            e.preventDefault();
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            setTimeout(() => flashComboBlock(target), 220);
+          });
+        } else {
+          tarifarioCta.href = '?theme=carnaval';
+          tarifarioCta.textContent = 'Ver cápsula Carnaval →';
+        }
       }
 
       // Filtros rápidos de cuadrícula (Todas · Oversize · Carnaval)
