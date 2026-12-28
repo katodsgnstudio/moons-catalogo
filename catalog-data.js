@@ -93,7 +93,7 @@ window.MOONS_THEMES = {
       eyebrow: '02 / ESENCIALES LIFESTYLE & OVERSIZE',
       title: 'SILUETAS FAVORITAS TODO EL AÑO',
       badge: 'CUELLO REDONDO $39.900 · 100% ALGODÓN $44.900 · OVERSIZE PESADA $64.900',
-      refs: ['MNS-C01', 'MNS-C02', 'MNS-05']
+      refs: ['MNS-05', 'MNS-07', 'MNS-09']
     },
     tarifarioTitle: 'ARMA TU COMBO DÚO · COLECCIÓN 27',
     footer: {
@@ -184,7 +184,7 @@ window.MOONS_THEMES = {
     grid1: {
       eyebrow: '01 / PIEZAS DE CARNAVAL & ESTUDIO',
       title: 'STREETWEAR GRÁFICO',
-      refs: ['MNS-C01', 'MNS-C02', 'MNS-11', 'MNS-01', 'MNS-02', 'MNS-03']
+      refs: ['MNS-C01', 'MNS-C02', 'MNS-C03', 'MNS-C04', 'MNS-C05', 'MNS-C06']
     },
     grid2: {
       eyebrow: '02 / ESENCIALES LIFESTYLE & OVERSIZE',
@@ -585,6 +585,103 @@ window.MOONS_PRODUCTS = [
       { label: 'OVERSIZE PESADA', name: 'Oversize Tela Pesada 100% Algodón', tier: 'oversize', price: 64900 }
     ],
     defaultFabricIdx: 2,
+    sizes: ['S', 'M', 'L', 'XL']
+  },
+  {
+    ref: 'MNS-V01',
+    name: 'Vice Nights · Chrome Mirror',
+    tag: 'Cápsula Vice',
+    description: 'Retrovisor cromado con atardecer Vice, palmeras y dados en llamas. Estampado de espalda en DTF nítido.',
+    img: 'img/vice-mirror-hombre.jpg',
+    altImg: 'img/vice-mirror-mujer.jpg',
+    viewLabels: ['Hombre', 'Mujer'],
+    fabrics: [
+      { label: 'CUELLO REDONDO', name: 'Algodón Cuello Redondo', tier: 'regular', price: 39900 },
+      { label: '100% ALGODÓN', name: '100% Algodón', tier: 'regular', price: 44900 },
+      { label: 'OVERSIZE PESADA', name: 'Oversize Tela Pesada 100% Algodón', tier: 'oversize', price: 64900 }
+    ],
+    defaultFabricIdx: 2,
+    sizes: ['S', 'M', 'L', 'XL']
+  },
+  {
+    ref: 'MNS-V02',
+    name: 'Welcome to Vice Nights',
+    tag: 'Cápsula Vice',
+    description: 'Tipografía 3D retro con escena de playa y helicóptero en tonos sunset. Ideal para clima cálido.',
+    img: 'img/vice-nights-3d-playa.jpg',
+    fabrics: [
+      { label: 'CUELLO REDONDO', name: 'Algodón Cuello Redondo', tier: 'regular', price: 39900 },
+      { label: '100% ALGODÓN', name: '100% Algodón', tier: 'regular', price: 44900 }
+    ],
+    defaultFabricIdx: 0,
+    sizes: ['S', 'M', 'L', 'XL']
+  },
+  {
+    ref: 'MNS-V03',
+    name: 'Mission Passed',
+    tag: 'Cápsula Vice',
+    description: 'Emblema circular sunset con silueta urbana y palmeras sobre camiseta oversize negra pesada.',
+    img: 'img/vice-mission-passed.jpg',
+    fabrics: [
+      { label: 'CUELLO REDONDO', name: 'Algodón Cuello Redondo', tier: 'regular', price: 39900 },
+      { label: '100% ALGODÓN', name: '100% Algodón', tier: 'regular', price: 44900 },
+      { label: 'OVERSIZE PESADA', name: 'Oversize Tela Pesada 100% Algodón', tier: 'oversize', price: 64900 }
+    ],
+    defaultFabricIdx: 2,
+    sizes: ['S', 'M', 'L', 'XL']
+  },
+  {
+    ref: 'MNS-C03',
+    name: 'Cacique Core',
+    tag: 'Carnaval 27',
+    description: 'Gráfica de espalda y detalle al pecho con identidad Caribe sobre crema cálido en DTF respirable.',
+    img: 'img/carnaval-cacique-espalda-crema.jpg',
+    altImg: 'img/carnaval-cacique-pecho-crema.jpg',
+    viewLabels: ['Espalda', 'Pecho'],
+    fabrics: [
+      { label: 'CUELLO REDONDO', name: 'Algodón Cuello Redondo', tier: 'regular', price: 39900 },
+      { label: '100% ALGODÓN', name: '100% Algodón', tier: 'regular', price: 44900 }
+    ],
+    defaultFabricIdx: 0,
+    sizes: ['S', 'M', 'L', 'XL']
+  },
+  {
+    ref: 'MNS-C04',
+    name: 'Estampilla Puerta de Oro',
+    tag: 'Carnaval 27',
+    description: 'Estampilla postal vintage de Barranquilla, Puerta de Oro de Colombia. Trazo limpio de alto contraste.',
+    img: 'img/carnaval-estampilla-puerta-oro.jpg',
+    fabrics: [
+      { label: 'CUELLO REDONDO', name: 'Algodón Cuello Redondo', tier: 'regular', price: 39900 },
+      { label: '100% ALGODÓN', name: '100% Algodón', tier: 'regular', price: 44900 }
+    ],
+    defaultFabricIdx: 0,
+    sizes: ['S', 'M', 'L', 'XL']
+  },
+  {
+    ref: 'MNS-C05',
+    name: 'Así Suena Barranquilla',
+    tag: 'Carnaval 27',
+    description: 'Estampado de espalda en DTF nítido celebrando la música y la calle de la Arenosa.',
+    img: 'img/carnaval-asi-suena-espalda.jpg',
+    fabrics: [
+      { label: 'CUELLO REDONDO', name: 'Algodón Cuello Redondo', tier: 'regular', price: 39900 },
+      { label: '100% ALGODÓN', name: '100% Algodón', tier: 'regular', price: 44900 }
+    ],
+    defaultFabricIdx: 0,
+    sizes: ['S', 'M', 'L', 'XL']
+  },
+  {
+    ref: 'MNS-C06',
+    name: 'Cayenas de Barranquilla',
+    tag: 'Carnaval 27',
+    description: 'Detalle de pecho floral inspirado en la cayena barranquillera. Ligera y fresca para el sol.',
+    img: 'img/carnaval-cayenas-pecho.jpg',
+    fabrics: [
+      { label: 'CUELLO REDONDO', name: 'Algodón Cuello Redondo', tier: 'regular', price: 39900 },
+      { label: '100% ALGODÓN', name: '100% Algodón', tier: 'regular', price: 44900 }
+    ],
+    defaultFabricIdx: 0,
     sizes: ['S', 'M', 'L', 'XL']
   }
 ];

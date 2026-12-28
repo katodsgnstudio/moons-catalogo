@@ -459,6 +459,151 @@ a.editorial-border:active {
   outline-offset: -2px;
 }
 
+/* ==========================================================================
+   Cápsula Encapsulada: VICE NIGHTS (Vibe Sunset / GTA VI)
+   Aislada del tema global para lucir en base, carnaval, amor-amistad y diciembre.
+   ========================================================================== */
+.vice-capsule {
+  border: 1.5px solid #2D1654;
+  background-color: #140D26;
+}
+
+.vice-capsule-header {
+  position: relative;
+  background:
+    linear-gradient(100deg, rgba(26, 12, 52, 0.80) 0%, rgba(108, 30, 122, 0.50) 40%, rgba(209, 58, 130, 0.34) 72%, rgba(242, 132, 92, 0.30) 100%),
+    url('./img/vice-palms-banner.jpg?v=20261227i') center 47% / cover no-repeat;
+  border-bottom: 1.5px solid rgba(251, 176, 101, 0.55);
+}
+
+.vice-script-title {
+  font-family: 'Yellowtail', 'Oswald', cursive;
+  letter-spacing: 0.01em;
+  text-shadow: 0 2px 14px rgba(20, 13, 38, 0.55);
+}
+
+.vice-capsule-body {
+  background: linear-gradient(180deg, #1A1033 0%, #120B22 100%);
+}
+
+.vice-capsule-body article {
+  background-color: #1A1230 !important;
+  border-color: rgba(255, 138, 184, 0.28) !important;
+  color: #FBF6FF !important;
+}
+
+.vice-capsule-body article h3,
+.vice-capsule-body article [data-price-el] {
+  color: #FFFFFF !important;
+}
+
+.vice-capsule-body article p {
+  color: #D2C4E3 !important;
+}
+
+.vice-capsule-body article [data-fabric-select],
+.vice-capsule-body article select {
+  background-color: #120B22 !important;
+  color: #FFFFFF !important;
+  border-color: rgba(255, 138, 184, 0.35) !important;
+}
+
+.vice-capsule-body article .size-btn {
+  background-color: #120B22;
+  color: #F0E4FF;
+  border-color: rgba(255, 138, 184, 0.32);
+}
+
+.vice-capsule-body article .size-btn[aria-pressed="true"] {
+  background-color: #FBB065 !important;
+  color: #140D26 !important;
+  border-color: #FBB065 !important;
+}
+
+.vice-capsule-body article [data-add-btn] {
+  background: linear-gradient(90deg, #C93E82 0%, #F26B8A 100%) !important;
+  color: #FFFFFF !important;
+  border-color: transparent !important;
+}
+
+.vice-capsule-body article [data-add-btn]:hover {
+  opacity: 0.92;
+}
+
+.vice-capsule-body img[src*="vice-mirror-hombre"] {
+  object-position: center 88%;
+}
+
+/* ==========================================================================
+   Cápsula Encapsulada: DROP BARRANQUILLA / CARNAVAL 27
+   Identidad real de Barranquilla: Azul Noche, Amarillo Carnaval, Rojo Carmesí y Crema.
+   ========================================================================== */
+.carnaval-capsule {
+  border: 1.5px solid #1B2058;
+  background-color: #F4EDE0;
+}
+
+.carnaval-stripe {
+  height: 6px;
+  background: repeating-linear-gradient(
+    90deg,
+    #F2B705 0px,
+    #F2B705 40px,
+    #C61A27 40px,
+    #C61A27 80px,
+    #1B2058 80px,
+    #1B2058 120px,
+    #0F6B4E 120px,
+    #0F6B4E 160px
+  );
+}
+
+.carnaval-capsule-header {
+  background: linear-gradient(120deg, #1B2058 0%, #151946 65%, #232A6E 100%);
+  border-bottom: 1.5px solid #F2B705;
+}
+
+.carnaval-capsule-body {
+  background-color: #F4EDE0;
+}
+
+.carnaval-capsule-body article {
+  background-color: #FBF7EF !important;
+  border-color: #CBC3B2 !important;
+  color: #141414 !important;
+}
+
+.carnaval-capsule-body article [data-add-btn] {
+  background-color: #1B2058 !important;
+  color: #FBFBF9 !important;
+  border-color: #1B2058 !important;
+}
+
+.carnaval-capsule-body article [data-add-btn]:hover {
+  background-color: #C61A27 !important;
+  border-color: #C61A27 !important;
+}
+
+.carnaval-capsule-body article .size-btn[aria-pressed="true"] {
+  background-color: #F2B705 !important;
+  color: #141414 !important;
+  border-color: #141414 !important;
+}
+
+/* Separación limpia de cápsulas por tema */
+[data-theme="base"] #capsula-carnaval,
+[data-theme="amor-amistad"] #capsula-carnaval,
+[data-theme="diciembre"] #capsula-carnaval {
+  display: none;
+}
+
+[data-theme="carnaval"] #seccion-grid-1,
+[data-theme="carnaval"] #grid2-band,
+[data-theme="carnaval"] #capsula-vice-nights,
+[data-theme="carnaval"] #capsula-carnaval a[href="?theme=carnaval"] {
+  display: none;
+}
+
 /* Baliza estática discreta para Carnaval 27 */
 .carnaval-beacon {
   display: inline-block;

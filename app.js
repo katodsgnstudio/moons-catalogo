@@ -380,6 +380,16 @@
         const forceDarkGrid2 = activeThemeId === 'diciembre';
         document.getElementById('grid-1-container').innerHTML = THEME.grid1.refs.map(r => buildCompactCard(PRODUCT_MAP[r], false)).join('');
         document.getElementById('grid-2-container').innerHTML = THEME.grid2.refs.map(r => buildCompactCard(PRODUCT_MAP[r], forceDarkGrid2)).join('');
+        const viceGrid = document.getElementById('vice-nights-grid');
+        if (viceGrid) {
+          const viceRefs = ['MNS-V01', 'MNS-V02', 'MNS-V03'].filter(r => PRODUCT_MAP[r]);
+          viceGrid.innerHTML = viceRefs.map(r => buildCompactCard(PRODUCT_MAP[r], true)).join('');
+        }
+        const carnavalGrid = document.getElementById('carnaval-capsule-grid');
+        if (carnavalGrid) {
+          const carnavalRefs = ['MNS-C01', 'MNS-C02', 'MNS-C03', 'MNS-C04', 'MNS-C05', 'MNS-C06'].filter(r => PRODUCT_MAP[r]);
+          carnavalGrid.innerHTML = carnavalRefs.map(r => buildCompactCard(PRODUCT_MAP[r], false)).join('');
+        }
       }
 
       /* ------------------------------------------------------------------
@@ -874,6 +884,11 @@
       if (navOversize) {
         navOversize.addEventListener('click', (e) => {
           e.preventDefault();
+          if (activeThemeId === 'carnaval') {
+            const capCarnaval = document.getElementById('capsula-carnaval');
+            if (capCarnaval) capCarnaval.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            return;
+          }
           applyGridFilter('oversize');
           document.getElementById('seccion-grid-1').scrollIntoView({ behavior: 'smooth', block: 'start' });
         });
