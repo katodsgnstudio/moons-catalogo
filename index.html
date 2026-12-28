@@ -36,22 +36,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@500;600;700&family=Oswald:wght@500;600;700&family=Poppins:wght@400;500;600;700&family=Yellowtail&display=swap" rel="stylesheet" />
 
-  <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            giant: ['"Anton"', '"Oswald"', 'sans-serif'],
-            headline: ['"Oswald"', 'sans-serif'],
-            mono: ['"JetBrains Mono"', 'monospace'],
-            body: ['"Poppins"', 'sans-serif'],
-          },
-        },
-      },
-    };
-  </script>
-
+  <link rel="stylesheet" href="./tailwind.css?v=20261227n" />
   <style>
     html { scroll-behavior: smooth; }
     .tabular-nums { font-variant-numeric: tabular-nums; }
@@ -59,7 +44,7 @@
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
   <!-- Rutas 100% relativas para GitHub Pages (cargado al final del head) -->
-  <link rel="stylesheet" href="./themes.css?v=20261227l" />
+  <link rel="stylesheet" href="./themes.css?v=20261227n" />
 </head>
 <body class="font-body antialiased selection:bg-[#C61A27] selection:text-white">
 
@@ -167,7 +152,7 @@
 
         <!-- Columna central: Foto prenda protagonista 01 -->
         <div id="hero-center-card" class="order-3 lg:order-2 lg:col-span-4 editorial-border relative overflow-hidden h-[240px] lg:h-full bg-[#1E1E21]">
-          <img id="hero-center-img" width="1120" height="1400" decoding="async" src="img/mns02-cafe.jpg" alt="Keep God First — MOON'S Streetwear" class="w-full h-full object-cover object-center" />
+          <img id="hero-center-img" width="1120" height="1400" decoding="async" src="img/mns02-cafe.webp" alt="Keep God First — MOON'S Streetwear" class="w-full h-full object-cover object-center" />
           <div class="absolute inset-x-0 bottom-0 bg-[#1E1E21]/90 text-white px-3.5 py-2 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.12em]">
             <span id="hero-center-left">01 / ESTUDIO B/QUILLA</span>
             <span id="hero-center-right">STREETWEAR</span>
@@ -183,7 +168,7 @@
             </div>
           </div>
           <div class="relative flex-1 min-h-0 overflow-hidden bg-[#F2F1EB]">
-            <img id="hero-right-img" width="1400" height="1164" decoding="async" src="img/mns01-espalda.jpg?v=20261225f" alt="MOON'S Referencia Protagonista" class="w-full h-full object-cover object-center" />
+            <img id="hero-right-img" width="1400" height="1164" decoding="async" src="img/mns01-espalda.webp" alt="MOON'S Referencia Protagonista" class="w-full h-full object-cover object-center" />
           </div>
           <div class="px-3.5 py-2 editorial-border-t shrink-0 flex items-center justify-between font-mono text-[10px] font-bold uppercase" style="background-color: var(--hero-right-footer-bg, var(--bg-card)); color: var(--hero-right-footer-text, var(--text-main));">
             <span id="hero-right-ref">02 / REF. MNS-01</span>
@@ -563,10 +548,10 @@
   </div>
 
   <!-- Datos modulares de temas y productos -->
-  <script src="./catalog-data.js?v=20261227l"></script>
+  <script src="./catalog-data.js?v=20261227n"></script>
 
   <!-- Motor de renderizado + Carrito + WhatsApp -->
-  <script src="./app.js?v=20261227m"></script>
+  <script src="./app.js?v=20261227n"></script>
 </body>
 </html>
 

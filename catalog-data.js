@@ -39,7 +39,7 @@ window.MOONS_THEMES = {
       cta2: 'COMBOS DÚO'
     },
     heroCenter: {
-      img: 'img/mns02-cafe.jpg',
+      img: 'img/mns02-cafe.webp',
       alt: 'Keep God First — MOON\'S Streetwear',
       captionLeft: '01 / CURADURÍA B/QUILLA',
       captionRight: 'STREETWEAR'
@@ -47,8 +47,8 @@ window.MOONS_THEMES = {
     heroRight: {
       badge: 'FILOSOFÍA DE PRENDA',
       title: 'CERO PARCHES PESADOS. TELA QUE RESPIRA.',
-      img: 'img/mns01-espalda.jpg',
-      fallbackImg: 'img/mns01-espalda.jpg',
+      img: 'img/mns01-espalda.webp',
+      fallbackImg: 'img/mns01-espalda.webp',
       alt: 'Sorry But I Don\'t Care — MOON\'S',
       refLabel: '02 / Destacada',
       priceLabel: '$64.900'
@@ -134,7 +134,7 @@ window.MOONS_THEMES = {
       cta2: 'COMBOS DÚO →'
     },
     heroCenter: {
-      img: 'img/costeno-core-palmeras.jpg',
+      img: 'img/costeno-core-palmeras.webp',
       alt: 'Costeño Core — Drop Carnaval 27 MOON\'S',
       captionLeft: '01 / Costeño Core',
       captionRight: 'CARNAVAL 27'
@@ -142,8 +142,8 @@ window.MOONS_THEMES = {
     heroRight: {
       badge: 'SELLO IMPRESO',
       title: 'QUIEN LO VIVE ES QUIEN LO GOZA',
-      img: 'img/costenita-core-sol.jpg',
-      fallbackImg: 'img/carnaval-costenita.jpg',
+      img: 'img/costenita-core-sol.webp',
+      fallbackImg: 'img/carnaval-costenita.webp',
       alt: 'Costeñita Core — Drop Carnaval 27',
       refLabel: '02 / Costeñita Core',
       priceLabel: 'DESDE $39.900'
@@ -231,7 +231,7 @@ window.MOONS_THEMES = {
       cta2: 'VER CATÁLOGO'
     },
     heroCenter: {
-      img: 'img/mns09-mia-sobria.jpg',
+      img: 'img/mns09-mia-sobria.webp',
       alt: 'Mia Amore Sobria — Matching Fit',
       captionLeft: '01 / MATCHING FIT',
       captionRight: 'PAREJA O PARCHE'
@@ -239,8 +239,8 @@ window.MOONS_THEMES = {
     heroRight: {
       badge: 'SELLO EDITORIAL',
       title: 'EL REGALO QUE SÍ SE PONEN',
-      img: 'img/parejas-duo.jpg',
-      fallbackImg: 'img/mns08-mia-espalda.jpg',
+      img: 'img/parejas-duo.webp',
+      fallbackImg: 'img/mns08-mia-espalda.webp',
       alt: 'Combo Dúo Mia Amore',
       refLabel: '02 / Matching Fit',
       priceLabel: '$39.900'
@@ -325,7 +325,7 @@ window.MOONS_THEMES = {
       cta2: 'COMBOS REGALO'
     },
     heroCenter: {
-      img: 'img/mns02-negro.jpg',
+      img: 'img/mns02-negro.webp',
       alt: 'Keep God First Negro — Estreno Diciembre MOON\'S',
       captionLeft: '01 / ESTRENO 24 & 31',
       captionRight: 'STREETWEAR'
@@ -333,8 +333,8 @@ window.MOONS_THEMES = {
     heroRight: {
       badge: 'COMBO DÚO',
       title: 'REGALA SIN COMPLICARTE · DOMICILIO GRATIS EN COMBO DÚO',
-      img: 'img/mns01-espalda.jpg',
-      fallbackImg: 'img/mns01-espalda.jpg',
+      img: 'img/mns01-espalda.webp',
+      fallbackImg: 'img/mns01-espalda.webp',
       alt: 'Sorry But I Don\'t Care — Estreno Diciembre',
       refLabel: '02 / Destacada',
       priceLabel: '$64.900'
@@ -401,8 +401,8 @@ window.MOONS_PRODUCTS = [
     tag: 'BEST SELLER',
     tag2: 'NUEVO',
     description: 'Verde bosque con dados 3D al pecho izquierdo y frase editorial en espalda. Base Beige o Blanca.',
-    img: 'img/mns01-espalda.jpg',
-    altImg: 'img/mns01-pecho.jpg',
+    img: 'img/mns01-espalda.webp',
+    altImg: 'img/mns01-pecho.webp',
     viewLabels: ['VISTA ESPALDA', 'VISTA PECHO · DADOS 3D'],
     fabrics: [
       { label: 'CUELLO REDONDO', name: 'Algodón Cuello Redondo', tier: 'regular', price: 39900 },
@@ -418,9 +418,9 @@ window.MOONS_PRODUCTS = [
     tag: 'Carnaval 27',
     tag2: 'Frontal',
     description: 'Planchada frontal nítida en DTF respirable. Fresca para verbena y calle.',
-    img: 'img/costenita-core-sol.jpg',
-    altImg: 'img/carnaval-costenita.jpg',
-    fallbackImg: 'img/mns04-modelo.jpg',
+    img: 'img/costenita-core-sol.webp',
+    altImg: 'img/carnaval-costenita.webp',
+    fallbackImg: 'img/mns04-modelo.webp',
     viewLabels: ['Sol', 'Calle'],
     fabrics: [
       { label: 'Cuello Redondo', name: 'Algodón Cuello Redondo', tier: 'regular', price: 39900 },
@@ -435,9 +435,9 @@ window.MOONS_PRODUCTS = [
     tag: 'Carnaval 27',
     tag2: 'Frontal',
     description: 'Estampado frontal de alto contraste. Curaduría Carnaval 27 para clima cálido.',
-    img: 'img/costeno-core-palmeras.jpg',
-    altImg: 'img/carnaval-costeno.jpg',
-    fallbackImg: 'img/mns01-pecho.jpg',
+    img: 'img/costeno-core-palmeras.webp',
+    altImg: 'img/carnaval-costeno.webp',
+    fallbackImg: 'img/mns01-pecho.webp',
     viewLabels: ['Palmeras', 'Calle'],
     fabrics: [
       { label: 'Cuello Redondo', name: 'Algodón Cuello Redondo', tier: 'regular', price: 39900 },
@@ -451,8 +451,8 @@ window.MOONS_PRODUCTS = [
     name: 'Keep God First',
     tag: 'BEST SELLER',
     description: 'Lettering orgánico en crema dorado sobre espalda amplia + detalle sutil al pecho.',
-    img: 'img/mns02-cafe.jpg',
-    altImg: 'img/mns02-negro.jpg',
+    img: 'img/mns02-cafe.webp',
+    altImg: 'img/mns02-negro.webp',
     viewLabels: ['CAFÉ', 'NEGRO'],
     fabrics: [
       { label: 'CUELLO REDONDO', name: 'Algodón Cuello Redondo', tier: 'regular', price: 39900 },
@@ -467,7 +467,7 @@ window.MOONS_PRODUCTS = [
     name: 'Summer Vacation Mood',
     tag: 'BEST SELLER',
     description: 'Ilustración de trazo abierto en azul cobalto sobre blanco o beige, pensada para clima cálido.',
-    img: 'img/mns03-summer.jpg',
+    img: 'img/mns03-summer.webp',
     fabrics: [
       { label: 'CUELLO REDONDO', name: 'Algodón Cuello Redondo', tier: 'regular', price: 39900 },
       { label: '100% ALGODÓN', name: '100% Algodón', tier: 'regular', price: 44900 }
@@ -480,8 +480,8 @@ window.MOONS_PRODUCTS = [
     name: 'Salt Water Soul',
     tag: 'NUEVO',
     description: 'Tipografía serif en azul marino y acento carmesí al frente en DTF nítido.',
-    img: 'img/mns04-modelo.jpg',
-    altImg: 'img/mns04-rubia.jpg',
+    img: 'img/mns04-modelo.webp',
+    altImg: 'img/mns04-rubia.webp',
     viewLabels: ['BLANCO', 'CREMA'],
     fabrics: [
       { label: 'CUELLO REDONDO', name: 'Algodón Cuello Redondo', tier: 'regular', price: 39900 },
@@ -496,7 +496,7 @@ window.MOONS_PRODUCTS = [
     tag: 'OVERSIZE',
     darkCard: true,
     description: 'Silueta oversize en tela pesada 100% algodón negro azabache de cuello firme con tipografía condensada en espalda.',
-    img: 'img/mns05-love.jpg',
+    img: 'img/mns05-love.webp',
     fabrics: [
       { label: 'OVERSIZE PESADA', name: 'Oversize Tela Pesada 100% Algodón', tier: 'oversize', price: 64900 }
     ],
@@ -508,7 +508,7 @@ window.MOONS_PRODUCTS = [
     name: 'Slow Mornings · No Rush',
     tag: 'BEST SELLER',
     description: 'Ilustración fina azul y carmesí en espalda + mini taza al pecho.',
-    img: 'img/mns06-slow-mornings.jpg',
+    img: 'img/mns06-slow-mornings.webp',
     fabrics: [
       { label: 'CUELLO REDONDO', name: 'Algodón Cuello Redondo', tier: 'regular', price: 39900 },
       { label: '100% ALGODÓN', name: '100% Algodón', tier: 'regular', price: 44900 }
@@ -521,7 +521,7 @@ window.MOONS_PRODUCTS = [
     name: 'La Vie Est Belle',
     tag: 'NUEVO',
     description: 'Arte bicolor en trazo continuo sobre blanco hueso, ideal para regalo.',
-    img: 'img/mns07-la-vie.jpg',
+    img: 'img/mns07-la-vie.webp',
     fabrics: [
       { label: 'CUELLO REDONDO', name: 'Algodón Cuello Redondo', tier: 'regular', price: 39900 },
       { label: '100% ALGODÓN', name: '100% Algodón', tier: 'regular', price: 44900 }
@@ -535,8 +535,8 @@ window.MOONS_PRODUCTS = [
     tag: 'Combo Dúo',
     tag2: 'Matching Fit',
     description: 'Espalda serif carmesí + detalle al pecho. Pensada para combinar en pareja o con tu parche sin caer en clichés.',
-    img: 'img/mns08-mia-espalda.jpg',
-    altImg: 'img/parejas-duo.jpg',
+    img: 'img/mns08-mia-espalda.webp',
+    altImg: 'img/parejas-duo.webp',
     viewLabels: ['Blanco', 'Pareja'],
     fabrics: [
       { label: 'CUELLO REDONDO', name: 'Algodón Cuello Redondo', tier: 'regular', price: 39900 },
@@ -550,7 +550,7 @@ window.MOONS_PRODUCTS = [
     name: 'Mia Amore Sobria',
     tag: 'MATCHING FIT',
     description: 'Pecho izquierdo minimalista en beige cálido para combinar en pareja o con tu mejor amigo/a.',
-    img: 'img/mns09-mia-sobria.jpg',
+    img: 'img/mns09-mia-sobria.webp',
     fabrics: [
       { label: 'CUELLO REDONDO', name: 'Algodón Cuello Redondo', tier: 'regular', price: 39900 },
       { label: '100% ALGODÓN', name: '100% Algodón', tier: 'regular', price: 44900 }
@@ -563,7 +563,7 @@ window.MOONS_PRODUCTS = [
     name: 'Triki Match',
     tag: 'MATCHING FIT',
     description: 'Triki editorial en espalda sobre blanco limpio. Ideal para pareja, parche o regalo sin clichés.',
-    img: 'img/TRIKI.jpg',
+    img: 'img/TRIKI.webp',
     fabrics: [
       { label: 'CUELLO REDONDO', name: 'Algodón Cuello Redondo', tier: 'regular', price: 39900 },
       { label: '100% ALGODÓN', name: '100% Algodón', tier: 'regular', price: 44900 }
@@ -576,8 +576,8 @@ window.MOONS_PRODUCTS = [
     name: 'Junior 1924',
     tag: 'Nuevo',
     description: 'Orgullo Rojiblanco 1924. Ilustración arquitectónica en espalda carmesí sobre crudo + escudo Junior al pecho.',
-    img: 'img/mns11-barranquilla.jpg',
-    altImg: 'img/mns11-junior-pecho.jpg',
+    img: 'img/mns11-barranquilla.webp',
+    altImg: 'img/mns11-junior-pecho.webp',
     viewLabels: ['Espalda', 'Pecho'],
     fabrics: [
       { label: 'CUELLO REDONDO', name: 'Algodón Cuello Redondo', tier: 'regular', price: 39900 },
@@ -592,8 +592,8 @@ window.MOONS_PRODUCTS = [
     name: 'Vice Nights · Chrome Mirror',
     tag: 'Cápsula Vice',
     description: 'Retrovisor cromado con atardecer Vice, palmeras y dados en llamas. Estampado de espalda en DTF nítido.',
-    img: 'img/vice-mirror-hombre.jpg',
-    altImg: 'img/vice-mirror-mujer.jpg',
+    img: 'img/vice-mirror-hombre.webp',
+    altImg: 'img/vice-mirror-mujer.webp',
     viewLabels: ['Hombre', 'Mujer'],
     fabrics: [
       { label: 'CUELLO REDONDO', name: 'Algodón Cuello Redondo', tier: 'regular', price: 39900 },
@@ -608,7 +608,7 @@ window.MOONS_PRODUCTS = [
     name: 'Welcome to Vice Nights',
     tag: 'Cápsula Vice',
     description: 'Tipografía 3D retro con escena de playa y helicóptero en tonos sunset. Ideal para clima cálido.',
-    img: 'img/vice-nights-3d-playa.jpg',
+    img: 'img/vice-nights-3d-playa.webp',
     fabrics: [
       { label: 'CUELLO REDONDO', name: 'Algodón Cuello Redondo', tier: 'regular', price: 39900 },
       { label: '100% ALGODÓN', name: '100% Algodón', tier: 'regular', price: 44900 }
@@ -621,7 +621,7 @@ window.MOONS_PRODUCTS = [
     name: 'Mission Passed',
     tag: 'Cápsula Vice',
     description: 'Emblema circular sunset con silueta urbana y palmeras sobre camiseta oversize negra pesada.',
-    img: 'img/vice-mission-passed.jpg',
+    img: 'img/vice-mission-passed.webp',
     fabrics: [
       { label: 'CUELLO REDONDO', name: 'Algodón Cuello Redondo', tier: 'regular', price: 39900 },
       { label: '100% ALGODÓN', name: '100% Algodón', tier: 'regular', price: 44900 },
@@ -635,8 +635,8 @@ window.MOONS_PRODUCTS = [
     name: 'Cacique Core',
     tag: 'Carnaval 27',
     description: 'Gráfica de espalda y detalle al pecho con identidad Caribe sobre crema cálido en DTF respirable.',
-    img: 'img/carnaval-cacique-espalda-crema.jpg',
-    altImg: 'img/carnaval-cacique-pecho-crema.jpg',
+    img: 'img/carnaval-cacique-espalda-crema.webp',
+    altImg: 'img/carnaval-cacique-pecho-crema.webp',
     viewLabels: ['Espalda', 'Pecho'],
     fabrics: [
       { label: 'CUELLO REDONDO', name: 'Algodón Cuello Redondo', tier: 'regular', price: 39900 },
@@ -650,7 +650,7 @@ window.MOONS_PRODUCTS = [
     name: 'Estampilla Puerta de Oro',
     tag: 'Carnaval 27',
     description: 'Estampilla postal vintage de Barranquilla, Puerta de Oro de Colombia. Trazo limpio de alto contraste.',
-    img: 'img/carnaval-estampilla-puerta-oro.jpg',
+    img: 'img/carnaval-estampilla-puerta-oro.webp',
     fabrics: [
       { label: 'CUELLO REDONDO', name: 'Algodón Cuello Redondo', tier: 'regular', price: 39900 },
       { label: '100% ALGODÓN', name: '100% Algodón', tier: 'regular', price: 44900 }
@@ -663,7 +663,7 @@ window.MOONS_PRODUCTS = [
     name: 'Así Suena Barranquilla',
     tag: 'Carnaval 27',
     description: 'Estampado de espalda en DTF nítido celebrando la música y la calle de la Arenosa.',
-    img: 'img/carnaval-asi-suena-espalda.jpg',
+    img: 'img/carnaval-asi-suena-espalda.webp',
     fabrics: [
       { label: 'CUELLO REDONDO', name: 'Algodón Cuello Redondo', tier: 'regular', price: 39900 },
       { label: '100% ALGODÓN', name: '100% Algodón', tier: 'regular', price: 44900 }
@@ -676,7 +676,7 @@ window.MOONS_PRODUCTS = [
     name: 'Cayenas de Barranquilla',
     tag: 'Carnaval 27',
     description: 'Detalle de pecho floral inspirado en la cayena barranquillera. Ligera y fresca para el sol.',
-    img: 'img/carnaval-cayenas-pecho.jpg',
+    img: 'img/carnaval-cayenas-pecho.webp',
     fabrics: [
       { label: 'CUELLO REDONDO', name: 'Algodón Cuello Redondo', tier: 'regular', price: 39900 },
       { label: '100% ALGODÓN', name: '100% Algodón', tier: 'regular', price: 44900 }

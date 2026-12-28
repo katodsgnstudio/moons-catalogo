@@ -216,7 +216,7 @@
           container.innerHTML = `
             <div class="editorial-box grid grid-cols-1 lg:grid-cols-12 overflow-hidden">
               <div class="lg:col-span-7 bg-[#F2F1EB] relative min-h-[300px] lg:border-r-[1.5px]" style="border-color: var(--border-color);">
-                <img src="img/duo-costeno-costenita.jpg" width="1198" height="1200" loading="lazy" decoding="async" alt="Combo Dúo Carnaval — Costeñita Core + Costeño Core" class="product-main-img cursor-zoom-in w-full h-full object-cover object-center max-h-[520px]" />
+                <img src="img/duo-costeno-costenita.webp" width="1198" height="1200" loading="lazy" decoding="async" alt="Combo Dúo Carnaval — Costeñita Core + Costeño Core" class="product-main-img cursor-zoom-in w-full h-full object-cover object-center max-h-[520px]" />
               </div>
 
               <div class="lg:col-span-5 p-5 sm:p-7 flex flex-col justify-between gap-5">
@@ -369,8 +369,8 @@
 
         if (mode === 'matching-fit') {
           document.getElementById('featured-badge-btn').addEventListener('click', () => {
-            addToCart({ ref: 'MNS-08', name: 'MIA AMORE ESPALDA', fabric: 'Algodón Cuello Redondo', tier: 'regular', price: 39900, size: 'M', img: 'img/mns08-mia-espalda.jpg' });
-            addToCart({ ref: 'MNS-09', name: 'MIA AMORE SOBRIA', fabric: 'Algodón Cuello Redondo', tier: 'regular', price: 39900, size: 'M', img: 'img/mns09-mia-sobria.jpg' });
+            addToCart({ ref: 'MNS-08', name: 'MIA AMORE ESPALDA', fabric: 'Algodón Cuello Redondo', tier: 'regular', price: 39900, size: 'M', img: 'img/mns08-mia-espalda.webp' });
+            addToCart({ ref: 'MNS-09', name: 'MIA AMORE SOBRIA', fabric: 'Algodón Cuello Redondo', tier: 'regular', price: 39900, size: 'M', img: 'img/mns09-mia-sobria.webp' });
             document.getElementById('cart-overlay').classList.remove('hidden');
           });
         }

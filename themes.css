@@ -473,7 +473,7 @@ a.editorial-border:active {
   position: relative;
   background:
     linear-gradient(100deg, rgba(21, 24, 33, 0.84) 0%, rgba(108, 30, 122, 0.46) 42%, rgba(232, 46, 150, 0.30) 74%, rgba(255, 155, 61, 0.28) 100%),
-    url('./img/vice-palms-banner.jpg?v=20261227l') center 47% / cover no-repeat;
+    url('./img/vice-palms-banner.webp?v=20261227n') center 47% / cover no-repeat;
   border-bottom: 1.5px solid rgba(255, 155, 61, 0.55);
 }
 
