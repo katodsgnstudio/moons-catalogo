@@ -420,7 +420,7 @@ window.MOONS_PRODUCTS = [
     description: 'Planchada frontal nítida en DTF respirable. Fresca para verbena y calle.',
     img: 'img/costenita-core-sol.webp',
     altImg: 'img/carnaval-costenita.webp',
-    fallbackImg: 'img/mns04-modelo.webp',
+    fallbackImg: 'img/carnaval-costenita.webp',
     viewLabels: ['Sol', 'Calle'],
     fabrics: [
       { label: 'Cuello Redondo', name: 'Algodón Cuello Redondo', tier: 'regular', price: 39900 },
@@ -437,7 +437,7 @@ window.MOONS_PRODUCTS = [
     description: 'Estampado frontal de alto contraste. Curaduría Carnaval 27 para clima cálido.',
     img: 'img/costeno-core-palmeras.webp',
     altImg: 'img/carnaval-costeno.webp',
-    fallbackImg: 'img/mns01-pecho.webp',
+    fallbackImg: 'img/carnaval-costeno.webp',
     viewLabels: ['Palmeras', 'Calle'],
     fabrics: [
       { label: 'Cuello Redondo', name: 'Algodón Cuello Redondo', tier: 'regular', price: 39900 },
