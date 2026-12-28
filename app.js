@@ -143,7 +143,7 @@
         return lower.charAt(0).toUpperCase() + lower.slice(1);
       }
 
-      function buildCompactCard(p, forceDark) {
+      function buildCompactCard(p, forceDark, eager = false) {
         if (!p) return '';
         const defFab = p.fabrics[p.defaultFabricIdx || 0];
         const isDark = !!(p.darkCard || forceDark);
@@ -182,7 +182,7 @@
                 <span class="text-xs" style="color: ${mutedColor};">${defFab.tier === 'oversize' ? 'Oversize' : 'Regular'}</span>
               </div>
               <div class="aspect-[4/4.1] lg:aspect-square ${p.containImg ? 'bg-[#D8D6D1]' : 'bg-[#F2F1EB]'} overflow-hidden relative group">
-                <img src="${p.img}" width="800" height="800" loading="lazy" decoding="async" data-img-primary="${p.img}" ${p.altImg ? `data-img-alt="${p.altImg}"` : ''} ${p.fallbackImg ? `onerror="if(this.src.indexOf('${p.fallbackImg}')===-1)this.src='${p.fallbackImg}'"` : ''} alt="${p.name}" class="product-main-img cursor-zoom-in w-full h-full ${p.containImg ? 'object-contain' : 'object-cover object-center'}" />
+                <img src="${p.img}" width="800" height="800" ${eager ? 'loading="eager" fetchpriority="high" decoding="sync"' : 'loading="lazy" decoding="async"'} data-img-primary="${p.img}" ${p.altImg ? `data-img-alt="${p.altImg}"` : ''} ${p.fallbackImg ? `onerror="if(this.src.indexOf('${p.fallbackImg}')===-1)this.src='${p.fallbackImg}'"` : ''} alt="${p.name}" class="product-main-img cursor-zoom-in w-full h-full ${p.containImg ? 'object-contain' : 'object-cover object-center'}" />
                 ${viewsHtml}
                 <span class="pointer-events-none absolute bottom-2 right-2 px-2 py-1 bg-black/70 text-white text-xs opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">Ver</span>
               </div>
@@ -383,12 +383,12 @@
         const viceGrid = document.getElementById('vice-nights-grid');
         if (viceGrid) {
           const viceRefs = ['MNS-V01', 'MNS-V02', 'MNS-V03'].filter(r => PRODUCT_MAP[r]);
-          viceGrid.innerHTML = viceRefs.map(r => buildCompactCard(PRODUCT_MAP[r], true)).join('');
+          viceGrid.innerHTML = viceRefs.map(r => buildCompactCard(PRODUCT_MAP[r], true, true)).join('');
         }
         const carnavalGrid = document.getElementById('carnaval-capsule-grid');
         if (carnavalGrid) {
           const carnavalRefs = ['MNS-C01', 'MNS-C02', 'MNS-C03', 'MNS-C04', 'MNS-C05', 'MNS-C06'].filter(r => PRODUCT_MAP[r]);
-          carnavalGrid.innerHTML = carnavalRefs.map(r => buildCompactCard(PRODUCT_MAP[r], false)).join('');
+          carnavalGrid.innerHTML = carnavalRefs.map((r, i) => buildCompactCard(PRODUCT_MAP[r], false, activeThemeId === 'carnaval' && i < 3)).join('');
         }
       }
 
