@@ -384,6 +384,18 @@
         if (viceGrid) {
           const viceRefs = ['MNS-V01', 'MNS-V02', 'MNS-V03'].filter(r => PRODUCT_MAP[r]);
           viceGrid.innerHTML = viceRefs.map(r => buildCompactCard(PRODUCT_MAP[r], true, true)).join('');
+          viceGrid.querySelectorAll('.product-main-img').forEach(img => {
+            const markReady = () => {
+              img.classList.add('is-loaded');
+              const wrap = img.closest('.group');
+              if (wrap) wrap.classList.add('img-ready');
+            };
+            if (img.complete && img.naturalWidth > 0) markReady();
+            else {
+              img.addEventListener('load', markReady, { once: true });
+              img.addEventListener('error', markReady, { once: true });
+            }
+          });
         }
         const carnavalGrid = document.getElementById('carnaval-capsule-grid');
         if (carnavalGrid) {
