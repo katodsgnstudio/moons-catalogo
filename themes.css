@@ -688,6 +688,26 @@ a.editorial-border:active {
   transition: opacity 160ms cubic-bezier(0.16, 1, 0.3, 1), transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+/* Contraste garantizado en botones de variante (Hombre/Mujer, Espalda/Pecho, etc.) */
+.view-toggle[aria-pressed="true"] {
+  background-color: #1E1E21 !important;
+  color: #FFFFFF !important;
+}
+.view-toggle[aria-pressed="false"] {
+  background-color: #FFFFFF !important;
+  color: #1E1E21 !important;
+}
+.vice-capsule .view-toggle[aria-pressed="true"] {
+  background-color: #FFFFFF !important;
+  color: #151821 !important;
+  border-color: #FFFFFF !important;
+}
+.vice-capsule .view-toggle[aria-pressed="false"] {
+  background-color: rgba(21, 24, 33, 0.88) !important;
+  color: #F6F3EC !important;
+  border-color: rgba(255, 255, 255, 0.45) !important;
+}
+
 @media (hover: hover) {
   .group:hover .product-main-img {
     transform: scale(1.02);
