@@ -384,11 +384,13 @@
         if (viceGrid) {
           const viceRefs = ['MNS-V01', 'MNS-V02', 'MNS-V03'].filter(r => PRODUCT_MAP[r]);
           viceGrid.innerHTML = viceRefs.map(r => buildCompactCard(PRODUCT_MAP[r], true, true)).join('');
-          viceGrid.querySelectorAll('.product-main-img').forEach(img => {
+          viceGrid.querySelectorAll('.product-main-img').forEach((img, idx) => {
             const markReady = () => {
-              img.classList.add('is-loaded');
-              const wrap = img.closest('.group');
-              if (wrap) wrap.classList.add('img-ready');
+              setTimeout(() => {
+                img.classList.add('is-loaded');
+                const wrap = img.closest('.group');
+                if (wrap) wrap.classList.add('img-ready');
+              }, 80 + idx * 100);
             };
             if (img.complete && img.naturalWidth > 0) markReady();
             else {
